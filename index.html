@@ -15,6 +15,7 @@
             --accent-glow: rgba(59, 130, 246, 0.45);
             --card-bg: rgba(11, 18, 36, 0.8);
             --border: rgba(59, 130, 246, 0.25);
+            --sber-green: #21A038;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -332,22 +333,80 @@
             transition: 0.2s;
         }
         .opt-btn.selected { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
+        
         .calc-res {
             background: rgba(3, 5, 10, 0.7);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 26px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
         .res-label { font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
         .res-price {
             font-family: 'Unbounded', sans-serif;
             font-weight: 900;
             font-size: 44px;
-            margin: 10px 0 6px;
+            margin: 0;
             color: #fff;
+            line-height: 1;
         }
-        .res-sub { font-size: 13px; color: #60a5fa; font-weight: 600; margin-bottom: 22px; }
+        .res-sub { font-size: 13px; color: #60a5fa; font-weight: 600; }
+
+        /* Блок оплаты Сбер */
+        .pay-info {
+            background: rgba(33, 160, 56, 0.1);
+            border: 1px dashed var(--sber-green);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: left;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        .pay-info-title {
+            color: var(--sber-green);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        .pay-card-num {
+            font-family: monospace;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .pay-card-num span { user-select: all; }
+        .copy-btn {
+            background: transparent;
+            border: none;
+            color: var(--sber-green);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+        .copy-btn:hover { color: #fff; }
+        .pay-note {
+            color: #94a3b8;
+            font-size: 11px;
+            line-height: 1.3;
+        }
         
         .modal {
             display: none;
@@ -569,7 +628,19 @@
                         <div class="res-label">Итоговая стоимость</div>
                         <div class="res-price" id="total-price">300 ₽</div>
                         <div class="res-sub" id="total-desc">1 шт. • Обычный (2-3ч) • Правки 0 ₽</div>
+                        
                         <a href="https://t.me/qw0TAA" target="_blank" rel="noopener" class="btn btn-primary" id="order-link" style="width:100%;">✦ Заказать в ЛС</a>
+                        
+                        <!-- Блок оплаты Сбер -->
+                        <div class="pay-info">
+                            <div class="pay-info-title">💳 Оплата на Сбер</div>
+                            <div class="pay-card-num">
+                                <span id="sber-card">2202 2089 0306 9939</span>
+                                <button class="copy-btn" onclick="copyCard()">Копировать</button>
+                            </div>
+                            <div class="pay-note">После перевода отправьте скриншот чека в Telegram. Получатель: <strong>Дмитрий Тямаков</strong></div>
+                        </div>
+                        
                     </div>
                 </div>
             </div>
@@ -645,6 +716,25 @@
         }
 
         updateCalc();
+
+        // --- Копирование карты Сбера ---
+        function copyCard() {
+            const cardText = document.getElementById('sber-card').innerText;
+            const cleanCard = cardText.replace(/\s+/g, ''); // Убираем пробелы для буфера
+            
+            navigator.clipboard.writeText(cleanCard).then(() => {
+                const btn = event.target;
+                const originalText = btn.innerText;
+                btn.innerText = 'Скопировано!';
+                btn.style.color = '#fff';
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.color = 'var(--sber-green)';
+                }, 2000);
+            }).catch(err => {
+                console.error('Ошибка копирования: ', err);
+            });
+        }
 
         // --- Загрузка отзывов из бота ---
         const REVIEWS_FEED_URL = ""; 
