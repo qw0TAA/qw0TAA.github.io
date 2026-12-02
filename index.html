@@ -6,10 +6,8 @@
     <title>qwoTAA! | Preview & Design</title>
     <meta name="description" content="Кликабельные превью для YouTube. Высокий CTR, 3D-типографика, быстрые сроки. Заказать обложку для видео.">
 
-    <!-- Аватарка сайта (Favicon) -->
     <link rel="icon" type="image/png" href="/favicon.png">
 
-    <!-- Open Graph для красивого шеринга -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="qwoTAA! | Кликабельные превью для YouTube">
     <meta property="og:description" content="Проработанный свет, 3D-типографика и плотная композиция. Обложки, которые поднимают CTR.">
@@ -22,7 +20,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
     
     <style>
-        /* --- ТЕМЫ --- */
         :root {
             --bg-dark: #03050a;
             --accent: #3b82f6;
@@ -89,7 +86,6 @@
 
         .nav-links { display: flex; gap: 12px; align-items: center;}
 
-        /* Кнопка переключения темы */
         .theme-toggle {
             background: transparent;
             border: 1px solid var(--border);
@@ -199,7 +195,6 @@
             100% { box-shadow: 0 0 0 0 rgba(33, 160, 56, 0); }
         }
 
-        /* Слайдер До/После */
         .compare-section { padding: 20px 0 60px; }
         .compare-wrapper {
             position: relative;
@@ -215,44 +210,26 @@
         }
         .compare-img {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             object-fit: cover;
             pointer-events: none;
         }
-        .compare-after {
-            clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
-        }
+        .compare-after { clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); }
         .compare-slider {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            width: 4px;
-            height: 100%;
+            position: absolute; top: 0; left: 50%; width: 4px; height: 100%;
             background: var(--accent);
             transform: translateX(-50%);
-            cursor: ew-resize;
-            z-index: 10;
+            cursor: ew-resize; z-index: 10;
             box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
         }
         .compare-handle {
-            position: absolute;
-            top: 50%;
-            left: 50%;
+            position: absolute; top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            width: 40px;
-            height: 40px;
-            background: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 15px rgba(0,0,0,0.5);
-            color: var(--accent);
-            font-weight: 900;
-            font-size: 18px;
+            width: 40px; height: 40px;
+            background: #fff; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5); color: var(--accent);
+            font-weight: 900; font-size: 18px;
         }
         .compare-handle::before { 
             content: ''; display: block; width: 0; height: 0; 
@@ -265,17 +242,10 @@
             border-left: 8px solid var(--accent); margin-left: 4px;
         }
         .compare-label {
-            position: absolute;
-            bottom: 20px;
-            padding: 6px 12px;
-            background: rgba(0,0,0,0.7);
-            color: #fff;
-            font-size: 12px;
-            font-weight: 700;
-            border-radius: 6px;
-            text-transform: uppercase;
-            z-index: 5;
-            pointer-events: none;
+            position: absolute; bottom: 20px; padding: 6px 12px;
+            background: rgba(0,0,0,0.7); color: #fff;
+            font-size: 12px; font-weight: 700; border-radius: 6px;
+            text-transform: uppercase; z-index: 5; pointer-events: none;
         }
         .label-before { left: 20px; }
         .label-after { right: 20px; color: #fff; border: 1px solid var(--accent); }
@@ -315,7 +285,6 @@
         .rule-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 14px; color: var(--text-main); margin-bottom: 8px; text-transform: uppercase; }
         .rule-text { font-size: 14px; color: var(--text-muted); font-weight: 500; }
 
-        /* FAQ (Аккордеон) */
         .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
         .faq-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: 0.3s; }
         .faq-item:hover { border-color: rgba(59, 130, 246, 0.5); }
@@ -327,7 +296,6 @@
         .faq-answer-inner { padding: 0 20px 20px 20px; font-size: 15px; color: var(--text-muted); line-height: 1.5; }
         .faq-item.open .faq-answer { max-height: 300px; transition: max-height 0.3s ease-in; }
 
-        /* Блок живых отзывов */
         .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 32px; }
         .rev-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
         .rev-top { display: flex; justify-content: space-between; align-items: center; }
@@ -359,7 +327,6 @@
         .form-msg.success { display: block; color: #4ade80; }
         .form-msg.error { display: block; color: #f87171; }
 
-        /* Калькулятор */
         .calc-box { background: var(--card-bg); border: 2px solid var(--accent); border-radius: 16px; padding: 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; box-shadow: 0 0 40px rgba(37, 99, 235, 0.1); }
         .calc-group { margin-bottom: 28px; }
         .calc-label { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
@@ -397,7 +364,6 @@
         .btn-close-terms { background: transparent; border: 1px solid var(--border); color: var(--text-main); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 700; margin-top: 10px; }
         .modal img { max-width: 95%; max-height: 90vh; border-radius: 12px; border: 1px solid var(--accent); }
 
-        /* Плавающая кнопка Telegram */
         .fab-tg { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(42, 171, 238, 0.5); z-index: 999; transition: all 0.3s ease; text-decoration: none; }
         .fab-tg:hover { transform: scale(1.1) translateY(-5px); box-shadow: 0 8px 30px rgba(42, 171, 238, 0.8); }
         .fab-tg svg { width: 30px; height: 30px; fill: #fff; margin-right: 2px; }
@@ -436,7 +402,8 @@
                 <h1>Кликабельные превью,<br>на которые жмут</h1>
                 <p>Проработанный свет, объёмная 3D-типографика и плотная композиция для YouTube. Обложки, которые поднимают CTR.</p>
                 <div class="hero-btns">
-                    <a href="https://t.me/qw0TAA" class="btn btn-primary" target="_blank" rel="noopener">✦ Написать в ЛС</a>
+                    <!-- ИЗМЕНЕНО: Ссылка теперь ведет в бота -->
+                    <a href="https://t.me/feedbaq_bot" class="btn btn-primary" target="_blank" rel="noopener">✦ Написать в бота</a>
                     <div class="online-status">
                         <div class="online-dot"></div>
                         В сети (отвечу быстро)
@@ -723,7 +690,8 @@
                             <span>Я ознакомлен и согласен с <a onclick="openTerms()">условиями работы</a> (50% предоплата, ватермарк на черновике, правки).</span>
                         </label>
 
-                        <a href="https://t.me/qw0TAA" target="_blank" rel="noopener" class="btn btn-primary" id="order-link" style="width:100%; pointer-events:none; opacity:0.4;">
+                        <!-- ИЗМЕНЕНО: Ссылка теперь ведет в бота -->
+                        <a href="https://t.me/feedbaq_bot" target="_blank" rel="noopener" class="btn btn-primary" id="order-link" style="width:100%; pointer-events:none; opacity:0.4;">
                             ✦ Уведомить продавца о покупке
                         </a>
                     </div>
@@ -736,7 +704,7 @@
         ✦ qwoTAA! | Preview &amp; Design — Сделано для тех, кому важен высокий CTR
     </footer>
 
-    <a href="https://t.me/qw0TAA" target="_blank" rel="noopener" class="fab-tg" title="Написать в Telegram">
+    <a href="https://t.me/feedbaq_bot" target="_blank" rel="noopener" class="fab-tg" title="Написать в Telegram">
         <svg viewBox="0 0 24 24">
             <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path>
         </svg>
@@ -757,17 +725,20 @@
                 <li><strong>Исходники:</strong> Рабочие файлы (.psd) не передаются. Вы получаете готовую картинку в FullHD/2K.</li>
                 <li><strong>Возврат:</strong> После начала работы (отрисовки) возврат предоплаты не производится.</li>
             </ul>
-            <p>Если у вас остались вопросы — напишите мне в <a href="https://t.me/qw0TAA" target="_blank" style="color:var(--accent);">Telegram</a>.</p>
+            <p>Если у вас остались вопросы — напишите мне в <a href="https://t.me/feedbaq_bot" target="_blank" style="color:var(--accent);">Telegram</a>.</p>
             <button class="btn-close-terms" onclick="closeTerms()">Закрыть</button>
         </div>
     </div>
 
     <script>
+        const API_BASE = "https://qwotaa.pythonanywhere.com";
+        const REVIEWS_FEED_URL = API_BASE + "/api/get_reviews";
+        const ADD_REVIEW_URL = API_BASE + "/api/add_review";
+
         // --- Логика переключения тем ---
         const themeToggle = document.getElementById('themeToggle');
         const htmlElement = document.documentElement;
         
-        // Проверяем, есть ли сохраненная тема
         const savedTheme = localStorage.getItem('theme') || 'dark';
         htmlElement.setAttribute('data-theme', savedTheme);
         themeToggle.innerText = savedTheme === 'dark' ? '☀️' : '🌙';
@@ -779,11 +750,6 @@
             localStorage.setItem('theme', newTheme);
             themeToggle.innerText = newTheme === 'dark' ? '☀️' : '🌙';
         });
-
-        // --- Настройки API ---
-        const API_BASE = "https://qwotaa.pythonanywhere.com";
-        const REVIEWS_FEED_URL = API_BASE + "/api/get_reviews";
-        const ADD_REVIEW_URL = API_BASE + "/api/add_review";
 
         function openModal(src) {
             document.getElementById('modal-img').src = src;
@@ -865,8 +831,8 @@
             const prepay = Math.ceil(total / 2);
             document.getElementById('prepay-amount').innerText = prepay + ' ₽';
 
-            const text = encodeURIComponent(`Привет! Я оплатил заказ на сумму ${prepay} ₽ (50% предоплата от ${total} ₽). Детали: ${curQty} шт., срок: ${currentSpeedName}. Прикрепляю скриншот чека.`);
-            document.getElementById('order-link').href = `https://t.me/qw0TAA?text=${text}`;
+            // ИЗМЕНЕНО: Ссылка на бота с передачей суммы
+            document.getElementById('order-link').href = `https://t.me/feedbaq_bot?start=order_${total}`;
         }
 
         function selectQty(q, p, el) {
