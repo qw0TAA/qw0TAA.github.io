@@ -6,7 +6,6 @@
     <title>qwoTAA! | Preview & Design</title>
     <meta name="description" content="Кликабельные превью для YouTube. Высокий CTR, 3D-типографика, быстрые сроки. Заказать обложку для видео.">
 
-    <!-- Open Graph для красивого шеринга -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="qwoTAA! | Кликабельные превью для YouTube">
     <meta property="og:description" content="Проработанный свет, 3D-типографика и плотная композиция. Обложки, которые поднимают CTR.">
@@ -410,38 +409,41 @@
         .calc-group { margin-bottom: 28px; }
         .calc-label {
             font-family: 'Unbounded', sans-serif;
-            font-size: 14px; /* Чуть больше */
+            font-size: 15px; 
             font-weight: 700;
             text-transform: uppercase;
             color: #93c5fd;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
             display: block;
         }
-        .calc-opts { display: flex; gap: 12px; flex-wrap: wrap; }
+        .calc-opts { display: flex; gap: 14px; flex-wrap: wrap; }
         
-        /* ИЗМЕНЕНО: Сочные и большие кнопки */
+        /* ИЗМЕНЕНО: Кнопки стали ОГРОМНЫМИ и кликабельными */
         .opt-btn {
-            padding: 16px 24px; /* Увеличили размер */
+            padding: 18px 28px; /* Увеличили размер */
             background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1); /* Сделали границу чуть виднее */
-            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 12px;
             color: #fff;
             font-weight: 700;
-            font-size: 15px;
+            font-size: 16px; /* Шрифт больше */
             cursor: pointer;
             transition: all 0.25s ease;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            min-width: 180px; /* Чтобы были широкие */
+            text-align: center;
         }
         .opt-btn:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(59, 130, 246, 0.5);
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(59, 130, 246, 0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
         .opt-btn.selected { 
             background: var(--accent); 
             border-color: var(--accent); 
-            box-shadow: 0 0 20px var(--accent-glow);
-            transform: translateY(-2px);
+            box-shadow: 0 0 25px var(--accent-glow);
+            transform: translateY(-3px);
         }
 
         .calc-res {
@@ -550,18 +552,6 @@
             transform: none;
         }
 
-        /* Стили для кнопки СБП */
-        .btn-sbp {
-            background: linear-gradient(135deg, #21A038 0%, #1a7f2b 100%);
-            color: #fff;
-            box-shadow: 0 0 20px rgba(33, 160, 56, 0.4);
-            margin-bottom: 10px;
-        }
-        .btn-sbp:hover {
-            box-shadow: 0 0 30px rgba(33, 160, 56, 0.7);
-            transform: translateY(-2px);
-        }
-
         /* Модалка для условий */
         .terms-modal {
             display: none;
@@ -641,9 +631,10 @@
 
         @media (max-width: 768px) {
             .grid, .yt-grid { grid-template-columns: 1fr; }
-            .calc-box { grid-template-columns: 1fr; padding: 24px; }
+            .calc-box { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
             .nav-links .btn-outline { display: none; }
             .review-form-wrapper { padding: 20px; }
+            .opt-btn { width: 100%; min-width: 100%; } /* На телефоне кнопки на всю ширину */
         }
     </style>
 </head>
@@ -684,7 +675,6 @@
                     </div>
                 </div>
 
-                <!-- Сетка -->
                 <div class="grid" id="view-grid">
                     <div class="work-card" onclick="openModal('1.jpg')">
                         <img src="1.jpg" alt="Работа 1" loading="lazy" width="1280" height="720">
@@ -700,7 +690,6 @@
                     </div>
                 </div>
 
-                <!-- YouTube-режим -->
                 <div class="yt-grid" id="view-yt">
                     <div class="yt-card" onclick="openModal('1.jpg')">
                         <div class="yt-thumb"><img src="1.jpg" alt="Видео 1" loading="lazy" width="1280" height="720"><span class="yt-time">11:42</span></div>
@@ -816,7 +805,6 @@
                     Загрузка отзывов...
                 </div>
 
-                <!-- Форма отправки отзыва -->
                 <div class="review-form-wrapper">
                     <h3>Оставить отзыв</h3>
                     <form id="reviewForm">
@@ -862,7 +850,6 @@
                         <div class="calc-group">
                             <span class="calc-label">2. Срочность выполнения:</span>
                             <div class="calc-opts" id="speed-opts">
-                                <!-- ИЗМЕНЕНО: передаем false и true -->
                                 <button class="opt-btn selected" onclick="selectSpeed(false, this)">Обычный (2–3ч)</button>
                                 <button class="opt-btn" onclick="selectSpeed(true, this)">Срочно (+100 ₽/шт)</button>
                             </div>
@@ -877,17 +864,16 @@
                             ⚠️ Работа начинается после 50% предоплаты
                         </div>
 
-                        <!-- Кнопка СБП (ВСТАВЬ СВОЮ ССЫЛКУ) -->
-                        <a href="ТВОЯ_ССЫЛКА_СБП_ЗДЕСЬ" target="_blank" rel="noopener" class="btn btn-sbp" style="width:100%; text-decoration:none;">
-                            💳 Оплатить 50% по СБП
-                        </a>
-
-                        <!-- Альтернатива: Сбер карта -->
-                        <div class="pay-info" style="margin-top:10px;">
-                            <div class="pay-info-title">💳 Или перевод на карту Сбер</div>
+                        <!-- Блок оплаты картой -->
+                        <div class="pay-info" style="margin-top:5px;">
+                            <div class="pay-info-title">💳 Оплата на карту Сбер (50%)</div>
                             <div class="pay-card-num">
                                 <span id="sber-card">2202 2089 0306 9939</span>
                                 <button class="copy-btn" onclick="copyCard(this)">Копировать</button>
+                            </div>
+                            <!-- ИЗМЕНЕНО: Добавлен автоматический подсчет 50% -->
+                            <div class="pay-note" style="margin-bottom:8px;">
+                                К оплате сейчас: <strong id="prepay-amount" style="color:#fff; font-size:14px;">150 ₽</strong>
                             </div>
                             <div class="pay-note">После перевода отправьте скриншот чека в Telegram. Получатель: <strong>Дмитрий Тямаков</strong></div>
                         </div>
@@ -933,12 +919,10 @@
     </div>
 
     <script>
-        // --- Настройки API ---
         const API_BASE = "https://qwotaa.pythonanywhere.com";
         const REVIEWS_FEED_URL = API_BASE + "/api/get_reviews";
         const ADD_REVIEW_URL = API_BASE + "/api/add_review";
 
-        // --- Работа с модальным окном картинок ---
         function openModal(src) {
             document.getElementById('modal-img').src = src;
             document.getElementById('modal').classList.add('open');
@@ -950,7 +934,6 @@
             if (e.key === 'Escape') closeModal();
         });
 
-        // --- Переключение видов портфолио ---
         function setView(mode) {
             const grid = document.getElementById('view-grid');
             const yt = document.getElementById('view-yt');
@@ -969,25 +952,27 @@
             }
         }
 
-        // --- Логика калькулятора ---
         let curQty = 1, basePrice = 300, extraSpeed = false;
 
-        // ИЗМЕНЕНО: Теперь считаем наценку динамически и красиво пишем время
         function updateCalc() {
             let speedExtraCost = 0;
             let currentSpeedName = 'Обычный (2-3ч)';
 
             if (extraSpeed === true) {
-                speedExtraCost = 100 * curQty; // Умножаем 100 руб на количество
-                currentSpeedName = `Срочно (${curQty}ч)`; // Пишем правильное количество часов
+                speedExtraCost = 100 * curQty;
+                currentSpeedName = `Срочно (${curQty}ч)`; 
             }
 
             const total = basePrice + speedExtraCost;
             
             document.getElementById('total-price').innerText = total + ' ₽';
             document.getElementById('total-desc').innerText = `${curQty} шт. • ${currentSpeedName} • Правки 0 ₽`;
+            
+            // ИЗМЕНЕНО: Автоматический подсчет 50% предоплаты
+            const prepay = Math.ceil(total / 2);
+            document.getElementById('prepay-amount').innerText = prepay + ' ₽';
 
-            const text = encodeURIComponent(`Привет! Я оплатил заказ на сумму ${total} ₽. Детали: ${curQty} шт., срок: ${currentSpeedName}. Прикрепляю скриншот чека.`);
+            const text = encodeURIComponent(`Привет! Я оплатил заказ на сумму ${prepay} ₽ (50% предоплата от ${total} ₽). Детали: ${curQty} шт., срок: ${currentSpeedName}. Прикрепляю скриншот чека.`);
             document.getElementById('order-link').href = `https://t.me/qw0TAA?text=${text}`;
         }
 
@@ -1007,7 +992,6 @@
 
         updateCalc();
 
-        // --- Копирование карты Сбера ---
         function copyCard(btn) {
             const cardText = document.getElementById('sber-card').innerText;
             const cleanCard = cardText.replace(/\s+/g, '');
@@ -1022,7 +1006,6 @@
             }).catch(err => console.error('Ошибка копирования: ', err));
         }
 
-        // --- Логика галочки и условий ---
         function toggleOrderBtn() {
             const check = document.getElementById('agreeCheckbox');
             const btn = document.getElementById('order-link');
@@ -1046,7 +1029,6 @@
             if (e.target === this) closeTerms();
         });
 
-        // --- Логика формы отзыва ---
         const stars = document.querySelectorAll('#starRating span');
         const ratingInput = document.getElementById('revRating');
 
