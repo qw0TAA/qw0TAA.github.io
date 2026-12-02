@@ -16,6 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+    
     <style>
         :root {
             --bg-dark: #03050a;
@@ -60,7 +61,7 @@
         }
         .logo span { color: var(--accent); }
 
-        .nav-links { display: flex; gap: 12px; }
+        .nav-links { display: flex; gap: 12px; align-items: center;}
 
         .btn {
             display: inline-flex;
@@ -93,7 +94,7 @@
         }
         .btn-outline:hover { background: rgba(59, 130, 246, 0.15); border-color: var(--accent); }
 
-        .hero { padding: 80px 0 60px; text-align: center; }
+        .hero { padding: 80px 0 40px; text-align: center; }
 
         .badge {
             display: inline-block;
@@ -130,511 +131,260 @@
             color: #94a3b8;
         }
 
-        .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center;}
 
-        section { padding: 55px 0; }
-        .sec-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 32px;
-        }
-        .section-title {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 900;
-            font-size: clamp(22px, 3.8vw, 34px);
-            text-transform: uppercase;
-            letter-spacing: -1px;
-        }
-        .section-title span { color: var(--accent); }
-
-        .view-switch {
+        /* ИЗМЕНЕНО: Онлайн статус */
+        .online-status {
             display: inline-flex;
-            background: rgba(11, 18, 36, 0.9);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 4px;
-        }
-        .switch-btn {
-            padding: 10px 16px;
-            font-family: 'Unbounded', sans-serif;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
             color: #94a3b8;
-            background: transparent;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            transition: 0.2s;
+            margin-left: 10px;
         }
-        .switch-btn.active { background: var(--accent); color: #fff; }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-            gap: 20px;
-        }
-        .work-card {
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            aspect-ratio: 16 / 9;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .work-card:hover { transform: scale(1.02); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); }
-        .work-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-        .yt-grid {
-            display: none;
-            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-            gap: 22px;
-            background: #0f0f0f;
-            padding: 24px;
-            border-radius: 16px;
-            border: 1px solid #272727;
-        }
-        .yt-card { cursor: pointer; }
-        .yt-thumb {
-            position: relative;
-            aspect-ratio: 16 / 9;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 12px;
-        }
-        .yt-thumb img { width: 100%; height: 100%; object-fit: cover; }
-        .yt-time {
-            position: absolute;
-            bottom: 8px;
-            right: 8px;
-            background: rgba(0, 0, 0, 0.85);
-            color: #fff;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 3px 6px;
-            border-radius: 4px;
-        }
-        .yt-info { display: flex; gap: 12px; }
-        .yt-ava {
-            width: 36px;
-            height: 36px;
+        .online-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #21A038;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(33, 160, 56, 0.8);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(33, 160, 56, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(33, 160, 56, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(33, 160, 56, 0); }
+        }
+
+        /* НОВОЕ: Слайдер До/После */
+        .compare-section { padding: 20px 0 60px; }
+        .compare-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            user-select: none;
+        }
+        .compare-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .compare-after {
+            clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+        }
+        .compare-slider {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+        }
+        .compare-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            color: var(--accent);
             font-weight: 900;
-            font-size: 14px;
+            font-size: 18px;
         }
+        .compare-handle::before { content: '◂'; margin-right: 2px; }
+        .compare-handle::after { content: '▸'; margin-left: 2px; }
+        .compare-label {
+            position: absolute;
+            bottom: 20px;
+            padding: 6px 12px;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 6px;
+            text-transform: uppercase;
+            z-index: 5;
+            pointer-events: none;
+        }
+        .label-before { left: 20px; }
+        .label-after { right: 20px; color: var(--accent); border: 1px solid var(--accent); }
+
+        section { padding: 55px 0; }
+        .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+        .section-title { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(22px, 3.8vw, 34px); text-transform: uppercase; letter-spacing: -1px; }
+        .section-title span { color: var(--accent); }
+
+        .view-switch { display: inline-flex; background: rgba(11, 18, 36, 0.9); border: 1px solid var(--border); border-radius: 10px; padding: 4px; }
+        .switch-btn { padding: 10px 16px; font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #94a3b8; background: transparent; border: none; border-radius: 7px; cursor: pointer; transition: 0.2s; }
+        .switch-btn.active { background: var(--accent); color: #fff; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+        .work-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--card-bg); aspect-ratio: 16 / 9; cursor: pointer; transition: 0.3s; }
+        .work-card:hover { transform: scale(1.02); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); }
+        .work-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .yt-grid { display: none; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 22px; background: #0f0f0f; padding: 24px; border-radius: 16px; border: 1px solid #272727; }
+        .yt-card { cursor: pointer; }
+        .yt-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+        .yt-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .yt-time { position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, 0.85); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 6px; border-radius: 4px; }
+        .yt-info { display: flex; gap: 12px; }
+        .yt-ava { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #7c3aed); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; }
         .yt-title { font-weight: 700; font-size: 15px; color: #f1f1f1; margin-bottom: 4px; line-height: 1.3; }
         .yt-meta { font-size: 13px; color: #aaaaaa; }
 
-        /* Этапы и Правила */
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-        }
-        .step-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-        }
-        .step-num {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 900;
-            font-size: 26px;
-            color: var(--accent);
-            margin-bottom: 10px;
-        }
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .step-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+        .step-num { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 26px; color: var(--accent); margin-bottom: 10px; }
         .step-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
         .step-desc { font-size: 14px; color: #94a3b8; font-weight: 500; }
 
-        .rules-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 16px;
-        }
-        .rule-card {
-            background: linear-gradient(180deg, rgba(15, 27, 56, 0.65) 0%, rgba(7, 12, 26, 0.85) 100%);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
-            border-radius: 12px;
-            padding: 22px;
-        }
-        .rule-title {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 700;
-            font-size: 14px;
-            color: #fff;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
+        .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+        .rule-card { background: linear-gradient(180deg, rgba(15, 27, 56, 0.65) 0%, rgba(7, 12, 26, 0.85) 100%); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px; }
+        .rule-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 14px; color: #fff; margin-bottom: 8px; text-transform: uppercase; }
         .rule-text { font-size: 14px; color: #cbd5e1; font-weight: 500; }
 
+        /* НОВОЕ: FAQ (Аккордеон) */
+        .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .faq-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: 0.3s; }
+        .faq-item:hover { border-color: rgba(59, 130, 246, 0.5); }
+        .faq-question { padding: 20px; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+        .faq-icon { font-size: 20px; color: var(--accent); transition: transform 0.3s; }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: rgba(0,0,0,0.2); }
+        .faq-answer-inner { padding: 0 20px 20px 20px; font-size: 15px; color: #94a3b8; line-height: 1.5; }
+        .faq-item.open .faq-answer { max-height: 300px; transition: max-height 0.3s ease-in; }
+
         /* Блок живых отзывов */
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 18px;
-            margin-bottom: 32px;
-        }
-        .rev-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 32px; }
+        .rev-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
         .rev-top { display: flex; justify-content: space-between; align-items: center; }
         .rev-user { font-weight: 800; color: #93c5fd; font-size: 15px; }
         .rev-stars { color: #facc15; letter-spacing: 2px; font-size: 14px; }
         .rev-body { font-size: 14px; color: #e2e8f0; line-height: 1.45; }
-        .rev-empty {
-            background: var(--card-bg);
-            border: 1px dashed var(--border);
-            border-radius: 12px;
-            padding: 32px;
-            text-align: center;
-            color: #94a3b8;
-            font-weight: 600;
-        }
+        .rev-empty { background: var(--card-bg); border: 1px dashed var(--border); border-radius: 12px; padding: 32px; text-align: center; color: #94a3b8; font-weight: 600; }
 
-        /* Блок средней оценки */
-        .avg-rating {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 18px 22px;
-            margin-bottom: 22px;
-            flex-wrap: wrap;
-        }
-        .avg-rating-num {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 900;
-            font-size: 38px;
-            line-height: 1;
-            color: #facc15;
-        }
+        .avg-rating { display: flex; align-items: center; gap: 18px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 22px; flex-wrap: wrap; }
+        .avg-rating-num { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 38px; line-height: 1; color: #facc15; }
         .avg-rating-stars { color: #facc15; font-size: 18px; letter-spacing: 2px; }
         .avg-rating-count { font-size: 13px; color: #94a3b8; font-weight: 600; }
 
-        /* Форма отзыва */
-        .review-form-wrapper {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 32px;
-            margin-top: 20px;
-        }
-        .review-form-wrapper h3 {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 20px;
-            margin-bottom: 20px;
-            color: #fff;
-        }
+        .review-form-wrapper { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 32px; margin-top: 20px; }
+        .review-form-wrapper h3 { font-family: 'Unbounded', sans-serif; font-size: 20px; margin-bottom: 20px; color: #fff; }
         .form-group { margin-bottom: 18px; }
-        .form-label {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            color: #93c5fd;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-        .form-input, .form-textarea {
-            width: 100%;
-            padding: 14px 16px;
-            background: rgba(3, 5, 10, 0.6);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: #fff;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            outline: none;
-            transition: 0.2s;
-        }
+        .form-label { display: block; font-size: 13px; font-weight: 700; color: #93c5fd; margin-bottom: 8px; text-transform: uppercase; }
+        .form-input, .form-textarea { width: 100%; padding: 14px 16px; background: rgba(3, 5, 10, 0.6); border: 1px solid var(--border); border-radius: 8px; color: #fff; font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: 0.2s; }
         .form-input:focus, .form-textarea:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(59, 130, 246, 0.2); }
         .form-textarea { resize: vertical; min-height: 100px; }
-
         .stars-input { display: flex; gap: 6px; font-size: 24px; color: #475569; cursor: pointer; }
         .stars-input span { transition: 0.2s; }
         .stars-input span.active { color: #facc15; }
         .stars-input span:hover { transform: scale(1.1); }
-
-        .btn-submit {
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 700;
-            font-size: 14px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: 0.25s;
-        }
+        .btn-submit { width: 100%; padding: 16px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: none; border-radius: 8px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 14px; text-transform: uppercase; cursor: pointer; transition: 0.25s; }
         .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 0 25px var(--accent-glow); }
         .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
         .form-msg { margin-top: 15px; font-size: 14px; text-align: center; font-weight: 600; display: none; }
         .form-msg.success { display: block; color: #4ade80; }
         .form-msg.error { display: block; color: #f87171; }
 
         /* Калькулятор */
-        .calc-box {
-            background: linear-gradient(180deg, rgba(15, 27, 56, 0.85) 0%, rgba(7, 12, 26, 0.95) 100%);
-            border: 2px solid var(--accent);
-            border-radius: 16px;
-            padding: 40px; /* Увеличили отступы */
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 40px;
-            align-items: center;
-            box-shadow: 0 0 40px rgba(37, 99, 235, 0.15);
-        }
+        .calc-box { background: linear-gradient(180deg, rgba(15, 27, 56, 0.85) 0%, rgba(7, 12, 26, 0.95) 100%); border: 2px solid var(--accent); border-radius: 16px; padding: 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; box-shadow: 0 0 40px rgba(37, 99, 235, 0.15); }
         .calc-group { margin-bottom: 28px; }
-        .calc-label {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 15px; 
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #93c5fd;
-            margin-bottom: 16px;
-            display: block;
-        }
+        .calc-label { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase; color: #93c5fd; margin-bottom: 16px; display: block; }
         .calc-opts { display: flex; gap: 14px; flex-wrap: wrap; }
-        
-        /* ИЗМЕНЕНО: Кнопки стали ОГРОМНЫМИ и кликабельными */
-        .opt-btn {
-            padding: 18px 28px; /* Увеличили размер */
-            background: rgba(255, 255, 255, 0.04);
-            border: 2px solid rgba(255, 255, 255, 0.1); 
-            border-radius: 12px;
-            color: #fff;
-            font-weight: 700;
-            font-size: 16px; /* Шрифт больше */
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            min-width: 180px; /* Чтобы были широкие */
-            text-align: center;
-        }
-        .opt-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(59, 130, 246, 0.6);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-        }
-        .opt-btn.selected { 
-            background: var(--accent); 
-            border-color: var(--accent); 
-            box-shadow: 0 0 25px var(--accent-glow);
-            transform: translateY(-3px);
-        }
-
-        .calc-res {
-            background: rgba(3, 5, 10, 0.7);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 26px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
+        .opt-btn { padding: 18px 28px; background: rgba(255, 255, 255, 0.04); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); min-width: 180px; text-align: center; }
+        .opt-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(59, 130, 246, 0.6); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+        .opt-btn.selected { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 25px var(--accent-glow); transform: translateY(-3px); }
+        .calc-res { background: rgba(3, 5, 10, 0.7); border: 1px solid var(--border); border-radius: 12px; padding: 26px; text-align: center; display: flex; flex-direction: column; gap: 15px; }
         .res-label { font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
-        .res-price {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 900;
-            font-size: 44px;
-            margin: 0;
-            color: #fff;
-            line-height: 1;
-        }
+        .res-price { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 44px; margin: 0; color: #fff; line-height: 1; }
         .res-sub { font-size: 13px; color: #60a5fa; font-weight: 600; }
 
-        /* Блок оплаты */
-        .pay-info {
-            background: rgba(33, 160, 56, 0.1);
-            border: 1px dashed var(--sber-green);
-            border-radius: 10px;
-            padding: 14px;
-            text-align: left;
-            font-size: 13px;
-            margin-bottom: 5px;
-        }
-        .pay-info-title {
-            color: var(--sber-green);
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            font-size: 11px;
-            letter-spacing: 0.5px;
-        }
-        .pay-card-num {
-            font-family: monospace;
-            font-size: 15px;
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: 0.5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.3);
-            padding: 8px 10px;
-            border-radius: 6px;
-            margin-bottom: 8px;
-        }
+        .pay-info { background: rgba(33, 160, 56, 0.1); border: 1px dashed var(--sber-green); border-radius: 10px; padding: 14px; text-align: left; font-size: 13px; margin-bottom: 5px; }
+        .pay-info-title { color: var(--sber-green); font-weight: 800; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
+        .pay-card-num { font-family: monospace; font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.3); padding: 8px 10px; border-radius: 6px; margin-bottom: 8px; }
         .pay-card-num span { user-select: all; }
-        .copy-btn {
-            background: transparent;
-            border: none;
-            color: var(--sber-green);
-            cursor: pointer;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            transition: 0.2s;
-        }
+        .copy-btn { background: transparent; border: none; color: var(--sber-green); cursor: pointer; font-size: 11px; font-weight: 700; text-transform: uppercase; transition: 0.2s; }
         .copy-btn:hover { color: #fff; }
-        .pay-note {
-            color: #94a3b8;
-            font-size: 11px;
-            line-height: 1.3;
-        }
+        .pay-note { color: #94a3b8; font-size: 11px; line-height: 1.3; }
 
-        /* Новые стили для условий и галочки */
-        .agree-label {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin: 15px 0;
-            font-size: 12px;
-            color: #94a3b8;
-            cursor: pointer;
-            text-align: left;
-            line-height: 1.4;
-        }
-        .agree-label input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            accent-color: var(--accent);
-            margin-top: 1px;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .agree-label a {
-            color: var(--accent);
-            text-decoration: underline;
-            cursor: pointer;
-        }
-        .btn-primary:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-            box-shadow: none;
-            transform: none;
-        }
+        .agree-label { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; font-size: 12px; color: #94a3b8; cursor: pointer; text-align: left; line-height: 1.4; }
+        .agree-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); margin-top: 1px; cursor: pointer; flex-shrink: 0; }
+        .agree-label a { color: var(--accent); text-decoration: underline; cursor: pointer; }
+        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; transform: none; }
 
-        /* Модалка для условий */
-        .terms-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 4, 10, 0.9);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            backdrop-filter: blur(5px);
-        }
+        .terms-modal { display: none; position: fixed; inset: 0; background: rgba(2, 4, 10, 0.9); z-index: 2000; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
         .terms-modal.open { display: flex; }
-        .terms-content {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 30px;
-            max-width: 600px;
-            max-height: 80vh;
-            overflow-y: auto;
-            text-align: left;
-        }
-        .terms-content h3 {
-            font-family: 'Unbounded', sans-serif;
-            color: var(--accent);
-            margin-bottom: 15px;
-            font-size: 20px;
-        }
-        .terms-content p {
-            font-size: 14px;
-            color: #cbd5e1;
-            margin-bottom: 12px;
-            line-height: 1.5;
-        }
-        .terms-content ul {
-            margin-left: 20px;
-            margin-bottom: 15px;
-            color: #cbd5e1;
-            font-size: 14px;
-        }
+        .terms-content { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 30px; max-width: 600px; max-height: 80vh; overflow-y: auto; text-align: left; }
+        .terms-content h3 { font-family: 'Unbounded', sans-serif; color: var(--accent); margin-bottom: 15px; font-size: 20px; }
+        .terms-content p { font-size: 14px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.5; }
+        .terms-content ul { margin-left: 20px; margin-bottom: 15px; color: #cbd5e1; font-size: 14px; }
         .terms-content li { margin-bottom: 8px; }
-        .btn-close-terms {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: #fff;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 700;
-            margin-top: 10px;
-        }
+        .btn-close-terms { background: transparent; border: 1px solid var(--border); color: #fff; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 700; margin-top: 10px; }
 
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 4, 10, 0.92);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            backdrop-filter: blur(8px);
-        }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(2, 4, 10, 0.92); z-index: 1000; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(8px); }
         .modal.open { display: flex; }
         .modal img { max-width: 95%; max-height: 90vh; border-radius: 12px; border: 1px solid var(--accent); }
 
-        footer {
-            margin-top: 60px;
-            padding: 36px 0;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            color: #64748b;
-            font-weight: 700;
-            font-size: 13px;
+        /* ИЗМЕНЕНО: Плавающая кнопка Telegram */
+        .fab-tg {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(42, 171, 238, 0.5);
+            z-index: 999;
+            transition: all 0.3s ease;
+            text-decoration: none;
         }
+        .fab-tg:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 8px 30px rgba(42, 171, 238, 0.8);
+        }
+        .fab-tg svg {
+            width: 30px;
+            height: 30px;
+            fill: #fff;
+            margin-right: 2px;
+        }
+
+        footer { margin-top: 60px; padding: 36px 0; border-top: 1px solid var(--border); text-align: center; color: #64748b; font-weight: 700; font-size: 13px; }
 
         @media (max-width: 768px) {
             .grid, .yt-grid { grid-template-columns: 1fr; }
             .calc-box { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
             .nav-links .btn-outline { display: none; }
             .review-form-wrapper { padding: 20px; }
-            .opt-btn { width: 100%; min-width: 100%; } /* На телефоне кнопки на всю ширину */
+            .opt-btn { width: 100%; min-width: 100%; }
+            .fab-tg { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+            .fab-tg svg { width: 24px; height: 24px; }
         }
     </style>
 </head>
@@ -659,8 +409,30 @@
                 <p>Проработанный свет, объёмная 3D-типографика и плотная композиция для YouTube. Обложки, которые поднимают CTR.</p>
                 <div class="hero-btns">
                     <a href="https://t.me/qw0TAA" class="btn btn-primary" target="_blank" rel="noopener">✦ Написать в ЛС</a>
-                    <a href="#reviews" class="btn btn-outline">✦ Отзывы</a>
-                    <a href="https://t.me/qwotaa_design" class="btn btn-outline" target="_blank" rel="noopener">✦ Канал с работами</a>
+                    <!-- ИЗМЕНЕНО: Онлайн статус -->
+                    <div class="online-status">
+                        <div class="online-dot"></div>
+                        В сети (отвечу быстро)
+                    </div>
+                    <a href="https://t.me/qwotaa_design" class="btn btn-outline" target="_blank" rel="noopener" style="margin-left: 10px;">✦ Канал с работами</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- НОВОЕ: Слайдер До/После -->
+        <section class="compare-section">
+            <div class="container">
+                <div class="compare-wrapper" id="compareWrapper">
+                    <!-- Замени before.jpg и after.jpg на свои картинки -->
+                    <img src="before.jpg" class="compare-img" alt="До">
+                    <img src="after.jpg" class="compare-img compare-after" id="afterImg" alt="После">
+                    
+                    <div class="compare-label label-before">До</div>
+                    <div class="compare-label label-after">После</div>
+                    
+                    <div class="compare-slider" id="compareSlider">
+                        <div class="compare-handle"></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -787,6 +559,51 @@
             </div>
         </section>
 
+        <!-- НОВОЕ: FAQ -->
+        <section id="faq">
+            <div class="container">
+                <h2 class="section-title" style="margin-bottom:32px; text-align: center;">✦ Частые <span>вопросы</span></h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">Как происходит оплата и сколько ждать?</div>
+                        <div class="faq-icon">+</div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                Вы вносите 50% предоплаты на карту Сбера. После этого я приступаю к работе. Обычно это занимает 2–3 часа. Готовый черновик присылаю с водяным знаком. Если всё устраивает — вносите вторую половину, и я отдаю чистый файл.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Что если мне не понравится результат?</div>
+                        <div class="faq-icon">+</div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                Я всегда иду навстречу и делаю бесплатные правки по тексту, свету или цвету. Мы вместе доводим превью до идеала. Если же вам нужна абсолютно другая идея (полная переделка с нуля), это будет считаться новым заказом.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Дадите ли вы исходники (PSD файл)?</div>
+                        <div class="faq-icon">+</div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                Нет, исходные рабочие файлы не передаются. Вы получаете готовое превью в высоком качестве (FullHD / 2K), которое сразу можно загружать на YouTube.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Как быстро вы отвечаете?</div>
+                        <div class="faq-icon">+</div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                Я стараюсь отвечать в течение 15–30 минут в рабочее время. Если вы пишете ночью, я обязательно отвечу утром первым делом.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="reviews">
             <div class="container">
                 <div class="sec-head">
@@ -864,14 +681,12 @@
                             ⚠️ Работа начинается после 50% предоплаты
                         </div>
 
-                        <!-- Блок оплаты картой -->
                         <div class="pay-info" style="margin-top:5px;">
                             <div class="pay-info-title">💳 Оплата на карту Сбер (50%)</div>
                             <div class="pay-card-num">
                                 <span id="sber-card">2202 2089 0306 9939</span>
                                 <button class="copy-btn" onclick="copyCard(this)">Копировать</button>
                             </div>
-                            <!-- ИЗМЕНЕНО: Добавлен автоматический подсчет 50% -->
                             <div class="pay-note" style="margin-bottom:8px;">
                                 К оплате сейчас: <strong id="prepay-amount" style="color:#fff; font-size:14px;">150 ₽</strong>
                             </div>
@@ -895,6 +710,13 @@
     <footer>
         ✦ qwoTAA! | Preview &amp; Design — Сделано для тех, кому важен высокий CTR
     </footer>
+
+    <!-- Плавающая кнопка Telegram -->
+    <a href="https://t.me/qw0TAA" target="_blank" rel="noopener" class="fab-tg" title="Написать в Telegram">
+        <svg viewBox="0 0 24 24">
+            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path>
+        </svg>
+    </a>
 
     <!-- Модалка для картинок -->
     <div class="modal" id="modal" onclick="closeModal()">
@@ -934,6 +756,40 @@
             if (e.key === 'Escape') closeModal();
         });
 
+        // --- Логика Слайдера До/После ---
+        const compareWrapper = document.getElementById('compareWrapper');
+        const compareSlider = document.getElementById('compareSlider');
+        const afterImg = document.getElementById('afterImg');
+        let isDragging = false;
+
+        function moveSlider(x) {
+            const rect = compareWrapper.getBoundingClientRect();
+            let position = ((x - rect.left) / rect.width) * 100;
+            if (position < 0) position = 0;
+            if (position > 100) position = 100;
+            
+            compareSlider.style.left = position + '%';
+            afterImg.style.clipPath = `polygon(${position}% 0, 100% 0, 100% 100%, ${position}% 100%)`;
+        }
+
+        compareWrapper.addEventListener('mousedown', (e) => { isDragging = true; moveSlider(e.clientX); });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        window.addEventListener('mousemove', (e) => { if (isDragging) moveSlider(e.clientX); });
+        
+        compareWrapper.addEventListener('touchstart', (e) => { isDragging = true; moveSlider(e.touches[0].clientX); });
+        window.addEventListener('touchend', () => { isDragging = false; });
+        window.addEventListener('touchmove', (e) => { if (isDragging) moveSlider(e.touches[0].clientX); });
+
+        // --- Логика FAQ ---
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const parent = item.parentElement;
+                // Закрываем остальные, если нужно (опционально)
+                // document.querySelectorAll('.faq-item').forEach(i => { if(i !== parent) i.classList.remove('open'); });
+                parent.classList.toggle('open');
+            });
+        });
+
         function setView(mode) {
             const grid = document.getElementById('view-grid');
             const yt = document.getElementById('view-yt');
@@ -968,7 +824,6 @@
             document.getElementById('total-price').innerText = total + ' ₽';
             document.getElementById('total-desc').innerText = `${curQty} шт. • ${currentSpeedName} • Правки 0 ₽`;
             
-            // ИЗМЕНЕНО: Автоматический подсчет 50% предоплаты
             const prepay = Math.ceil(total / 2);
             document.getElementById('prepay-amount').innerText = prepay + ' ₽';
 
