@@ -380,38 +380,9 @@
                 </div>
 
                 <!-- YouTube-режим -->
-                <div class="yt-grid" id="view-yt">
-                    <div class="yt-card">
-                        <div class="yt-thumb">
-                            <img src="1.jpg" alt="Видео 1">
-                            <span class="yt-time">14:28</span>
-                        </div>
-                        <div class="yt-info">
-                            <div class="yt-ava">Q</div>
-                            <div>
-                                <div class="yt-title">ЭТОГО ГЕРОЯ СЛОМАЛИ В НОВОМ ПАТЧЕ! 54.66% ВИНРЕЙТА</div>
-                                <div class="yt-meta">qwoTAA Gaming • 142 тыс. просмотров • 2 дня назад</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="yt-card">
-                        <div class="yt-thumb">
-                            <img src="2.jpg" alt="Видео 2">
-                            <span class="yt-time">18:05</span>
-                        </div>
-                        <div class="yt-info">
-                            <div class="yt-ava">D</div>
-                            <div>
-                                <div class="yt-title">РАЗБОР ПАТЧА 7.42 — ВСЕ БАФФЫ И НЁРФЫ ЗА 15 МИНУТ</div>
-                                <div class="yt-meta">Dota Analytics • 89 тыс. просмотров • 5 часов назад</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="yt-card">
-                        <div class="yt-thumb">
-                            <img src="3.jpg" alt="Видео 3">
-                            <span class="yt-time">11:42</span>
-                        </div>
+                <div class="yt-grid" id="view-yt" style="grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));">
+                    <div class="yt-card" onclick="openModal('1.jpg')">
+                        <div class="yt-thumb"><img src="1.jpg" alt="Видео 1"><span class="yt-time">11:42</span></div>
                         <div class="yt-info">
                             <div class="yt-ava">C</div>
                             <div>
@@ -420,16 +391,33 @@
                             </div>
                         </div>
                     </div>
-                    <div class="yt-card">
-                        <div class="yt-thumb">
-                            <img src="4.jpg" alt="Видео 4">
-                            <span class="yt-time">12:10</span>
-                        </div>
+                    <div class="yt-card" onclick="openModal('2.jpg')">
+                        <div class="yt-thumb"><img src="2.jpg" alt="Видео 2"><span class="yt-time">12:10</span></div>
                         <div class="yt-info">
                             <div class="yt-ava">P</div>
                             <div>
                                 <div class="yt-title">5 СЕКРЕТНЫХ СОВЕТОВ ПРИ ИГРЕ С AWP ОТ ПРО-ИГРОКОВ</div>
                                 <div class="yt-meta">PRO Aim • 64 тыс. просмотров • 3 дня назад</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="yt-card" onclick="openModal('3.jpg')">
+                        <div class="yt-thumb"><img src="3.jpg" alt="Видео 3"><span class="yt-time">18:05</span></div>
+                        <div class="yt-info">
+                            <div class="yt-ava">D</div>
+                            <div>
+                                <div class="yt-title">РАЗБОР ПАТЧА 7.42 — ВСЕ БАФФЫ И НЁРФЫ ЗА 15 МИНУТ</div>
+                                <div class="yt-meta">Dota Analytics • 89 тыс. просмотров • 5 часов назад</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="yt-card" onclick="openModal('4.jpg')">
+                        <div class="yt-thumb"><img src="4.jpg" alt="Видео 4"><span class="yt-time">14:28</span></div>
+                        <div class="yt-info">
+                            <div class="yt-ava">Q</div>
+                            <div>
+                                <div class="yt-title">ЭТОГО ГЕРОЯ СЛОМАЛИ В НОВОМ ПАТЧЕ! 54.66% ВИНРЕЙТА</div>
+                                <div class="yt-meta">qwoTAA Gaming • 142 тыс. просмотров • 2 дня назад</div>
                             </div>
                         </div>
                     </div>
