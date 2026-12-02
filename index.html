@@ -68,6 +68,7 @@
             transition: all 0.25s ease;
             cursor: pointer;
             border: none;
+            text-align: center;
         }
 
         .btn-primary {
@@ -363,7 +364,7 @@
             padding: 14px;
             text-align: left;
             font-size: 13px;
-            margin-top: 4px;
+            margin-bottom: 5px;
         }
         .pay-info-title {
             color: var(--sber-green);
@@ -629,8 +630,6 @@
                         <div class="res-price" id="total-price">300 ₽</div>
                         <div class="res-sub" id="total-desc">1 шт. • Обычный (2-3ч) • Правки 0 ₽</div>
                         
-                        <a href="https://t.me/qw0TAA" target="_blank" rel="noopener" class="btn btn-primary" id="order-link" style="width:100%;">✦ Заказать в ЛС</a>
-                        
                         <!-- Блок оплаты Сбер -->
                         <div class="pay-info">
                             <div class="pay-info-title">💳 Оплата на Сбер</div>
@@ -640,6 +639,8 @@
                             </div>
                             <div class="pay-note">После перевода отправьте скриншот чека в Telegram. Получатель: <strong>Дмитрий Тямаков</strong></div>
                         </div>
+
+                        <a href="https://t.me/qw0TAA" target="_blank" rel="noopener" class="btn btn-primary" id="order-link" style="width:100%;">✦ Уведомить продавца о покупке</a>
                         
                     </div>
                 </div>
@@ -697,7 +698,8 @@
             document.getElementById('total-price').innerText = total + ' ₽';
             document.getElementById('total-desc').innerText = `${curQty} шт. • ${speedName} • Правки 0 ₽`;
 
-            const text = encodeURIComponent(`Привет! Ознакомился с правилами сделки. Хочу заказать превью (${curQty} шт., срок: ${speedName}) на сумму ${total} ₽.`);
+            // Формируем текст для уведомления продавца
+            const text = encodeURIComponent(`Привет! Я оплатил заказ на сумму ${total} ₽. Детали: ${curQty} шт., срок: ${speedName}. Прикрепляю скриншот чека.`);
             document.getElementById('order-link').href = `https://t.me/qw0TAA?text=${text}`;
         }
 
