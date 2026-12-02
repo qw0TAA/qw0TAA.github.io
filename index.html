@@ -400,36 +400,49 @@
             background: linear-gradient(180deg, rgba(15, 27, 56, 0.85) 0%, rgba(7, 12, 26, 0.95) 100%);
             border: 2px solid var(--accent);
             border-radius: 16px;
-            padding: 32px;
+            padding: 40px; /* Увеличили отступы */
             display: grid;
             grid-template-columns: 1.3fr 1fr;
-            gap: 32px;
+            gap: 40px;
             align-items: center;
             box-shadow: 0 0 40px rgba(37, 99, 235, 0.15);
         }
-        .calc-group { margin-bottom: 22px; }
+        .calc-group { margin-bottom: 28px; }
         .calc-label {
             font-family: 'Unbounded', sans-serif;
-            font-size: 13px;
+            font-size: 14px; /* Чуть больше */
             font-weight: 700;
             text-transform: uppercase;
             color: #93c5fd;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             display: block;
         }
-        .calc-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+        .calc-opts { display: flex; gap: 12px; flex-wrap: wrap; }
+        
+        /* ИЗМЕНЕНО: Сочные и большие кнопки */
         .opt-btn {
-            padding: 12px 18px;
+            padding: 16px 24px; /* Увеличили размер */
             background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
-            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Сделали границу чуть виднее */
+            border-radius: 10px;
             color: #fff;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 15px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
-        .opt-btn.selected { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
+        .opt-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-2px);
+        }
+        .opt-btn.selected { 
+            background: var(--accent); 
+            border-color: var(--accent); 
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-2px);
+        }
 
         .calc-res {
             background: rgba(3, 5, 10, 0.7);
@@ -628,7 +641,7 @@
 
         @media (max-width: 768px) {
             .grid, .yt-grid { grid-template-columns: 1fr; }
-            .calc-box { grid-template-columns: 1fr; }
+            .calc-box { grid-template-columns: 1fr; padding: 24px; }
             .nav-links .btn-outline { display: none; }
             .review-form-wrapper { padding: 20px; }
         }
@@ -849,8 +862,9 @@
                         <div class="calc-group">
                             <span class="calc-label">2. Срочность выполнения:</span>
                             <div class="calc-opts" id="speed-opts">
-                                <button class="opt-btn selected" onclick="selectSpeed(0, 'Обычный (2-3ч)', this)">Обычный (2–3ч)</button>
-                                <button class="opt-btn" onclick="selectSpeed(100, 'Срочно за 1ч', this)">Срочно за 1ч (+100 ₽)</button>
+                                <!-- ИЗМЕНЕНО: передаем false и true -->
+                                <button class="opt-btn selected" onclick="selectSpeed(false, this)">Обычный (2–3ч)</button>
+                                <button class="opt-btn" onclick="selectSpeed(true, this)">Срочно (+100 ₽/шт)</button>
                             </div>
                         </div>
                     </div>
@@ -956,14 +970,24 @@
         }
 
         // --- Логика калькулятора ---
-        let curQty = 1, basePrice = 300, extraSpeed = 0, speedName = 'Обычный (2-3ч)';
+        let curQty = 1, basePrice = 300, extraSpeed = false;
 
+        // ИЗМЕНЕНО: Теперь считаем наценку динамически и красиво пишем время
         function updateCalc() {
-            const total = basePrice + extraSpeed;
-            document.getElementById('total-price').innerText = total + ' ₽';
-            document.getElementById('total-desc').innerText = `${curQty} шт. • ${speedName} • Правки 0 ₽`;
+            let speedExtraCost = 0;
+            let currentSpeedName = 'Обычный (2-3ч)';
 
-            const text = encodeURIComponent(`Привет! Я оплатил заказ на сумму ${total} ₽. Детали: ${curQty} шт., срок: ${speedName}. Прикрепляю скриншот чека.`);
+            if (extraSpeed === true) {
+                speedExtraCost = 100 * curQty; // Умножаем 100 руб на количество
+                currentSpeedName = `Срочно (${curQty}ч)`; // Пишем правильное количество часов
+            }
+
+            const total = basePrice + speedExtraCost;
+            
+            document.getElementById('total-price').innerText = total + ' ₽';
+            document.getElementById('total-desc').innerText = `${curQty} шт. • ${currentSpeedName} • Правки 0 ₽`;
+
+            const text = encodeURIComponent(`Привет! Я оплатил заказ на сумму ${total} ₽. Детали: ${curQty} шт., срок: ${currentSpeedName}. Прикрепляю скриншот чека.`);
             document.getElementById('order-link').href = `https://t.me/qw0TAA?text=${text}`;
         }
 
@@ -974,8 +998,8 @@
             updateCalc();
         }
 
-        function selectSpeed(extra, name, el) {
-            extraSpeed = extra; speedName = name;
+        function selectSpeed(isUrgent, el) {
+            extraSpeed = isUrgent; 
             document.querySelectorAll('#speed-opts .opt-btn').forEach(b => b.classList.remove('selected'));
             el.classList.add('selected');
             updateCalc();
@@ -1018,7 +1042,6 @@
             document.getElementById('termsModal').classList.remove('open');
         }
         
-        // Закрытие модалки условий по клику вне окна
         document.getElementById('termsModal').addEventListener('click', function(e) {
             if (e.target === this) closeTerms();
         });
@@ -1061,7 +1084,6 @@
         });
         stars.forEach(s => s.classList.add('active'));
 
-        // Отправка формы отзыва
         document.getElementById('reviewForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             
@@ -1118,7 +1140,6 @@
             }
         });
 
-        // --- Экранирование HTML (защита от XSS) ---
         function escapeHTML(str) {
             return String(str)
                 .replace(/&/g, '&amp;')
@@ -1128,7 +1149,6 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // --- Средняя оценка ---
         function renderAvgRating(reviews) {
             const box = document.getElementById('avgRating');
             const numEl = document.getElementById('avgRatingNum');
@@ -1166,7 +1186,6 @@
             box.style.display = 'flex';
         }
 
-        // --- Загрузка отзывов из бота ---
         async function loadReviews() {
             if (!REVIEWS_FEED_URL) return;
             const container = document.getElementById('reviews-container');
