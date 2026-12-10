@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>qwoTAA! | Превью для YouTube — черновик бесплатно, оплата после</title>
-    <meta name="description" content="Кликабельные превью для YouTube. Черновик с ватермарком — бесплатно, оплата только после согласования. 3D-типографика, свет, быстрые сроки.">
+    <title>qwoTAA! | Качественные превью для YouTube</title>
+    <meta name="description" content="Качественные превью для YouTube. Черновик с ватермарком — бесплатно, оплата только после согласования. 3D-типографика, свет, быстрые сроки.">
 
     <link rel="icon" type="image/png" href="/favicon.png">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="qwoTAA! | Превью для YouTube">
-    <meta property="og:description" content="Черновик с ватермарком — бесплатно. Понравилось — оплата, потом чистый файл. Превью, которые поднимают CTR.">
+    <meta property="og:title" content="qwoTAA! | Качественные превью для YouTube">
+    <meta property="og:description" content="Черновик с ватермарком — бесплатно. Понравилось — оплата, потом чистый файл. Качественные превью для YouTube.">
     <meta property="og:image" content="1.jpg">
     <meta property="og:url" content="https://qw0taa.github.io/">
     <meta name="twitter:card" content="summary_large_image">
@@ -68,13 +68,14 @@
             line-height: 1.5;
             overflow-x: hidden;
             transition: background 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
         /* ===== HEADER ===== */
         header {
-            padding: 18px 0;
+            padding: 16px 0;
             border-bottom: 1px solid var(--border-soft);
             backdrop-filter: blur(14px);
             position: sticky;
@@ -112,6 +113,8 @@
             transition: 0.2s;
             font-size: 15px;
             line-height: 1;
+            height: 40px;
+            width: 40px;
         }
         .theme-toggle:hover { background: var(--card-bg); border-color: var(--border); }
 
@@ -133,6 +136,7 @@
             border: none;
             text-align: center;
             white-space: nowrap;
+            height: 40px;
         }
 
         .btn-primary {
@@ -150,7 +154,7 @@
         .btn-outline:hover { border-color: var(--border); color: var(--accent); }
 
         /* ===== HERO ===== */
-        .hero { padding: 90px 0 48px; text-align: center; position: relative; }
+        .hero { padding: 88px 0 44px; text-align: center; position: relative; }
 
         .badge {
             display: inline-flex;
@@ -165,17 +169,17 @@
             letter-spacing: 1.2px;
             text-transform: uppercase;
             color: var(--accent);
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         h1 {
             font-family: 'Unbounded', sans-serif;
             font-weight: 900;
-            font-size: clamp(32px, 5.5vw, 62px);
+            font-size: clamp(32px, 5.5vw, 60px);
             line-height: 1.06;
             text-transform: uppercase;
             letter-spacing: -1.5px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             background: linear-gradient(180deg, var(--text-main) 25%, var(--accent) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -183,7 +187,7 @@
 
         .hero p {
             max-width: 600px;
-            margin: 0 auto 34px;
+            margin: 0 auto 32px;
             font-size: 17px;
             font-weight: 500;
             color: var(--text-muted);
@@ -214,7 +218,7 @@
         }
 
         /* ===== COMPARE ===== */
-        .compare-section { padding: 20px 0 60px; }
+        .compare-section { padding: 16px 0 60px; }
         .compare-wrapper {
             position: relative;
             width: 100%;
@@ -272,8 +276,8 @@
         .label-after { right: 18px; border: 1px solid var(--accent); }
 
         /* ===== SECTIONS ===== */
-        section { padding: 56px 0; }
-        .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 30px; }
+        section { padding: 54px 0; }
+        .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
         .section-title { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(22px, 3.8vw, 34px); text-transform: uppercase; letter-spacing: -1px; color: var(--text-main); }
         .section-title span { color: var(--accent); }
 
@@ -327,20 +331,19 @@
         .faq-item.open .faq-answer { max-height: 320px; transition: max-height 0.3s ease-in; }
 
         /* ===== REVIEWS ===== */
-        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 32px; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 28px; }
         .rev-card { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
         .rev-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .rev-user { font-weight: 800; color: var(--accent); font-size: 15px; }
         .rev-stars { color: var(--warn); letter-spacing: 2px; font-size: 14px; }
         .rev-body { font-size: 14px; color: var(--text-main); line-height: 1.5; }
-        .rev-empty { background: var(--card-bg); border: 1px dashed var(--border); border-radius: 14px; padding: 32px; text-align: center; color: var(--text-muted); font-weight: 600; }
 
         .avg-rating { display: flex; align-items: center; gap: 18px; background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 14px; padding: 18px 22px; margin-bottom: 22px; flex-wrap: wrap; }
         .avg-rating-num { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 38px; line-height: 1; color: var(--warn); }
         .avg-rating-stars { color: var(--warn); font-size: 18px; letter-spacing: 2px; }
         .avg-rating-count { font-size: 13px; color: var(--text-muted); font-weight: 600; }
 
-        .review-form-wrapper { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 16px; padding: 30px; margin-top: 20px; }
+        .review-form-wrapper { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 16px; padding: 30px; }
         .review-form-wrapper h3 { font-family: 'Unbounded', sans-serif; font-size: 19px; margin-bottom: 20px; color: var(--text-main); }
         .form-group { margin-bottom: 18px; }
         .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -399,6 +402,10 @@
 
         footer { margin-top: 60px; padding: 34px 0; border-top: 1px solid var(--border-soft); text-align: center; color: var(--text-muted); font-weight: 600; font-size: 13px; }
 
+        /* ===== REVEAL ===== */
+        .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal.visible { opacity: 1; transform: none; }
+
         @media (max-width: 768px) {
             .grid, .yt-grid { grid-template-columns: 1fr; }
             .calc-box { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
@@ -407,8 +414,14 @@
             .opt-btn { width: 100%; min-width: 100%; }
             .fab-tg { bottom: 18px; right: 18px; width: 50px; height: 50px; }
             .fab-tg svg { width: 24px; height: 24px; }
-            .hero { padding: 64px 0 36px; }
+            .hero { padding: 60px 0 32px; }
             .calc-res { padding: 20px; }
+            .btn { padding: 12px 18px; font-size: 10px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .online-dot { animation: none; }
         }
     </style>
 </head>
@@ -430,8 +443,8 @@
         <section class="hero">
             <div class="container">
                 <div class="badge">✦ Preview &amp; Graphic Design</div>
-                <h1>Кликабельные превью,<br>на которые жмут</h1>
-                <p>Проработанный свет, объёмная 3D-типографика и плотная композиция для YouTube. Сначала показываю черновик с ватермарком — оплата только если понравится.</p>
+                <h1>Качественные превью<br>для YouTube</h1>
+                <p>Проработанный свет, объёмная 3D-типографика и плотная композиция. Сначала показываю черновик с ватермарком — оплата только если понравится.</p>
                 <div class="hero-btns">
                     <a href="https://t.me/feedbaq_bot" class="btn btn-primary" target="_blank" rel="noopener">✦ Написать в Telegram</a>
                     <div class="online-status">
@@ -459,7 +472,7 @@
             </div>
         </section>
 
-        <section id="works">
+        <section id="works" class="reveal">
             <div class="container">
                 <div class="sec-head">
                     <h2 class="section-title">✦ Примеры <span>работ</span></h2>
@@ -529,9 +542,9 @@
             </div>
         </section>
 
-        <section id="steps">
+        <section id="steps" class="reveal">
             <div class="container">
-                <h2 class="section-title" style="margin-bottom:32px;">✦ Как идёт <span>работа</span></h2>
+                <h2 class="section-title" style="margin-bottom:30px;">✦ Как идёт <span>работа</span></h2>
                 <div class="steps">
                     <div class="step-card">
                         <div class="step-num">01</div>
@@ -557,9 +570,9 @@
             </div>
         </section>
 
-        <section id="rules">
+        <section id="rules" class="reveal">
             <div class="container">
-                <h2 class="section-title" style="margin-bottom:32px;">✦ Правила <span>сделки</span></h2>
+                <h2 class="section-title" style="margin-bottom:30px;">✦ Правила <span>сделки</span></h2>
                 <div class="rules-grid">
                     <div class="rule-card">
                         <div class="rule-title">▸ Оплата после черновика</div>
@@ -581,9 +594,9 @@
             </div>
         </section>
 
-        <section id="faq">
+        <section id="faq" class="reveal">
             <div class="container">
-                <h2 class="section-title" style="margin-bottom:32px; text-align: center;">✦ Частые <span>вопросы</span></h2>
+                <h2 class="section-title" style="margin-bottom:30px; text-align: center;">✦ Частые <span>вопросы</span></h2>
                 <div class="faq-list">
                     <div class="faq-item">
                         <div class="faq-question">Как происходит оплата и сколько ждать?</div>
@@ -625,22 +638,17 @@
             </div>
         </section>
 
-        <section id="reviews">
+        <section id="reviews" class="reveal">
             <div class="container">
-                <div class="sec-head">
-                    <h2 class="section-title">✦ Отзывы <span>клиентов</span></h2>
-                </div>
-
-                <div class="avg-rating" id="avgRating" style="display:none;">
-                    <div class="avg-rating-num" id="avgRatingNum">0.0</div>
-                    <div>
-                        <div class="avg-rating-stars" id="avgRatingStars">☆☆☆☆☆</div>
-                        <div class="avg-rating-count" id="avgRatingCount">0 отзывов</div>
+                <div id="reviews-list-wrapper" style="display:none;">
+                    <div class="avg-rating" id="avgRating" style="display:none;">
+                        <div class="avg-rating-num" id="avgRatingNum">0.0</div>
+                        <div>
+                            <div class="avg-rating-stars" id="avgRatingStars">☆☆☆☆☆</div>
+                            <div class="avg-rating-count" id="avgRatingCount">0 отзывов</div>
+                        </div>
                     </div>
-                </div>
-
-                <div id="reviews-container" class="rev-empty">
-                    Загрузка отзывов...
+                    <div id="reviews-container" class="reviews-grid"></div>
                 </div>
 
                 <div class="review-form-wrapper">
@@ -672,9 +680,9 @@
             </div>
         </section>
 
-        <section id="calc">
+        <section id="calc" class="reveal">
             <div class="container">
-                <h2 class="section-title" style="margin-bottom:32px;">✦ Калькулятор <span>заказа</span></h2>
+                <h2 class="section-title" style="margin-bottom:30px;">✦ Калькулятор <span>заказа</span></h2>
                 <div class="calc-box">
                     <div>
                         <div class="calc-group">
@@ -717,7 +725,7 @@
     </main>
 
     <footer>
-        ✦ qwoTAA! | Preview &amp; Design — Сделано для тех, кому важен высокий CTR
+        ✦ qwoTAA! | Preview &amp; Design — Качественные превью для YouTube
     </footer>
 
     <a href="https://t.me/feedbaq_bot" target="_blank" rel="noopener" class="fab-tg" title="Написать в Telegram">
@@ -1019,19 +1027,19 @@
 
         async function loadReviews() {
             if (!REVIEWS_FEED_URL) return;
+            const listWrapper = document.getElementById('reviews-list-wrapper');
             const container = document.getElementById('reviews-container');
             try {
                 const res = await fetch(REVIEWS_FEED_URL);
                 const data = await res.json();
 
                 if (!data || !Array.isArray(data) || !data.length) {
-                    container.className = 'rev-empty';
-                    container.textContent = 'Пока нет отзывов — станьте первым!';
+                    listWrapper.style.display = 'none';
                     renderAvgRating([]);
                     return;
                 }
 
-                container.className = 'reviews-grid';
+                listWrapper.style.display = 'block';
                 container.innerHTML = data.map(r => {
                     const starsCount = Math.max(0, Math.min(5, parseInt(r.stars) || 0));
                     return `
@@ -1049,13 +1057,27 @@
 
             } catch (e) {
                 console.error("Ошибка при загрузке отзывов:", e);
-                container.className = 'rev-empty';
-                container.textContent = 'Не удалось загрузить отзывы. Попробуйте обновить страницу позже.';
+                listWrapper.style.display = 'none';
                 renderAvgRating([]);
             }
         }
 
         loadReviews();
+
+        // --- Reveal on scroll ---
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        } else {
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        }
     </script>
 </body>
 </html>
