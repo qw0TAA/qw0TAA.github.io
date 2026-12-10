@@ -3,68 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>qwoTAA! | Preview & Design</title>
-    <meta name="description" content="Кликабельные превью для YouTube. Высокий CTR, 3D-типографика, быстрые сроки. Заказать обложку для видео.">
+    <title>qwoTAA! | Превью для YouTube — черновик бесплатно, оплата после</title>
+    <meta name="description" content="Кликабельные превью для YouTube. Черновик с ватермарком — бесплатно, оплата только после согласования. 3D-типографика, свет, быстрые сроки.">
 
     <link rel="icon" type="image/png" href="/favicon.png">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="qwoTAA! | Кликабельные превью для YouTube">
-    <meta property="og:description" content="Проработанный свет, 3D-типографика и плотная композиция. Обложки, которые поднимают CTR.">
+    <meta property="og:title" content="qwoTAA! | Превью для YouTube">
+    <meta property="og:description" content="Черновик с ватермарком — бесплатно. Понравилось — оплата, потом чистый файл. Превью, которые поднимают CTR.">
     <meta property="og:image" content="1.jpg">
     <meta property="og:url" content="https://qw0taa.github.io/">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-dark: #03050a;
-            --accent: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.45);
-            --card-bg: rgba(11, 18, 36, 0.8);
-            --border: rgba(59, 130, 246, 0.25);
-            --sber-green: #21A038;
-            --text-main: #ffffff;
-            --text-muted: #94a3b8;
-            --bg-radial: radial-gradient(circle at 50% 0%, #0f214d 0%, var(--bg-dark) 55%);
-            --header-bg: rgba(3, 5, 10, 0.85);
-            --input-bg: rgba(3, 5, 10, 0.6);
+            --bg-dark: #04060c;
+            --accent: #4f8cff;
+            --accent-2: #7c3aed;
+            --accent-glow: rgba(79, 140, 255, 0.35);
+            --card-bg: rgba(12, 19, 36, 0.72);
+            --card-solid: #0c1324;
+            --border: rgba(79, 140, 255, 0.22);
+            --border-soft: rgba(255, 255, 255, 0.07);
+            --text-main: #f1f5ff;
+            --text-muted: #8b9bb8;
+            --bg-radial: radial-gradient(circle at 50% -10%, #142a5c 0%, var(--bg-dark) 60%);
+            --header-bg: rgba(4, 6, 12, 0.8);
+            --input-bg: rgba(4, 6, 12, 0.55);
+            --ok: #22c55e;
+            --warn: #facc15;
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
         }
 
         [data-theme="light"] {
-            --bg-dark: #f8fafc;
+            --bg-dark: #f6f8fc;
             --accent: #2563eb;
-            --accent-glow: rgba(37, 99, 235, 0.25);
-            --card-bg: rgba(255, 255, 255, 0.9);
-            --border: rgba(37, 99, 235, 0.2);
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --bg-radial: radial-gradient(circle at 50% 0%, #e0e7ff 0%, var(--bg-dark) 55%);
-            --header-bg: rgba(248, 250, 252, 0.9);
-            --input-bg: rgba(255, 255, 255, 0.8);
+            --accent-2: #7c3aed;
+            --accent-glow: rgba(37, 99, 235, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-solid: #ffffff;
+            --border: rgba(37, 99, 235, 0.18);
+            --border-soft: rgba(0, 0, 0, 0.06);
+            --text-main: #0b1220;
+            --text-muted: #5b6b85;
+            --bg-radial: radial-gradient(circle at 50% -10%, #dbe6ff 0%, var(--bg-dark) 60%);
+            --header-bg: rgba(246, 248, 252, 0.85);
+            --input-bg: rgba(255, 255, 255, 0.9);
+            --shadow-lg: 0 24px 60px rgba(30, 50, 100, 0.12);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
             background: var(--bg-radial);
             background-color: var(--bg-dark);
             color: var(--text-main);
             font-family: 'Inter', sans-serif;
-            line-height: 1.4;
+            line-height: 1.5;
             overflow-x: hidden;
             transition: background 0.3s, color 0.3s;
         }
 
         .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
+        /* ===== HEADER ===== */
         header {
-            padding: 22px 0;
-            border-bottom: 1px solid var(--border);
-            backdrop-filter: blur(12px);
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border-soft);
+            backdrop-filter: blur(14px);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -72,24 +84,25 @@
             transition: background 0.3s;
         }
 
-        .nav { display: flex; justify-content: space-between; align-items: center; }
+        .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 
         .logo {
             font-family: 'Unbounded', sans-serif;
             font-weight: 900;
-            font-size: 20px;
+            font-size: 19px;
             letter-spacing: -0.5px;
             text-transform: uppercase;
             color: var(--text-main);
+            white-space: nowrap;
         }
         .logo span { color: var(--accent); }
 
-        .nav-links { display: flex; gap: 12px; align-items: center;}
+        .nav-links { display: flex; gap: 10px; align-items: center; }
 
         .theme-toggle {
             background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 8px;
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
             color: var(--text-main);
             cursor: pointer;
             padding: 10px;
@@ -97,80 +110,86 @@
             align-items: center;
             justify-content: center;
             transition: 0.2s;
-            font-size: 16px;
+            font-size: 15px;
+            line-height: 1;
         }
-        .theme-toggle:hover { background: rgba(59, 130, 246, 0.1); }
+        .theme-toggle:hover { background: var(--card-bg); border-color: var(--border); }
 
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 14px 24px;
+            gap: 8px;
+            padding: 13px 22px;
             font-family: 'Unbounded', sans-serif;
             font-weight: 700;
-            font-size: 12px;
+            font-size: 11px;
             text-transform: uppercase;
+            letter-spacing: 0.4px;
             text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.25s ease;
+            border-radius: 10px;
+            transition: all 0.22s ease;
             cursor: pointer;
             border: none;
             text-align: center;
+            white-space: nowrap;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, #2563eb 100%);
             color: #fff;
-            box-shadow: 0 0 25px var(--accent-glow);
+            box-shadow: 0 8px 24px var(--accent-glow);
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 35px rgba(59, 130, 246, 0.75); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px var(--accent-glow); }
 
         .btn-outline {
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--card-bg);
             color: var(--text-main);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-soft);
         }
-        [data-theme="light"] .btn-outline { background: rgba(0, 0, 0, 0.04); }
-        .btn-outline:hover { background: rgba(59, 130, 246, 0.15); border-color: var(--accent); }
+        .btn-outline:hover { border-color: var(--border); color: var(--accent); }
 
-        .hero { padding: 80px 0 40px; text-align: center; }
+        /* ===== HERO ===== */
+        .hero { padding: 90px 0 48px; text-align: center; position: relative; }
 
         .badge {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             padding: 8px 16px;
-            background: rgba(59, 130, 246, 0.12);
+            background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 50px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
             color: var(--accent);
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         h1 {
             font-family: 'Unbounded', sans-serif;
             font-weight: 900;
-            font-size: clamp(30px, 5.5vw, 60px);
-            line-height: 1.08;
+            font-size: clamp(32px, 5.5vw, 62px);
+            line-height: 1.06;
             text-transform: uppercase;
             letter-spacing: -1.5px;
             margin-bottom: 22px;
-            background: linear-gradient(180deg, var(--text-main) 30%, var(--accent) 100%);
+            background: linear-gradient(180deg, var(--text-main) 25%, var(--accent) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            max-width: 620px;
-            margin: 0 auto 36px;
+            max-width: 600px;
+            margin: 0 auto 34px;
             font-size: 17px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-muted);
         }
 
-        .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center;}
+        .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center; }
 
         .online-status {
             display: inline-flex;
@@ -179,22 +198,22 @@
             font-size: 13px;
             font-weight: 600;
             color: var(--text-muted);
-            margin-left: 10px;
         }
         .online-dot {
-            width: 10px;
-            height: 10px;
-            background-color: #21A038;
+            width: 9px;
+            height: 9px;
+            background-color: var(--ok);
             border-radius: 50%;
-            box-shadow: 0 0 10px rgba(33, 160, 56, 0.8);
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
             animation: pulse 2s infinite;
         }
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(33, 160, 56, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(33, 160, 56, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(33, 160, 56, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+            70% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
         }
 
+        /* ===== COMPARE ===== */
         .compare-section { padding: 20px 0 60px; }
         .compare-wrapper {
             position: relative;
@@ -202,11 +221,12 @@
             max-width: 900px;
             margin: 0 auto;
             aspect-ratio: 16 / 9;
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
-            border: 2px solid var(--border);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
             user-select: none;
+            background: var(--card-solid);
         }
         .compare-img {
             position: absolute;
@@ -216,151 +236,168 @@
         }
         .compare-after { clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); }
         .compare-slider {
-            position: absolute; top: 0; left: 50%; width: 4px; height: 100%;
+            position: absolute; top: 0; left: 50%; width: 3px; height: 100%;
             background: var(--accent);
             transform: translateX(-50%);
             cursor: ew-resize; z-index: 10;
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+            box-shadow: 0 0 14px var(--accent-glow);
         }
         .compare-handle {
             position: absolute; top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            width: 40px; height: 40px;
+            width: 42px; height: 42px;
             background: #fff; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 0 15px rgba(0,0,0,0.5); color: var(--accent);
-            font-weight: 900; font-size: 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+            color: var(--accent);
         }
-        .compare-handle::before { 
-            content: ''; display: block; width: 0; height: 0; 
-            border-top: 6px solid transparent; border-bottom: 6px solid transparent; 
-            border-right: 8px solid var(--accent); margin-right: 4px;
+        .compare-handle::before {
+            content: ''; display: block; width: 0; height: 0;
+            border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+            border-right: 8px solid var(--accent); margin-right: 3px;
         }
-        .compare-handle::after { 
-            content: ''; display: block; width: 0; height: 0; 
-            border-top: 6px solid transparent; border-bottom: 6px solid transparent; 
-            border-left: 8px solid var(--accent); margin-left: 4px;
+        .compare-handle::after {
+            content: ''; display: block; width: 0; height: 0;
+            border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+            border-left: 8px solid var(--accent); margin-left: 3px;
         }
         .compare-label {
-            position: absolute; bottom: 20px; padding: 6px 12px;
+            position: absolute; bottom: 18px; padding: 6px 12px;
             background: rgba(0,0,0,0.7); color: #fff;
-            font-size: 12px; font-weight: 700; border-radius: 6px;
-            text-transform: uppercase; z-index: 5; pointer-events: none;
+            font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
+            border-radius: 6px; text-transform: uppercase;
+            z-index: 5; pointer-events: none;
         }
-        .label-before { left: 20px; }
-        .label-after { right: 20px; color: #fff; border: 1px solid var(--accent); }
+        .label-before { left: 18px; }
+        .label-after { right: 18px; border: 1px solid var(--accent); }
 
-        section { padding: 55px 0; }
-        .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+        /* ===== SECTIONS ===== */
+        section { padding: 56px 0; }
+        .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 30px; }
         .section-title { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(22px, 3.8vw, 34px); text-transform: uppercase; letter-spacing: -1px; color: var(--text-main); }
         .section-title span { color: var(--accent); }
 
-        .view-switch { display: inline-flex; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 4px; }
-        .switch-btn { padding: 10px 16px; font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); background: transparent; border: none; border-radius: 7px; cursor: pointer; transition: 0.2s; }
+        .view-switch { display: inline-flex; background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 12px; padding: 4px; }
+        .switch-btn { padding: 10px 15px; font-family: 'Unbounded', sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); background: transparent; border: none; border-radius: 8px; cursor: pointer; transition: 0.2s; }
         .switch-btn.active { background: var(--accent); color: #fff; }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
-        .work-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--card-bg); aspect-ratio: 16 / 9; cursor: pointer; transition: 0.3s; }
-        .work-card:hover { transform: scale(1.02); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+        /* ===== WORKS ===== */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+        .work-card {
+            border-radius: 14px; overflow: hidden; border: 1px solid var(--border-soft);
+            background: var(--card-solid); aspect-ratio: 16 / 9; cursor: pointer;
+            transition: 0.28s; position: relative;
+        }
+        .work-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); }
         .work-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        .yt-grid { display: none; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 22px; background: #0f0f0f; padding: 24px; border-radius: 16px; border: 1px solid #272727; }
+        .yt-grid { display: none; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 22px; background: #0f0f0f; padding: 24px; border-radius: 18px; border: 1px solid #272727; }
         .yt-card { cursor: pointer; }
         .yt-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
         .yt-thumb img { width: 100%; height: 100%; object-fit: cover; }
         .yt-time { position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, 0.85); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 6px; border-radius: 4px; }
         .yt-info { display: flex; gap: 12px; }
-        .yt-ava { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #7c3aed); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #fff; }
+        .yt-ava { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #fff; }
         .yt-title { font-weight: 700; font-size: 15px; color: #f1f1f1; margin-bottom: 4px; line-height: 1.3; }
         .yt-meta { font-size: 13px; color: #aaaaaa; }
 
+        /* ===== STEPS ===== */
         .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-        .step-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+        .step-card { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 14px; padding: 24px; transition: 0.25s; }
+        .step-card:hover { border-color: var(--border); transform: translateY(-3px); }
         .step-num { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 26px; color: var(--accent); margin-bottom: 10px; }
-        .step-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; color: var(--text-main); }
-        .step-desc { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+        .step-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 8px; color: var(--text-main); text-transform: uppercase; }
+        .step-desc { font-size: 14px; color: var(--text-muted); }
 
+        /* ===== RULES ===== */
         .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-        .rule-card { background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px; }
-        .rule-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 14px; color: var(--text-main); margin-bottom: 8px; text-transform: uppercase; }
-        .rule-text { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+        .rule-card { background: var(--card-bg); border: 1px solid var(--border-soft); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px; }
+        .rule-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 13px; color: var(--text-main); margin-bottom: 8px; text-transform: uppercase; }
+        .rule-text { font-size: 14px; color: var(--text-muted); }
 
+        /* ===== FAQ ===== */
         .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-        .faq-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: 0.3s; }
-        .faq-item:hover { border-color: rgba(59, 130, 246, 0.5); }
-        .faq-question { padding: 20px; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; color: var(--text-main); }
-        .faq-icon { font-size: 20px; color: var(--accent); transition: transform 0.3s; }
+        .faq-item { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; transition: 0.25s; }
+        .faq-item:hover { border-color: var(--border); }
+        .faq-question { padding: 20px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; user-select: none; color: var(--text-main); }
+        .faq-icon { font-size: 20px; color: var(--accent); transition: transform 0.3s; flex-shrink: 0; }
         .faq-item.open .faq-icon { transform: rotate(45deg); }
-        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: rgba(0,0,0,0.05); }
-        [data-theme="light"] .faq-answer { background: rgba(0,0,0,0.02); }
-        .faq-answer-inner { padding: 0 20px 20px 20px; font-size: 15px; color: var(--text-muted); line-height: 1.5; }
-        .faq-item.open .faq-answer { max-height: 300px; transition: max-height 0.3s ease-in; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .faq-answer-inner { padding: 0 20px 20px 20px; font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+        .faq-item.open .faq-answer { max-height: 320px; transition: max-height 0.3s ease-in; }
 
+        /* ===== REVIEWS ===== */
         .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 32px; }
-        .rev-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-        .rev-top { display: flex; justify-content: space-between; align-items: center; }
+        .rev-card { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+        .rev-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .rev-user { font-weight: 800; color: var(--accent); font-size: 15px; }
-        .rev-stars { color: #facc15; letter-spacing: 2px; font-size: 14px; }
-        .rev-body { font-size: 14px; color: var(--text-main); line-height: 1.45; }
-        .rev-empty { background: var(--card-bg); border: 1px dashed var(--border); border-radius: 12px; padding: 32px; text-align: center; color: var(--text-muted); font-weight: 600; }
+        .rev-stars { color: var(--warn); letter-spacing: 2px; font-size: 14px; }
+        .rev-body { font-size: 14px; color: var(--text-main); line-height: 1.5; }
+        .rev-empty { background: var(--card-bg); border: 1px dashed var(--border); border-radius: 14px; padding: 32px; text-align: center; color: var(--text-muted); font-weight: 600; }
 
-        .avg-rating { display: flex; align-items: center; gap: 18px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 22px; flex-wrap: wrap; }
-        .avg-rating-num { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 38px; line-height: 1; color: #facc15; }
-        .avg-rating-stars { color: #facc15; font-size: 18px; letter-spacing: 2px; }
+        .avg-rating { display: flex; align-items: center; gap: 18px; background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 14px; padding: 18px 22px; margin-bottom: 22px; flex-wrap: wrap; }
+        .avg-rating-num { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 38px; line-height: 1; color: var(--warn); }
+        .avg-rating-stars { color: var(--warn); font-size: 18px; letter-spacing: 2px; }
         .avg-rating-count { font-size: 13px; color: var(--text-muted); font-weight: 600; }
 
-        .review-form-wrapper { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 32px; margin-top: 20px; }
-        .review-form-wrapper h3 { font-family: 'Unbounded', sans-serif; font-size: 20px; margin-bottom: 20px; color: var(--text-main); }
+        .review-form-wrapper { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 16px; padding: 30px; margin-top: 20px; }
+        .review-form-wrapper h3 { font-family: 'Unbounded', sans-serif; font-size: 19px; margin-bottom: 20px; color: var(--text-main); }
         .form-group { margin-bottom: 18px; }
-        .form-label { display: block; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; }
-        .form-input, .form-textarea { width: 100%; padding: 14px 16px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: 0.2s; }
-        .form-input:focus, .form-textarea:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(59, 130, 246, 0.2); }
+        .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-input, .form-textarea { width: 100%; padding: 13px 16px; background: var(--input-bg); border: 1px solid var(--border-soft); border-radius: 10px; color: var(--text-main); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: 0.2s; }
+        .form-input:focus, .form-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
         .form-textarea { resize: vertical; min-height: 100px; }
         .stars-input { display: flex; gap: 6px; font-size: 24px; color: #475569; cursor: pointer; }
         .stars-input span { transition: 0.2s; }
-        .stars-input span.active { color: #facc15; }
+        .stars-input span.active { color: var(--warn); }
         .stars-input span:hover { transform: scale(1.1); }
-        .btn-submit { width: 100%; padding: 16px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: none; border-radius: 8px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 14px; text-transform: uppercase; cursor: pointer; transition: 0.25s; }
-        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 0 25px var(--accent-glow); }
+        .btn-submit { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--accent) 0%, #2563eb 100%); color: #fff; border: none; border-radius: 10px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 13px; text-transform: uppercase; cursor: pointer; transition: 0.25s; }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px var(--accent-glow); }
         .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         .form-msg { margin-top: 15px; font-size: 14px; text-align: center; font-weight: 600; display: none; }
-        .form-msg.success { display: block; color: #4ade80; }
+        .form-msg.success { display: block; color: var(--ok); }
         .form-msg.error { display: block; color: #f87171; }
 
-        .calc-box { background: var(--card-bg); border: 2px solid var(--accent); border-radius: 16px; padding: 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; box-shadow: 0 0 40px rgba(37, 99, 235, 0.1); }
-        .calc-group { margin-bottom: 28px; }
-        .calc-label { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
-        .calc-opts { display: flex; gap: 14px; flex-wrap: wrap; }
-        .opt-btn { padding: 18px 28px; background: rgba(59, 130, 246, 0.05); border: 2px solid var(--border); border-radius: 12px; color: var(--text-main); font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.05); min-width: 180px; text-align: center; }
-        .opt-btn:hover { background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.6); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
-        .opt-btn.selected { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 25px var(--accent-glow); transform: translateY(-3px); color: #fff; }
-        .calc-res { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 12px; padding: 26px; text-align: center; display: flex; flex-direction: column; gap: 15px; }
-        .res-label { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-        .res-price { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 44px; margin: 0; color: var(--text-main); line-height: 1; }
+        /* ===== CALC ===== */
+        .calc-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 38px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 38px; align-items: center; box-shadow: var(--shadow-lg); }
+        .calc-group { margin-bottom: 26px; }
+        .calc-group:last-child { margin-bottom: 0; }
+        .calc-label { font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 14px; display: block; }
+        .calc-opts { display: flex; gap: 12px; flex-wrap: wrap; }
+        .opt-btn { padding: 16px 24px; background: var(--input-bg); border: 1px solid var(--border-soft); border-radius: 12px; color: var(--text-main); font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.22s ease; min-width: 175px; text-align: center; font-family: 'Inter', sans-serif; }
+        .opt-btn:hover { border-color: var(--border); transform: translateY(-2px); }
+        .opt-btn.selected { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 8px 24px var(--accent-glow); }
+
+        .calc-res { background: var(--card-solid); border: 1px solid var(--border-soft); border-radius: 14px; padding: 26px; text-align: center; display: flex; flex-direction: column; gap: 14px; }
+        .res-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
+        .res-price { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 42px; margin: 0; color: var(--text-main); line-height: 1; }
         .res-sub { font-size: 13px; color: var(--accent); font-weight: 600; }
 
-        .agree-label { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; font-size: 12px; color: var(--text-muted); cursor: pointer; text-align: left; line-height: 1.4; }
+        .pay-note { font-size: 12px; color: var(--warn); margin-bottom: 4px; font-weight: 700; line-height: 1.5; }
+
+        .agree-label { display: flex; align-items: flex-start; gap: 10px; margin: 6px 0; font-size: 12px; color: var(--text-muted); cursor: pointer; text-align: left; line-height: 1.45; }
         .agree-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); margin-top: 1px; cursor: pointer; flex-shrink: 0; }
         .agree-label a { color: var(--accent); text-decoration: underline; cursor: pointer; }
-        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; transform: none; }
 
+        /* ===== MODALS ===== */
         .terms-modal, .modal { display: none; position: fixed; inset: 0; z-index: 2000; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
-        .terms-modal { background: rgba(0,0,0,0.7); }
+        .terms-modal { background: rgba(0,0,0,0.72); }
         .modal { background: rgba(0,0,0,0.9); z-index: 1000; }
         .terms-modal.open, .modal.open { display: flex; }
-        .terms-content { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 30px; max-width: 600px; max-height: 80vh; overflow-y: auto; text-align: left; color: var(--text-main); }
+        .terms-content { background: var(--card-solid); border: 1px solid var(--border); border-radius: 16px; padding: 30px; max-width: 620px; max-height: 82vh; overflow-y: auto; text-align: left; color: var(--text-main); }
         .terms-content h3 { font-family: 'Unbounded', sans-serif; color: var(--accent); margin-bottom: 15px; font-size: 20px; }
-        .terms-content p { font-size: 14px; color: var(--text-main); margin-bottom: 12px; line-height: 1.5; }
+        .terms-content p { font-size: 14px; color: var(--text-main); margin-bottom: 12px; line-height: 1.55; }
         .terms-content ul { margin-left: 20px; margin-bottom: 15px; color: var(--text-main); font-size: 14px; }
-        .terms-content li { margin-bottom: 8px; }
-        .btn-close-terms { background: transparent; border: 1px solid var(--border); color: var(--text-main); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 700; margin-top: 10px; }
+        .terms-content li { margin-bottom: 8px; line-height: 1.5; }
+        .btn-close-terms { background: transparent; border: 1px solid var(--border-soft); color: var(--text-main); padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 700; margin-top: 10px; }
         .modal img { max-width: 95%; max-height: 90vh; border-radius: 12px; border: 1px solid var(--accent); }
 
-        .fab-tg { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(42, 171, 238, 0.5); z-index: 999; transition: all 0.3s ease; text-decoration: none; }
-        .fab-tg:hover { transform: scale(1.1) translateY(-5px); box-shadow: 0 8px 30px rgba(42, 171, 238, 0.8); }
-        .fab-tg svg { width: 30px; height: 30px; fill: #fff; margin-right: 2px; }
+        /* ===== FAB ===== */
+        .fab-tg { position: fixed; bottom: 28px; right: 28px; width: 58px; height: 58px; background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 22px rgba(42, 171, 238, 0.5); z-index: 999; transition: all 0.3s ease; text-decoration: none; }
+        .fab-tg:hover { transform: scale(1.08) translateY(-4px); box-shadow: 0 10px 30px rgba(42, 171, 238, 0.75); }
+        .fab-tg svg { width: 28px; height: 28px; fill: #fff; margin-right: 2px; }
 
-        footer { margin-top: 60px; padding: 36px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-weight: 700; font-size: 13px; }
+        footer { margin-top: 60px; padding: 34px 0; border-top: 1px solid var(--border-soft); text-align: center; color: var(--text-muted); font-weight: 600; font-size: 13px; }
 
         @media (max-width: 768px) {
             .grid, .yt-grid { grid-template-columns: 1fr; }
@@ -368,8 +405,10 @@
             .nav-links .btn-outline { display: none; }
             .review-form-wrapper { padding: 20px; }
             .opt-btn { width: 100%; min-width: 100%; }
-            .fab-tg { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+            .fab-tg { bottom: 18px; right: 18px; width: 50px; height: 50px; }
             .fab-tg svg { width: 24px; height: 24px; }
+            .hero { padding: 64px 0 36px; }
+            .calc-res { padding: 20px; }
         }
     </style>
 </head>
@@ -392,14 +431,14 @@
             <div class="container">
                 <div class="badge">✦ Preview &amp; Graphic Design</div>
                 <h1>Кликабельные превью,<br>на которые жмут</h1>
-                <p>Проработанный свет, объёмная 3D-типографика и плотная композиция для YouTube. Обложки, которые поднимают CTR.</p>
+                <p>Проработанный свет, объёмная 3D-типографика и плотная композиция для YouTube. Сначала показываю черновик с ватермарком — оплата только если понравится.</p>
                 <div class="hero-btns">
-                    <a href="https://t.me/feedbaq_bot" class="btn btn-primary" target="_blank" rel="noopener">✦ Написать в бота</a>
+                    <a href="https://t.me/feedbaq_bot" class="btn btn-primary" target="_blank" rel="noopener">✦ Написать в Telegram</a>
                     <div class="online-status">
                         <div class="online-dot"></div>
-                        В сети (отвечу быстро)
+                        Отвечаю в течение дня
                     </div>
-                    <a href="https://t.me/qwotaa_design" class="btn btn-outline" target="_blank" rel="noopener" style="margin-left: 10px;">✦ Канал с работами</a>
+                    <a href="https://t.me/qwotaa_design" class="btn btn-outline" target="_blank" rel="noopener">✦ Канал с работами</a>
                 </div>
             </div>
         </section>
@@ -409,10 +448,10 @@
                 <div class="compare-wrapper" id="compareWrapper">
                     <img src="before.jpg" class="compare-img" alt="До">
                     <img src="after.jpg" class="compare-img compare-after" id="afterImg" alt="После">
-                    
+
                     <div class="compare-label label-before">До</div>
                     <div class="compare-label label-after">После</div>
-                    
+
                     <div class="compare-slider" id="compareSlider">
                         <div class="compare-handle"></div>
                     </div>
@@ -496,23 +535,23 @@
                 <div class="steps">
                     <div class="step-card">
                         <div class="step-num">01</div>
-                        <div class="step-title">ТЗ и Оплата</div>
-                        <div class="step-desc">Обсуждение идеи ролика и деталей. После 50% предоплаты заказ сразу берется в работу.</div>
+                        <div class="step-title">ТЗ</div>
+                        <div class="step-desc">Обсуждаем идею ролика и детали. Никакой предоплаты на этом этапе — сразу беру заказ в работу.</div>
                     </div>
                     <div class="step-card">
                         <div class="step-num">02</div>
-                        <div class="step-title">Сборка и свет</div>
+                        <div class="step-title">Черновик</div>
                         <div class="step-desc">Делаю композицию, ретушь, контровой свет и объёмный 3D-текст за 2–3 часа (или за 1 час при срочности).</div>
                     </div>
                     <div class="step-card">
                         <div class="step-num">03</div>
-                        <div class="step-title">Правки и Ватермарк</div>
-                        <div class="step-desc">Отправляю черновик с водяным знаком. Вношу бесплатные правки по тексту, свету или цвету.</div>
+                        <div class="step-title">Показ с ватермарком</div>
+                        <div class="step-desc">Присылаю черновик с водяным знаком. Правки по тексту, свету или цвету — бесплатно.</div>
                     </div>
                     <div class="step-card">
                         <div class="step-num">04</div>
-                        <div class="step-title">Готовый файл</div>
-                        <div class="step-desc">После второй половины оплаты отправляю финальное превью без ватермарка в FullHD / 2K.</div>
+                        <div class="step-title">Оплата и чистый файл</div>
+                        <div class="step-desc">Понравилось — переводишь сумму. Сразу после оплаты отправляю финальное превью без ватермарка в FullHD / 2K.</div>
                     </div>
                 </div>
             </div>
@@ -523,20 +562,20 @@
                 <h2 class="section-title" style="margin-bottom:32px;">✦ Правила <span>сделки</span></h2>
                 <div class="rules-grid">
                     <div class="rule-card">
-                        <div class="rule-title">▸ Предоплата 50%</div>
-                        <div class="rule-text">Работа начинается после внесения половины суммы. Черновик присылается с ватермарком, оригинал — после полной оплаты.</div>
+                        <div class="rule-title">▸ Оплата после черновика</div>
+                        <div class="rule-text">Предоплаты нет. Сначала присылаю черновик с ватермарком. Понравилось — переводишь сумму, после этого получаешь чистый файл.</div>
                     </div>
                     <div class="rule-card">
                         <div class="rule-title">▸ Ватермарк</div>
-                        <div class="rule-text">На этапе черновика превью защищено водяным знаком. Мы убираем его сразу после получения второй половины оплаты.</div>
+                        <div class="rule-text">На этапе черновика превью защищено водяным знаком. Убираю его сразу после оплаты — так ты видишь работу, а я не отдаю её бесплатно.</div>
                     </div>
                     <div class="rule-card">
                         <div class="rule-title">▸ Без исходников</div>
-                        <div class="rule-text">Рабочие файлы (.psd) не продаются и не передаются. Заказчик получает готовую картинку в максимальном качестве.</div>
+                        <div class="rule-text">Рабочие файлы (.psd) не передаются. Ты получаешь готовую картинку в максимальном качестве (FullHD / 2K).</div>
                     </div>
                     <div class="rule-card">
-                        <div class="rule-title">▸ Осознанный заказ</div>
-                        <div class="rule-text">Примеры работ и стиль открыты в портфолио. После начала работы над заказом возврат средств не производится.</div>
+                        <div class="rule-title">▸ Бесплатные правки</div>
+                        <div class="rule-text">Мелкие и средние правки по тексту, свету или цвету — бесплатно. Если нужна полностью другая идея — это новый заказ.</div>
                     </div>
                 </div>
             </div>
@@ -551,7 +590,7 @@
                         <div class="faq-icon">+</div>
                         <div class="faq-answer">
                             <div class="faq-answer-inner">
-                                Вы вносите 50% предоплаты на карту Сбера. После этого я приступаю к работе. Обычно это занимает 2–3 часа. Готовый черновик присылаю с водяным знаком. Если всё устраивает — вносите вторую половину, и я отдаю чистый файл.
+                                Предоплаты нет. Сначала я делаю превью и присылаю черновик с ватермарком. Если всё устраивает — переводишь сумму на карту Сбера. Сразу после оплаты отправляю чистый файл без знака. Обычно работа занимает 2–3 часа.
                             </div>
                         </div>
                     </div>
@@ -560,7 +599,7 @@
                         <div class="faq-icon">+</div>
                         <div class="faq-answer">
                             <div class="faq-answer-inner">
-                                Я всегда иду навстречу и делаю бесплатные правки по тексту, свету или цвету. Мы вместе доводим превью до идеала. Если же вам нужна абсолютно другая идея (полная переделка с нуля), это будет считаться новым заказом.
+                                Я делаю бесплатные правки по тексту, свету или цвету и вместе с тобой довожу превью до идеала. Если совсем не то — ничего не платишь. Если нужна абсолютно другая идея (полная переделка с нуля), это считается новым заказом.
                             </div>
                         </div>
                     </div>
@@ -569,7 +608,7 @@
                         <div class="faq-icon">+</div>
                         <div class="faq-answer">
                             <div class="faq-answer-inner">
-                                Нет, исходные рабочие файлы не передаются. Вы получаете готовое превью в высоком качестве (FullHD / 2K), которое сразу можно загружать на YouTube.
+                                Нет, исходные рабочие файлы не передаются. Ты получаешь готовое превью в высоком качестве (FullHD / 2K), которое сразу можно загружать на YouTube.
                             </div>
                         </div>
                     </div>
@@ -578,7 +617,7 @@
                         <div class="faq-icon">+</div>
                         <div class="faq-answer">
                             <div class="faq-answer-inner">
-                                Я стараюсь отвечать в течение 15–30 минут в рабочее время. Если вы пишете ночью, я обязательно отвечу утром первым делом.
+                                Отвечаю в течение дня, обычно быстрее. Если пишешь ночью — отвечу утром первым делом.
                             </div>
                         </div>
                     </div>
@@ -658,18 +697,18 @@
                         <div class="res-label">Итоговая стоимость</div>
                         <div class="res-price" id="total-price">300 ₽</div>
                         <div class="res-sub" id="total-desc">1 шт. • Обычный (2-3ч) • Правки 0 ₽</div>
-                        
-                        <div class="pay-note" style="font-size:12px; color:#facc15; margin-bottom:10px; font-weight:700;">
-                            ⚠️ Работа начинается после 50% предоплаты
+
+                        <div class="pay-note">
+                            Черновик с ватермарком — бесплатно.<br>Оплата только после согласования.
                         </div>
 
                         <label class="agree-label">
                             <input type="checkbox" id="agreeCheckbox" onchange="toggleOrderBtn()">
-                            <span>Я ознакомлен и согласен с <a onclick="openTerms()">условиями работы</a> (50% предоплата, ватермарк на черновике, правки).</span>
+                            <span>Я согласен с <a onclick="openTerms()">условиями работы</a>: сначала черновик с ватермарком, оплата — только если понравится, чистый файл — после оплаты.</span>
                         </label>
 
                         <a href="https://t.me/feedbaq_bot" target="_blank" rel="noopener" class="btn btn-primary" id="order-link" style="width:100%; pointer-events:none; opacity:0.4;">
-                            ✦ Перейти к оплате в боте
+                            ✦ Получить черновик в Telegram
                         </a>
                     </div>
                 </div>
@@ -694,15 +733,15 @@
     <div class="terms-modal" id="termsModal">
         <div class="terms-content">
             <h3>✦ Условия работы</h3>
-            <p>Оформляя заказ, вы соглашаетесь со следующими правилами:</p>
+            <p>Оформляя заказ, ты соглашаешься со следующими правилами:</p>
             <ul>
-                <li><strong>Предоплата 50%:</strong> Работа начинается после внесения половины суммы.</li>
-                <li><strong>Ватермарк:</strong> Готовый черновик отправляется с водяным знаком. Оригинал без знака высылается после полной оплаты.</li>
-                <li><strong>Правки:</strong> Мелкие и средние правки по тексту/свету/цвету — бесплатно. Полная переделка с нуля по новой идее оплачивается как новое превью.</li>
-                <li><strong>Исходники:</strong> Рабочие файлы (.psd) не передаются. Вы получаете готовую картинку в FullHD/2K.</li>
-                <li><strong>Возврат:</strong> После начала работы (отрисовки) возврат предоплаты не производится.</li>
+                <li><strong>Без предоплаты:</strong> сначала я делаю превью и присылаю черновик с ватермарком.</li>
+                <li><strong>Оплата после просмотра:</strong> если черновик понравился — переводишь сумму. Только после этого получаешь чистый файл.</li>
+                <li><strong>Ватермарк:</strong> на этапе черновика превью защищено водяным знаком. Убирается сразу после оплаты.</li>
+                <li><strong>Правки:</strong> мелкие и средние правки по тексту/свету/цвету — бесплатно. Полная переделка с нуля по новой идее оплачивается как новое превью.</li>
+                <li><strong>Исходники:</strong> рабочие файлы (.psd) не передаются. Ты получаешь готовую картинку в FullHD/2K.</li>
             </ul>
-            <p>Если у вас остались вопросы — напишите мне в <a href="https://t.me/feedbaq_bot" target="_blank" style="color:var(--accent);">Telegram</a>.</p>
+            <p>Если остались вопросы — напиши мне в <a href="https://t.me/feedbaq_bot" target="_blank" style="color:var(--accent);">Telegram</a>.</p>
             <button class="btn-close-terms" onclick="closeTerms()">Закрыть</button>
         </div>
     </div>
@@ -712,10 +751,10 @@
         const REVIEWS_FEED_URL = API_BASE + "/api/get_reviews";
         const ADD_REVIEW_URL = API_BASE + "/api/add_review";
 
-        // --- Логика переключения тем ---
+        // --- Темы ---
         const themeToggle = document.getElementById('themeToggle');
         const htmlElement = document.documentElement;
-        
+
         const savedTheme = localStorage.getItem('theme') || 'dark';
         htmlElement.setAttribute('data-theme', savedTheme);
         themeToggle.innerText = savedTheme === 'dark' ? '☀️' : '🌙';
@@ -739,7 +778,7 @@
             if (e.key === 'Escape') closeModal();
         });
 
-        // --- Логика Слайдера До/После ---
+        // --- Слайдер До/После ---
         const compareWrapper = document.getElementById('compareWrapper');
         const compareSlider = document.getElementById('compareSlider');
         const afterImg = document.getElementById('afterImg');
@@ -750,7 +789,7 @@
             let position = ((x - rect.left) / rect.width) * 100;
             if (position < 0) position = 0;
             if (position > 100) position = 100;
-            
+
             compareSlider.style.left = position + '%';
             afterImg.style.clipPath = `polygon(${position}% 0, 100% 0, 100% 100%, ${position}% 100%)`;
         }
@@ -758,16 +797,15 @@
         compareWrapper.addEventListener('mousedown', (e) => { isDragging = true; moveSlider(e.clientX); });
         window.addEventListener('mouseup', () => { isDragging = false; });
         window.addEventListener('mousemove', (e) => { if (isDragging) moveSlider(e.clientX); });
-        
-        compareWrapper.addEventListener('touchstart', (e) => { isDragging = true; moveSlider(e.touches[0].clientX); });
-        window.addEventListener('touchend', () => { isDragging = false; });
-        window.addEventListener('touchmove', (e) => { if (isDragging) moveSlider(e.touches[0].clientX); });
 
-        // --- Логика FAQ ---
+        compareWrapper.addEventListener('touchstart', (e) => { isDragging = true; moveSlider(e.touches[0].clientX); }, {passive: true});
+        window.addEventListener('touchend', () => { isDragging = false; });
+        window.addEventListener('touchmove', (e) => { if (isDragging) moveSlider(e.touches[0].clientX); }, {passive: true});
+
+        // --- FAQ ---
         document.querySelectorAll('.faq-question').forEach(item => {
             item.addEventListener('click', () => {
-                const parent = item.parentElement;
-                parent.classList.toggle('open');
+                item.parentElement.classList.toggle('open');
             });
         });
 
@@ -789,6 +827,7 @@
             }
         }
 
+        // --- Калькулятор ---
         let curQty = 1, basePrice = 300, extraSpeed = false;
 
         function updateCalc() {
@@ -797,19 +836,13 @@
 
             if (extraSpeed === true) {
                 speedExtraCost = 100 * curQty;
-                currentSpeedName = `Срочно (${curQty}ч)`; 
+                currentSpeedName = `Срочно (${curQty}ч)`;
             }
 
             const total = basePrice + speedExtraCost;
-            
+
             document.getElementById('total-price').innerText = total + ' ₽';
             document.getElementById('total-desc').innerText = `${curQty} шт. • ${currentSpeedName} • Правки 0 ₽`;
-            
-            const prepay = Math.ceil(total / 2);
-            // Обновляем сумму в кнопке (можно добавить, если нужно визуально)
-            // document.getElementById('prepay-amount').innerText = prepay + ' ₽';
-
-            // Ссылка на бота с передачей суммы
             document.getElementById('order-link').href = `https://t.me/feedbaq_bot?start=order_${total}`;
         }
 
@@ -821,7 +854,7 @@
         }
 
         function selectSpeed(isUrgent, el) {
-            extraSpeed = isUrgent; 
+            extraSpeed = isUrgent;
             document.querySelectorAll('#speed-opts .opt-btn').forEach(b => b.classList.remove('selected'));
             el.classList.add('selected');
             updateCalc();
@@ -847,11 +880,11 @@
         function closeTerms() {
             document.getElementById('termsModal').classList.remove('open');
         }
-        
         document.getElementById('termsModal').addEventListener('click', function(e) {
             if (e.target === this) closeTerms();
         });
 
+        // --- Звёзды ---
         const stars = document.querySelectorAll('#starRating span');
         const ratingInput = document.getElementById('revRating');
 
@@ -870,28 +903,21 @@
             star.addEventListener('mouseenter', () => {
                 const val = parseInt(star.getAttribute('data-value'));
                 stars.forEach(s => {
-                    if (parseInt(s.getAttribute('data-value')) <= val) {
-                        s.style.color = '#facc15';
-                    } else {
-                        s.style.color = '';
-                    }
+                    s.style.color = parseInt(s.getAttribute('data-value')) <= val ? 'var(--warn)' : '';
                 });
             });
             star.addEventListener('mouseleave', () => {
                 stars.forEach(s => {
-                    if (s.classList.contains('active')) {
-                        s.style.color = '#facc15';
-                    } else {
-                        s.style.color = '';
-                    }
+                    s.style.color = s.classList.contains('active') ? 'var(--warn)' : '';
                 });
             });
         });
         stars.forEach(s => s.classList.add('active'));
 
+        // --- Отзывы ---
         document.getElementById('reviewForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
+
             const name = document.getElementById('revName').value.trim();
             const text = document.getElementById('revText').value.trim();
             const rating = ratingInput.value;
