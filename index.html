@@ -235,7 +235,7 @@
             padding: 96px 0 52px;
             text-align: center;
             position: relative;
-            overflow: hidden;
+            /* Убрали overflow: hidden, чтобы глоу не обрезался */
         }
 
         .hero .container { position: relative; z-index: 2; }
@@ -261,6 +261,8 @@
             filter: blur(70px);
             pointer-events: none;
             opacity: 0.85;
+            /* Исправлено: выровняли правый край, чтобы не было обрезки */
+            right: 0;
             transform: translate(calc(var(--parallax-x, 0) * -1), calc(var(--parallax-y, 0) * -1));
             transition: transform 0.2s ease-out;
         }
@@ -936,6 +938,11 @@
                         </div>
                     </div>
                     <div id="reviews-container" class="reviews-grid"></div>
+                    
+                    <!-- Кнопка Показать ещё -->
+                    <div style="text-align: center; margin-top: 24px;">
+                        <button id="load-more-btn" class="btn btn-outline" style="display: none;" onclick="loadMoreReviews()">Показать ещё отзывы</button>
+                    </div>
                 </div>
 
                 <div class="review-form-wrapper">
@@ -1104,7 +1111,6 @@
             });
 
             function animate() {
-                // Smooth interpolation for trail
                 currentX += (mouseX - currentX) * 0.15;
                 currentY += (mouseY - currentY) * 0.15;
                 trailEl.style.left = currentX + 'px';
@@ -1337,7 +1343,93 @@
         });
         stars.forEach(s => s.classList.add('active'));
 
-        // --- Отзывы ---
+        // --- Отзывы (ПАГИНАЦИЯ) ---
+        let currentPage = 1;
+        let totalReviewsCount = 0;
+        const reviewsPerPage = 9;
+
+        async function loadReviews(isLoadMore = false) {
+            const listWrapper = document.getElementById('reviews-list-wrapper');
+            const container = document.getElementById('reviews-container');
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            
+            if (!isLoadMore) {
+                currentPage = 1;
+                container.innerHTML = '';
+            }
+
+            try {
+                const res = await fetch(`${REVIEWS_FEED_URL}?page=${currentPage}&limit=${reviewsPerPage}`);
+                const data = await res.json();
+
+                if (!data || !data.reviews) {
+                    if(!isLoadMore) listWrapper.style.display = 'none';
+                    return;
+                }
+
+                listWrapper.style.display = 'block';
+                totalReviewsCount = data.total;
+
+                if (totalReviewsCount === 0) {
+                    listWrapper.style.display = 'none';
+                    document.getElementById('avgRating').style.display = 'none';
+                    return;
+                }
+
+                // Рендер карточек
+                const newCardsHTML = data.reviews.map(r => {
+                    const starsCount = Math.max(0, Math.min(5, parseInt(r.stars) || 0));
+                    return `
+                        <div class="rev-card">
+                            <div class="rev-top">
+                                <span class="rev-user">${escapeHTML(r.user ?? 'Аноним')}</span>
+                                <span class="rev-stars">${'★'.repeat(starsCount)}${'☆'.repeat(5 - starsCount)}</span>
+                            </div>
+                            <div class="rev-body">«${escapeHTML(r.text ?? '')}»</div>
+                        </div>
+                    `;
+                }).join('');
+                
+                container.insertAdjacentHTML('beforeend', newCardsHTML);
+
+                // Рендер среднего рейтинга (идеально, берем с бэкенда)
+                if (!isLoadMore) {
+                    const avg = data.avg_rating || 0;
+                    document.getElementById('avgRatingNum').innerText = avg.toFixed(1);
+                    
+                    const fullStars = Math.round(avg);
+                    document.getElementById('avgRatingStars').innerText = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
+
+                    const word = (totalReviewsCount % 10 === 1 && totalReviewsCount % 100 !== 11) ? 'отзыв'
+                               : ([2,3,4].includes(totalReviewsCount % 10) && ![12,13,14].includes(totalReviewsCount % 100)) ? 'отзыва'
+                               : 'отзывов';
+                    document.getElementById('avgRatingCount').innerText = `${totalReviewsCount} ${word} • средняя ${avg.toFixed(1)} из 5`;
+                    document.getElementById('avgRating').style.display = 'flex';
+                }
+
+                // Кнопка "Показать ещё"
+                const loadedCount = currentPage * reviewsPerPage;
+                if (loadedCount < totalReviewsCount) {
+                    loadMoreBtn.style.display = 'inline-flex';
+                } else {
+                    loadMoreBtn.style.display = 'none';
+                }
+
+            } catch (e) {
+                console.error("Ошибка при загрузке отзывов:", e);
+                if(!isLoadMore) listWrapper.style.display = 'none';
+            }
+        }
+
+        function loadMoreReviews() {
+            currentPage++;
+            loadReviews(true);
+        }
+
+        // Первый запуск при загрузке страницы
+        loadReviews();
+
+        // --- Отправка отзыва ---
         document.getElementById('reviewForm').addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -1402,82 +1494,6 @@
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
         }
-
-        function renderAvgRating(reviews) {
-            const box = document.getElementById('avgRating');
-            const numEl = document.getElementById('avgRatingNum');
-            const starsEl = document.getElementById('avgRatingStars');
-            const countEl = document.getElementById('avgRatingCount');
-
-            if (!reviews || !reviews.length) {
-                box.style.display = 'none';
-                return;
-            }
-
-            const ratings = reviews
-                .map(r => Number(r.stars))
-                .filter(n => !isNaN(n) && n >= 1 && n <= 5);
-
-            if (!ratings.length) {
-                box.style.display = 'none';
-                return;
-            }
-
-            const sum = ratings.reduce((a, b) => a + b, 0);
-            const avg = sum / ratings.length;
-            const rounded = Math.round(avg * 10) / 10;
-
-            numEl.innerText = rounded.toFixed(1);
-
-            const fullStars = Math.round(avg);
-            starsEl.innerText = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
-
-            const word = (ratings.length % 10 === 1 && ratings.length % 100 !== 11) ? 'отзыв'
-                       : ([2,3,4].includes(ratings.length % 10) && ![12,13,14].includes(ratings.length % 100)) ? 'отзыва'
-                       : 'отзывов';
-            countEl.innerText = `${ratings.length} ${word} • средняя ${rounded.toFixed(1)} из 5`;
-
-            box.style.display = 'flex';
-        }
-
-        async function loadReviews() {
-            if (!REVIEWS_FEED_URL) return;
-            const listWrapper = document.getElementById('reviews-list-wrapper');
-            const container = document.getElementById('reviews-container');
-            try {
-                const res = await fetch(REVIEWS_FEED_URL);
-                const data = await res.json();
-
-                if (!data || !Array.isArray(data) || !data.length) {
-                    listWrapper.style.display = 'none';
-                    renderAvgRating([]);
-                    return;
-                }
-
-                listWrapper.style.display = 'block';
-                container.innerHTML = data.map(r => {
-                    const starsCount = Math.max(0, Math.min(5, parseInt(r.stars) || 0));
-                    return `
-                        <div class="rev-card">
-                            <div class="rev-top">
-                                <span class="rev-user">${escapeHTML(r.user ?? 'Аноним')}</span>
-                                <span class="rev-stars">${'★'.repeat(starsCount)}${'☆'.repeat(5 - starsCount)}</span>
-                            </div>
-                            <div class="rev-body">«${escapeHTML(r.text ?? '')}»</div>
-                        </div>
-                    `;
-                }).join('');
-
-                renderAvgRating(data);
-
-            } catch (e) {
-                console.error("Ошибка при загрузке отзывов:", e);
-                listWrapper.style.display = 'none';
-                renderAvgRating([]);
-            }
-        }
-
-        loadReviews();
 
         // --- Reveal on scroll ---
         if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
