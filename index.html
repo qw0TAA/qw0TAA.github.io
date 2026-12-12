@@ -90,6 +90,39 @@
 
         .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 3; }
 
+        /* ===== CURSOR TRAIL ===== */
+        .cursor-trail {
+            position: fixed;
+            top: 0; left: 0;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent-glow), 0 0 24px var(--accent-glow);
+            transform: translate(-50%, -50%);
+            transition: opacity 0.5s ease, transform 0.08s ease;
+            opacity: 0;
+        }
+        .cursor-spark {
+            position: fixed;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent-glow);
+            transform: translate(-50%, -50%);
+            animation: sparkFade 0.7s ease-out forwards;
+        }
+        @keyframes sparkFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+        @media (hover: none), (prefers-reduced-motion: reduce) {
+            .cursor-trail, .cursor-spark { display: none !important; }
+        }
+
         /* ===== SCROLL PROGRESS ===== */
         .scroll-progress {
             position: fixed;
@@ -216,6 +249,8 @@
             filter: blur(70px);
             pointer-events: none;
             opacity: 0.9;
+            transform: translate(var(--parallax-x, 0), var(--parallax-y, 0));
+            transition: transform 0.2s ease-out;
         }
         .hero::after {
             content: '';
@@ -226,6 +261,8 @@
             filter: blur(70px);
             pointer-events: none;
             opacity: 0.85;
+            transform: translate(calc(var(--parallax-x, 0) * -1), calc(var(--parallax-y, 0) * -1));
+            transition: transform 0.2s ease-out;
         }
         [data-theme="light"] .hero::before { opacity: 0.55; }
         [data-theme="light"] .hero::after { opacity: 0.45; }
@@ -660,10 +697,14 @@
             .reveal { opacity: 1; transform: none; transition: none; }
             .online-dot { animation: none; }
             * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+            .cursor-trail, .cursor-spark { display: none !important; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Кастомный курсор-трейл -->
+    <div class="cursor-trail" id="cursorTrail"></div>
 
     <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -1016,6 +1057,63 @@
         const REVIEWS_FEED_URL = API_BASE + "/api/get_reviews";
         const ADD_REVIEW_URL = API_BASE + "/api/add_review";
 
+        // --- Cursor Trail Logic ---
+        (function() {
+            if (window.matchMedia('(hover: none)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const trailEl = document.getElementById('cursorTrail');
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let currentX = mouseX;
+            let currentY = mouseY;
+            let isMoving = false;
+            let moveTimeout;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                isMoving = true;
+                trailEl.style.opacity = '1';
+                clearTimeout(moveTimeout);
+                moveTimeout = setTimeout(() => {
+                    isMoving = false;
+                    trailEl.style.opacity = '0';
+                }, 300);
+            });
+
+            // Click sparks
+            window.addEventListener('click', (e) => {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                for(let i = 0; i < 8; i++) {
+                    const spark = document.createElement('div');
+                    spark.className = 'cursor-spark';
+                    spark.style.left = e.clientX + 'px';
+                    spark.style.top = e.clientY + 'px';
+                    const angle = Math.random() * Math.PI * 2;
+                    const dist = 20 + Math.random() * 40;
+                    const dx = Math.cos(angle) * dist;
+                    const dy = Math.sin(angle) * dist;
+                    spark.style.transition = 'transform 0.6s ease-out, opacity 0.6s ease-out';
+                    document.body.appendChild(spark);
+                    requestAnimationFrame(() => {
+                        spark.style.transform = `translate(${dx}px, ${dy}px) scale(0.2)`;
+                        spark.style.opacity = '0';
+                    });
+                    setTimeout(() => spark.remove(), 700);
+                }
+            });
+
+            function animate() {
+                // Smooth interpolation for trail
+                currentX += (mouseX - currentX) * 0.15;
+                currentY += (mouseY - currentY) * 0.15;
+                trailEl.style.left = currentX + 'px';
+                trailEl.style.top = currentY + 'px';
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
         // --- Scroll progress ---
         const scrollProgress = document.getElementById('scrollProgress');
         window.addEventListener('scroll', () => {
@@ -1024,6 +1122,57 @@
             const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
             scrollProgress.style.width = pct + '%';
         }, { passive: true });
+
+        // --- Parallax on hero ---
+        const hero = document.querySelector('.hero');
+        if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            hero.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 20;
+                const y = (e.clientY / window.innerHeight - 0.5) * 20;
+                hero.style.setProperty('--parallax-x', x + 'px');
+                hero.style.setProperty('--parallax-y', y + 'px');
+            });
+            hero.addEventListener('mouseleave', () => {
+                hero.style.setProperty('--parallax-x', '0px');
+                hero.style.setProperty('--parallax-y', '0px');
+            });
+        }
+
+        // --- Magnetic Buttons ---
+        if (!window.matchMedia('(hover: none)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const btns = document.querySelectorAll('.btn, .theme-toggle');
+            btns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = '';
+                });
+            });
+        }
+
+        // --- 3D Tilt Works Cards ---
+        if (!window.matchMedia('(hover: none)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const cards = document.querySelectorAll('.work-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -8;
+                    const rotateY = ((x - centerX) / centerX) * 8;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px) scale(1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
 
         // --- Темы ---
         const themeToggle = document.getElementById('themeToggle');
