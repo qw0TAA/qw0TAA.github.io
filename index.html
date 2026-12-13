@@ -78,43 +78,42 @@
             --shadow-lg: 0 24px 56px rgba(30,50,100,0.15), 0 12px 24px rgba(30,50,100,0.08);
         }
 
-        /* ===== АКЦЕНТ: ЛАВА ===== */
-        [data-accent="lava"] {
-            --accent: #ff4b4b;
-            --accent-2: #ff7a00;
-            --accent-glow: rgba(255, 75, 75, 0.35);
-            --border: rgba(255, 75, 75, 0.22);
-        }
-
-        /* ===== АКЦЕНТ: ИЗУМРУД ===== */
-        [data-accent="emerald"] {
-            --accent: #10b981;
-            --accent-2: #059669;
-            --accent-glow: rgba(16, 185, 129, 0.35);
-            --border: rgba(16, 185, 129, 0.22);
-        }
-
-        /* ===== АКЦЕНТ: ФУКСИЯ ===== */
-        [data-accent="fuchsia"] {
-            --accent: #d946ef;
-            --accent-2: #8b5cf6;
-            --accent-glow: rgba(217, 70, 239, 0.35);
-            --border: rgba(217, 70, 239, 0.22);
-        }
-
-        /* ===== АКЦЕНТ: ОРИГИНАЛЬНЫЙ СИНИЙ ===== */
+        /* ===== АКЦЕНТЫ (ЦВЕТА) ===== */
         [data-accent="blue"] {
             --accent: #4f8cff;
             --accent-2: #7c3aed;
             --accent-glow: rgba(79, 140, 255, 0.35);
             --border: rgba(79, 140, 255, 0.22);
         }
-
-        /* Переопределение фона для светлой темы с акцентами (если нужно) */
-        [data-mode="light"][data-accent="lava"] { --bg-radial: radial-gradient(circle at 50% -10%, #ffdcdc 0%, var(--bg-dark) 60%); }
-        [data-mode="light"][data-accent="emerald"] { --bg-radial: radial-gradient(circle at 50% -10%, #d1fae5 0%, var(--bg-dark) 60%); }
-        [data-mode="light"][data-accent="fuchsia"] { --bg-radial: radial-gradient(circle at 50% -10%, #fae8ff 0%, var(--bg-dark) 60%); }
+        [data-mode="dark"][data-accent="blue"] { --bg-radial: radial-gradient(circle at 50% -10%, #142a5c 0%, var(--bg-dark) 60%); }
         [data-mode="light"][data-accent="blue"] { --bg-radial: radial-gradient(circle at 50% -10%, #dfe7fc 0%, var(--bg-dark) 60%); }
+
+        [data-accent="lava"] {
+            --accent: #ff4b4b;
+            --accent-2: #ff7a00;
+            --accent-glow: rgba(255, 75, 75, 0.35);
+            --border: rgba(255, 75, 75, 0.22);
+        }
+        [data-mode="dark"][data-accent="lava"] { --bg-radial: radial-gradient(circle at 50% -10%, #4a1111 0%, var(--bg-dark) 60%); }
+        [data-mode="light"][data-accent="lava"] { --bg-radial: radial-gradient(circle at 50% -10%, #ffdcdc 0%, var(--bg-dark) 60%); }
+
+        [data-accent="emerald"] {
+            --accent: #10b981;
+            --accent-2: #059669;
+            --accent-glow: rgba(16, 185, 129, 0.35);
+            --border: rgba(16, 185, 129, 0.22);
+        }
+        [data-mode="dark"][data-accent="emerald"] { --bg-radial: radial-gradient(circle at 50% -10%, #114a31 0%, var(--bg-dark) 60%); }
+        [data-mode="light"][data-accent="emerald"] { --bg-radial: radial-gradient(circle at 50% -10%, #d1fae5 0%, var(--bg-dark) 60%); }
+
+        [data-accent="fuchsia"] {
+            --accent: #d946ef;
+            --accent-2: #8b5cf6;
+            --accent-glow: rgba(217, 70, 239, 0.35);
+            --border: rgba(217, 70, 239, 0.22);
+        }
+        [data-mode="dark"][data-accent="fuchsia"] { --bg-radial: radial-gradient(circle at 50% -10%, #4a1146 0%, var(--bg-dark) 60%); }
+        [data-mode="light"][data-accent="fuchsia"] { --bg-radial: radial-gradient(circle at 50% -10%, #fae8ff 0%, var(--bg-dark) 60%); }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -812,7 +811,7 @@
             .cta-banner { padding: 44px 22px; }
             .terms-content { padding: 24px; }
             .scroll-top { bottom: 80px; right: 18px; width: 40px; height: 40px; }
-            .theme-controls { display: none; } /* Скрываем на мобилках */
+            /* .theme-controls { display: none; }  -- Убрал, чтобы можно было тестить на телефоне */
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -823,7 +822,7 @@
         }
     </style>
 </head>
-<body data-mode="dark" data-accent="blue">
+<body>
 
     <!-- Кастомный курсор-трейл -->
     <div class="cursor-trail" id="cursorTrail"></div>
@@ -1324,18 +1323,21 @@
         const accentDots = document.querySelectorAll('.accent-dot');
         const htmlElement = document.documentElement;
 
-        // Инициализация
-        let currentMode = localStorage.getItem('site_mode') || 'dark';
-        let currentAccent = localStorage.getItem('site_accent') || 'blue';
+        let currentMode, currentAccent;
+        try {
+            currentMode = localStorage.getItem('site_mode') || 'dark';
+            currentAccent = localStorage.getItem('site_accent') || 'blue';
+        } catch(e) {
+            currentMode = 'dark';
+            currentAccent = 'blue';
+        }
 
         function applyTheme() {
             htmlElement.setAttribute('data-mode', currentMode);
             htmlElement.setAttribute('data-accent', currentAccent);
             
-            // Меняем иконку
             modeToggle.innerText = currentMode === 'dark' ? '☀️' : '🌙';
             
-            // Активная точка
             accentDots.forEach(dot => {
                 if (dot.getAttribute('data-accent-val') === currentAccent) {
                     dot.classList.add('active');
@@ -1344,8 +1346,10 @@
                 }
             });
             
-            localStorage.setItem('site_mode', currentMode);
-            localStorage.setItem('site_accent', currentAccent);
+            try {
+                localStorage.setItem('site_mode', currentMode);
+                localStorage.setItem('site_accent', currentAccent);
+            } catch(e) {}
         }
 
         applyTheme();
