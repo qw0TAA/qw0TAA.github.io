@@ -6,8 +6,9 @@
 <meta name="description" content="Качественные превью для YouTube. Черновик с ватермарком — бесплатно, оплата только после согласования.">
 <meta name="keywords" content="превью для ютуба, заказать обложку, дизайн превью CS2, 3D текст, качественные превью">
 <meta name="author" content="qwoTAA"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qw0taa.github.io/">
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
-<meta property="og:type" content="website"><meta property="og:title" content="qwoTAA! | Превью для YouTube на заказ"><meta property="og:description" content="Черновик с ватермарком — бесплатно. Понравилось — оплата, потом чистый файл."><meta property="og:image" content="https://qw0taa.github.io/1.jpg"><meta property="og:url" content="https://qw0taa.github.io/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="qwoTAA! | Превью для YouTube на заказ"><meta property="og:description" content="Черновик с ватермарком — бесплатно. Понравилось — оплата, потом чистый файл."><meta property="og:image" content="https://qw0taa.github.io/1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://qw0taa.github.io/"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"qwoTAA!","alternateName":["qwoTAA","Превью для YouTube"],"url":"https://qw0taa.github.io/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -40,9 +41,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opac
 /* ===== ВРАЩАЮЩАЯСЯ ЗВЕЗДА ===== */
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 .spin-star { display: inline-block; animation: spin 4s linear infinite; transform-origin: center; }
-
-/* ===== ПАРТИКЛЫ ===== */
-#particles-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.7}
+@media (prefers-reduced-motion: reduce) { .spin-star { animation: none; } }
 
 /* ===== CURSOR TRAIL ===== */
 .cursor-trail{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9999;background:var(--accent);box-shadow:0 0 12px var(--accent-glow);transform:translate(-50%,-50%);transition:opacity .5s,transform .08s;opacity:0}
@@ -103,6 +102,9 @@ h1 {
   background: linear-gradient(180deg, #000000 20%, var(--accent-2) 80%, var(--accent) 100%);
   background-size: 100% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
+@media (prefers-reduced-motion: reduce) {
+    h1, .section-title, .section-title span { animation: none; background: var(--text-main); -webkit-text-fill-color: var(--text-main); }
+}
 
 /* ===== ЖИДКИЙ ГРАДИЕНТ ДЛЯ КНОПОК ===== */
 @keyframes liquid-btn {
@@ -114,13 +116,12 @@ h1 {
 .btn-primary{
   background: linear-gradient(270deg, var(--grad-1), var(--grad-2), var(--grad-3), var(--grad-1));
   background-size: 300% 300%;
-  animation: liquid-btn 4s ease infinite, pulse-primary 2s infinite;
+  animation: liquid-btn 4s ease infinite;
   color:#fff; box-shadow:0 8px 24px var(--accent-glow),0 2px 6px rgba(0,0,0,.2);
 }
 .btn-primary::before{content:'';position:absolute;top:0;left:-120%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .55s ease;z-index:2}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px var(--accent-glow);animation: liquid-btn 2s ease infinite;}
 .btn-primary:hover::before{left:120%}
-@keyframes pulse-primary{0%{box-shadow:0 0 0 0 var(--accent-glow)}70%{box-shadow:0 0 0 10px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
 
 .btn-outline { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-soft); }
 .btn-outline:hover { border-color: var(--border); color: var(--accent); transform: translateY(-1px); }
@@ -134,7 +135,6 @@ h1 {
   transform: translateY(-2px) scale(1.02);
   box-shadow: 0 0 25px var(--accent-glow), inset 0 0 10px rgba(255,255,255,0.1);
 }
-
 .btn-lg{padding:17px 30px;height:52px;font-size:13px;border-radius:12px}
 
 /* ===== HERO ===== */
@@ -219,7 +219,7 @@ section{padding:64px 0}
 .rule-title{font-weight:700;font-size:11px;color:var(--text-main);margin-bottom:8px;text-transform:uppercase}
 .rule-text{font-size:12px;color:var(--text-muted);line-height:1.6}
 
-/* ===== FAQ (ОБНОВЛЕНО: 2 КОЛОНКИ + ФИКС ПЛЮСИКОВ) ===== */
+/* ===== FAQ (ОБНОВЛЕНО) ===== */
 .faq-list {
     display: grid; 
     grid-template-columns: repeat(2, 1fr); 
@@ -229,7 +229,8 @@ section{padding:64px 0}
 }
 .faq-item { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; transition: .25s; }
 .faq-item:hover, .faq-item.open { border-color: var(--border); }
-.faq-question { padding: 20px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; user-select: none; color: var(--text-main); line-height: 1.4; }
+.faq-question { padding: 20px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; user-select: none; color: var(--text-main); line-height: 1.4; outline: none; }
+.faq-question:focus-visible { box-shadow: 0 0 0 3px var(--accent-glow); border-radius: 12px; }
 .faq-icon { font-size: 20px; color: var(--accent); transition: transform .3s; flex-shrink: 0; margin-top: -2px; }
 .faq-item.open .faq-icon { transform: rotate(45deg); }
 .faq-answer { max-height: 0; overflow: hidden; transition: max-height .32s ease-out; }
@@ -329,10 +330,10 @@ footer .footer-brand span{color:var(--accent)}
 <div class="theme-controls">
 <button class="mode-toggle" id="modeToggle" title="Светлая/Тёмная тема">☀️</button>
 <div class="accent-selector">
-<div class="accent-dot active" data-accent-val="fuchsia" title="Фуксия"></div>
-<div class="accent-dot" data-accent-val="blue" title="Синий"></div>
-<div class="accent-dot" data-accent-val="lava" title="Лавовый"></div>
-<div class="accent-dot" data-accent-val="emerald" title="Изумрудный"></div>
+<div class="accent-dot active" data-accent-val="fuchsia" role="button" tabindex="0" aria-label="Фуксия" title="Фуксия"></div>
+<div class="accent-dot" data-accent-val="blue" role="button" tabindex="0" aria-label="Синий" title="Синий"></div>
+<div class="accent-dot" data-accent-val="lava" role="button" tabindex="0" aria-label="Лавовый" title="Лавовый"></div>
+<div class="accent-dot" data-accent-val="emerald" role="button" tabindex="0" aria-label="Изумрудный" title="Изумрудный"></div>
 </div></div>
 <a href="https://t.me/qwotaa_design" class="btn btn-outline" target="_blank" rel="noopener">ТГК</a>
 <a href="#reviews" class="btn btn-outline">Отзывы</a>
@@ -340,7 +341,7 @@ footer .footer-brand span{color:var(--accent)}
 </div></div></header>
 <main>
 <section class="hero">
-<canvas id="particles-canvas"></canvas>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
 <div class="container">
 <div class="badge"><span class="spin-star">✦</span> Preview &amp; Graphic Design</div>
 <h1>Качественные превью<br>для YouTube</h1>
@@ -352,7 +353,7 @@ footer .footer-brand span{color:var(--accent)}
 </div></div></section>
 <section class="compare-section"><div class="container">
 <div class="compare-wrapper" id="compareWrapper">
-<img src="before.jpg" class="compare-img" alt="До"><img src="after.jpg" class="compare-img compare-after" id="afterImg" alt="После">
+<img src="before.jpg" class="compare-img" alt="Исходное изображение до обработки" loading="lazy"><img src="after.jpg" class="compare-img compare-after" id="afterImg" alt="Обработанное превью с 3D эффектами" loading="lazy">
 <div class="compare-label label-before">До</div><div class="compare-label label-after">После</div>
 <div class="compare-slider" id="compareSlider"><div class="compare-handle"></div></div>
 </div></div></section>
@@ -362,16 +363,16 @@ footer .footer-brand span{color:var(--accent)}
 <div class="view-switch"><button id="btn-grid" class="switch-btn active" onclick="setView('grid')">Сетка</button><button id="btn-yt" class="switch-btn" onclick="setView('yt')">Вид на YouTube</button></div>
 </div>
 <div class="grid" id="view-grid">
-<div class="work-card" onclick="openModal('1.jpg')" onmouseenter="playHover()"><img src="1.jpg" alt="Заказать превью для YouTube" loading="lazy"><div class="work-overlay"><span class="work-open">Открыть ↗</span></div></div>
-<div class="work-card" onclick="openModal('2.jpg')" onmouseenter="playHover()"><img src="2.jpg" alt="Превью для видео про CS2" loading="lazy"><div class="work-overlay"><span class="work-open">Открыть ↗</span></div></div>
-<div class="work-card" onclick="openModal('3.jpg')" onmouseenter="playHover()"><img src="3.jpg" alt="Обложка для Dota 2" loading="lazy"><div class="work-overlay"><span class="work-open">Открыть ↗</span></div></div>
-<div class="work-card" onclick="openModal('4.jpg')" onmouseenter="playHover()"><img src="4.jpg" alt="Дизайн превью для стрима" loading="lazy"><div class="work-overlay"><span class="work-open">Открыть ↗</span></div></div>
+<div class="work-card" onclick="openModal('1.jpg', 'Превью для видео про CS2')" onmouseenter="playHover()"><img src="1.jpg" alt="Дизайн превью с 3D текстом и красными облаками" loading="lazy"><div class="work-overlay"><span class="work-open">Открыть ↗</span></div></div>
+<div class="work-card" onclick="openModal('2.jpg', 'Превью с AWP в CS2')" onmouseenter="playHover()"><img src="2.jpg" alt="Превью с оружием и динамичным фоном" loading="lazy"><div class="work-overlay"><span class="work-open">Открыть ↗</span></div></div>
+<div class="work-card" onclick="openModal('3.jpg', 'Обложка для Dota 2')" onmouseenter="playHover()"><img src="3.jpg" alt="Дизайн обложки с фиолетовым персонажем" loading="lazy"><div class="work-overlay"><span class="work-open">Открыть ↗</span></div></div>
+<div class="work-card" onclick="openModal('4.jpg', 'Эпичное превью')" onmouseenter="playHover()"><img src="4.jpg" alt="Превью с винрейтом и темным фоном" loading="lazy"><div class="work-overlay"><span class="work-open">Открыть ↗</span></div></div>
 </div>
 <div class="yt-grid" id="view-yt">
-<div class="yt-card" onclick="openModal('1.jpg')" onmouseenter="playHover()"><div class="yt-thumb"><img src="1.jpg" alt="АПНУЛ 3К ЭЛО" loading="lazy"><span class="yt-time">24:59</span></div><div class="yt-info"><div class="yt-ava">C</div><div><div class="yt-title">АПНУЛ 3К ЭЛО НА FACEIT</div><div class="yt-meta">CyberSportCS2 • 210 тыс. просмотров</div></div></div></div>
-<div class="yt-card" onclick="openModal('2.jpg')" onmouseenter="playHover()"><div class="yt-thumb"><img src="2.jpg" alt="Видео 2" loading="lazy"><span class="yt-time">12:10</span></div><div class="yt-info"><div class="yt-ava">P</div><div><div class="yt-title">5 СЕКРЕТНЫХ СОВЕТОВ ПРИ ИГРЕ С AWP</div><div class="yt-meta">PRO Aim • 64 тыс. просмотров</div></div></div></div>
-<div class="yt-card" onclick="openModal('3.jpg')" onmouseenter="playHover()"><div class="yt-thumb"><img src="3.jpg" alt="Видео 3" loading="lazy"><span class="yt-time">18:05</span></div><div class="yt-info"><div class="yt-ava">D</div><div><div class="yt-title">РАЗБОР ПАТЧА 7.42 — ВСЕ БАФФЫ И НЁРФЫ</div><div class="yt-meta">Dota Analytics • 89 тыс. просмотров</div></div></div></div>
-<div class="yt-card" onclick="openModal('4.jpg')" onmouseenter="playHover()"><div class="yt-thumb"><img src="4.jpg" alt="Видео 4" loading="lazy"><span class="yt-time">37:42</span></div><div class="yt-info"><div class="yt-ava">Q</div><div><div class="yt-title">ЭТОГО ГЕРОЯ СЛОМАЛИ В НОВОМ ПАТЧЕ!</div><div class="yt-meta">qwoTAA Gaming • 142 тыс. просмотров</div></div></div></div>
+<div class="yt-card" onclick="openModal('1.jpg', 'Превью для видео про CS2')" onmouseenter="playHover()"><div class="yt-thumb"><img src="1.jpg" alt="Превью видео" loading="lazy"><span class="yt-time">24:59</span></div><div class="yt-info"><div class="yt-ava">C</div><div><div class="yt-title">АПНУЛ 3К ЭЛО НА FACEIT</div><div class="yt-meta">CyberSportCS2 • 210 тыс. просмотров</div></div></div></div>
+<div class="yt-card" onclick="openModal('2.jpg', 'Превью с AWP')" onmouseenter="playHover()"><div class="yt-thumb"><img src="2.jpg" alt="Превью видео" loading="lazy"><span class="yt-time">12:10</span></div><div class="yt-info"><div class="yt-ava">P</div><div><div class="yt-title">5 СЕКРЕТНЫХ СОВЕТОВ ПРИ ИГРЕ С AWP</div><div class="yt-meta">PRO Aim • 64 тыс. просмотров</div></div></div></div>
+<div class="yt-card" onclick="openModal('3.jpg', 'Обложка Dota 2')" onmouseenter="playHover()"><div class="yt-thumb"><img src="3.jpg" alt="Превью видео" loading="lazy"><span class="yt-time">18:05</span></div><div class="yt-info"><div class="yt-ava">D</div><div><div class="yt-title">РАЗБОР ПАТЧА 7.42 — ВСЕ БАФФЫ И НЁРФЫ</div><div class="yt-meta">Dota Analytics • 89 тыс. просмотров</div></div></div></div>
+<div class="yt-card" onclick="openModal('4.jpg', 'Эпичное превью')" onmouseenter="playHover()"><div class="yt-thumb"><img src="4.jpg" alt="Превью видео" loading="lazy"><span class="yt-time">37:42</span></div><div class="yt-info"><div class="yt-ava">Q</div><div><div class="yt-title">ЭТОГО ГЕРОЯ СЛОМАЛИ В НОВОМ ПАТЧЕ!</div><div class="yt-meta">qwoTAA Gaming • 142 тыс. просмотров</div></div></div></div>
 </div></div></section>
 <section id="steps" class="reveal"><div class="container">
 <h2 class="section-title" style="margin-bottom:32px;">✦ Как идёт <span>работа</span></h2>
@@ -392,12 +393,12 @@ footer .footer-brand span{color:var(--accent)}
 <section id="faq" class="reveal"><div class="container">
 <h2 class="section-title" style="margin-bottom:32px;text-align:center;">✦ Частые <span>вопросы</span></h2>
 <div class="faq-list">
-<div class="faq-item"><div class="faq-question">Как происходит оплата и сколько ждать?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Предоплаты нет. Сначала я делаю превью и присылаю черновик. Если всё устраивает — переводишь сумму на карту. Обычно работа занимает 2–3 часа.</div></div></div>
-<div class="faq-item"><div class="faq-question">Что если мне не понравится результат?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Я делаю бесплатные правки и довожу превью до идеала. Если совсем не то — ничего не платишь. Новая идея с нуля — новый заказ.</div></div></div>
-<div class="faq-item"><div class="faq-question">Дадите ли вы исходники (PSD файл)?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Нет, исходные рабочие файлы не передаются. Получаешь готовое превью в высоком качестве.</div></div></div>
-<div class="faq-item"><div class="faq-question">А если я не знаю, что хочу?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Не проблема! Присылай мне видео или скриншоты стилей, которые тебе нравятся, и напиши, о чём вообще твой ролик. Я предложу 2-3 идеи на выбор.</div></div></div>
-<div class="faq-item"><div class="faq-question">Как именно происходит оплата?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Перевод на карту Сбера. Перед этим я присылаю черновик с ватермарком. Ты смотришь, вносишь правки (если нужно), и только когда всё устраивает — переводишь оплату.</div></div></div>
-<div class="faq-item"><div class="faq-question">Как быстро вы отвечаете?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Отвечаю в течение дня, обычно быстрее. Если пишешь ночью — отвечу утром.</div></div></div>
+<div class="faq-item"><div class="faq-question" tabindex="0" role="button">Как происходит оплата и сколько ждать?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Предоплаты нет. Сначала я делаю превью и присылаю черновик. Если всё устраивает — переводишь сумму на карту. Обычно работа занимает 2–3 часа.</div></div></div>
+<div class="faq-item"><div class="faq-question" tabindex="0" role="button">Что если мне не понравится результат?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Я делаю бесплатные правки и довожу превью до идеала. Если совсем не то — ничего не платишь. Новая идея с нуля — новый заказ.</div></div></div>
+<div class="faq-item"><div class="faq-question" tabindex="0" role="button">Дадите ли вы исходники (PSD файл)?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Нет, исходные рабочие файлы не передаются. Получаешь готовое превью в высоком качестве.</div></div></div>
+<div class="faq-item"><div class="faq-question" tabindex="0" role="button">А если я не знаю, что хочу?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Не проблема! Присылай мне видео или скриншоты стилей, которые тебе нравятся, и напиши, о чём вообще твой ролик. Я предложу 2-3 идеи на выбор.</div></div></div>
+<div class="faq-item"><div class="faq-question" tabindex="0" role="button">Как именно происходит оплата?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Перевод на карту Сбера. Перед этим я присылаю черновик с ватермарком. Ты смотришь, вносишь правки (если нужно), и только когда всё устраивает — переводишь оплату.</div></div></div>
+<div class="faq-item"><div class="faq-question" tabindex="0" role="button">Как быстро вы отвечаете?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Днем обычно тяжелее отвечать из-за учебы (школа), поэтому могу не прочитать сразу. Но утром и вечером я на связи и обязательно отвечу! Если пишешь ночью — отвечу утром первым делом.</div></div></div>
 </div></div></section>
 <section id="reviews" class="reveal"><div class="container">
 <div id="reviews-list-wrapper" style="display:none;">
@@ -408,9 +409,9 @@ footer .footer-brand span{color:var(--accent)}
 <div class="review-form-wrapper">
 <h3>Оставить отзыв</h3>
 <form id="reviewForm">
-<div class="form-group"><label class="form-label" for="revName">Ваше имя или ник</label><input type="text" id="revName" class="form-input" placeholder="Например: Алексей" required maxlength="30" onkeydown="playType()"></div>
+<div class="form-group"><label class="form-label" for="revName">Ваше имя или ник</label><input type="text" id="revName" class="form-input" placeholder="Например: Алексей" required maxlength="30" autocomplete="nickname"></div>
 <div class="form-group"><label class="form-label">Оценка</label><div class="stars-input" id="starRating"><span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span></div><input type="hidden" id="revRating" value="5"></div>
-<div class="form-group"><label class="form-label" for="revText">Текст отзыва</label><textarea id="revText" class="form-textarea" placeholder="Расскажите, как прошла работа..." required minlength="10" maxlength="500" onkeydown="playType()"></textarea></div>
+<div class="form-group"><label class="form-label" for="revText">Текст отзыва <span id="charCount" style="float:right; font-weight:400; opacity:0.7;">0 / 500</span></label><textarea id="revText" class="form-textarea" placeholder="Расскажите, как прошла работа..." required minlength="10" maxlength="500"></textarea></div>
 <button type="submit" class="btn-submit" id="submitBtn">Отправить отзыв</button><div class="form-msg" id="formMsg"></div>
 </form></div></div></section>
 <section id="calc" class="reveal"><div class="container">
@@ -418,7 +419,7 @@ footer .footer-brand span{color:var(--accent)}
 <div class="calc-box">
 <div>
 <div class="calc-group"><span class="calc-label">1. Выберите объём:</span><div class="calc-opts" id="qty-opts"><button class="opt-btn selected" onclick="selectQty(1, 300, this)">1 превью — 300 ₽</button><button class="opt-btn" onclick="selectQty(3, 800, this)">Пак 3 шт. — 800 ₽</button><button class="opt-btn" onclick="selectQty(5, 1300, this)">Пак 5 шт. — 1300 ₽</button></div></div>
-<div class="calc-group"><span class="calc-label">2. Срочность выполнения:</span><div class="calc-opts" id="speed-opts"><button class="opt-btn selected" onclick="selectSpeed(false, this)">Обычный (2–3ч)</button><button class="opt-btn" onclick="selectSpeed(true, this)">Срочно (+100 ₽/шт)</button></div></div>
+<div class="calc-group"><span class="calc-label">2. Срочность выполнения:</span><div class="calc-opts" id="speed-opts"><button class="opt-btn selected" onclick="selectSpeed(false, this)">Обычный (2–3ч)</button><button class="opt-btn" onclick="selectSpeed(true, this)">Срочно (+100 ₽ за шт)</button></div></div>
 </div>
 <div class="calc-res">
 <div class="res-label">Итоговая стоимость</div><div class="res-price" id="total-price">300 ₽</div><div class="res-sub" id="total-desc">1 шт. • Обычный (2-3ч) • Правки 0 ₽</div>
@@ -459,18 +460,35 @@ const playType=()=>playTone('square',1200,800,0.03,0.02);
 /* КОПИРОВАНИЕ КАРТЫ */
 function copyCard(el) {
     const text = el.innerText;
-    navigator.clipboard.writeText(text).then(() => {
-        const originalText = el.innerText;
-        el.innerText = 'Скопировано! ✓';
-        playClick();
-        setTimeout(() => { el.innerText = originalText; }, 2000);
-    });
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = el.innerText;
+            el.innerText = 'Скопировано! ✓';
+            playClick();
+            setTimeout(() => { el.innerText = originalText; }, 2000);
+        }).catch(() => { alert('Не удалось скопировать. Выделите номер вручную.'); });
+    } else {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed"; textArea.style.left = "-9999px";
+        document.body.appendChild(textArea);
+        textArea.focus(); textArea.select();
+        try {
+            document.execCommand('copy');
+            const originalText = el.innerText;
+            el.innerText = 'Скопировано! ✓';
+            playClick();
+            setTimeout(() => { el.innerText = originalText; }, 2000);
+        } catch (err) { alert('Не удалось скопировать. Выделите номер вручную.'); }
+        document.body.removeChild(textArea);
+    }
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
 document.querySelectorAll('.btn,.switch-btn,.opt-btn,.faq-question,.scroll-top,.accent-dot,.mode-toggle').forEach(el=>el.addEventListener('click',playClick));
 });
 
+/* ===== КУРСОР ТРЕЙЛ ===== */
 (function(){
 if(window.matchMedia('(hover: none)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const trail=document.getElementById('cursorTrail');
@@ -489,7 +507,7 @@ requestAnimationFrame(()=>{s.style.transform=`translate(${dx}px,${dy}px) scale(0
 
 /* ===== ПАРТИКЛЫ ===== */
 const canvas=document.getElementById('particles-canvas'),ctx=canvas.getContext('2d');
-let particles=[],particleColor='#d946ef';
+let particles=[],particleColor='#d946ef',particleAnimationId;
 function resizeCanvas(){const rect=canvas.parentElement.getBoundingClientRect();canvas.width=rect.width;canvas.height=rect.height;}
 window.addEventListener('resize',resizeCanvas);setTimeout(resizeCanvas,100);resizeCanvas();
 function updateParticlesColor(){const style=getComputedStyle(document.documentElement);particleColor=style.getPropertyValue('--accent').trim();}
@@ -500,8 +518,18 @@ update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x<0||this.x>canvas.widt
 draw(){ctx.fillStyle=particleColor;ctx.globalAlpha=this.opacity;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
 }
 function initParticles(){particles=[];for(let i=0;i<50;i++)particles.push(new Particle())}
-function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw()});requestAnimationFrame(animateParticles)}
+function animateParticles(){particleAnimationId=requestAnimationFrame(animateParticles);ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw()});}
 initParticles();animateParticles();
+
+const obsParticles = new IntersectionObserver((entries) => {
+    if(entries[0].isIntersecting) {
+        if(!particleAnimationId) animateParticles();
+    } else {
+        cancelAnimationFrame(particleAnimationId);
+        particleAnimationId = null;
+    }
+});
+obsParticles.observe(canvas);
 
 /* ===== ТЕМЫ ===== */
 const modeToggle=document.getElementById('modeToggle'),accentDots=document.querySelectorAll('.accent-dot'),html=document.documentElement;
@@ -537,9 +565,20 @@ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=e.clientX
 c.addEventListener('mouseleave',()=>c.style.transform='');
 });
 }
-function openModal(src){playClick();document.getElementById('modal-img').src=src;document.getElementById('modal').classList.add('open')}
+function openModal(src, caption){
+    playClick();
+    const img = document.getElementById('modal-img');
+    img.src = src;
+    img.alt = caption || 'Превью';
+    document.getElementById('modal').classList.add('open');
+}
 function closeModal(){playClick();document.getElementById('modal').classList.remove('open')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{
+    if(e.key==='Escape') {
+        closeModal();
+        closeTerms();
+    }
+});
 const cmpWrap=document.getElementById('compareWrapper'),cmpSlider=document.getElementById('compareSlider'),afterImg=document.getElementById('afterImg');
 let isDrag=false,lastSwoosh=0;
 function moveSlider(x){
@@ -549,11 +588,20 @@ const now=Date.now();if(now-lastSwoosh>150){playSwoosh();lastSwoosh=now}
 }
 cmpWrap.addEventListener('mousedown',e=>{isDrag=true;moveSlider(e.clientX)});
 window.addEventListener('mouseup',()=>isDrag=false);
+window.addEventListener('mouseleave',()=>isDrag=false); // Fix for leaving window
 window.addEventListener('mousemove',e=>{if(isDrag)moveSlider(e.clientX)});
 cmpWrap.addEventListener('touchstart',e=>{isDrag=true;moveSlider(e.touches[0].clientX)},{passive:true});
 window.addEventListener('touchend',()=>isDrag=false);
 window.addEventListener('touchmove',e=>{if(isDrag)moveSlider(e.touches[0].clientX)},{passive:true});
-document.querySelectorAll('.faq-question').forEach(i=>i.addEventListener('click',()=>i.parentElement.classList.toggle('open')));
+document.querySelectorAll('.faq-question').forEach(i=>{
+    i.addEventListener('click',()=>i.parentElement.classList.toggle('open'));
+    i.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            i.parentElement.classList.toggle('open');
+        }
+    });
+});
 function setView(m){
 const g=document.getElementById('view-grid'),y=document.getElementById('view-yt'),bg=document.getElementById('btn-grid'),by=document.getElementById('btn-yt');
 if(m==='yt'){g.style.display='none';y.style.display='grid';by.classList.add('active');bg.classList.remove('active')}
@@ -563,7 +611,7 @@ let qty=1,base=300,extra=false;
 const priceEl=document.getElementById('total-price');
 function updateCalc(){
 let extraCost=0,name='Обычный (2-3ч)';
-if(extra){extraCost=100*qty;name=`Срочно (${qty}ч)`}
+if(extra){extraCost=100*qty;name=`Срочно (+100 ₽/шт)`}
 const total=base+extraCost;
 priceEl.innerText=total+' ₽';
 priceEl.classList.remove('price-bounce');void priceEl.offsetWidth;priceEl.classList.add('price-bounce');
@@ -579,7 +627,7 @@ if(c.checked){b.style.pointerEvents='auto';b.style.opacity='1';b.classList.add('
 else{b.style.pointerEvents='none';b.style.opacity='0.4';b.classList.remove('btn-pulse')}
 }
 function openTerms(){playClick();document.getElementById('termsModal').classList.add('open')}
-function closeTerms(){playClick();document.getElementById('termsModal').classList.remove('open')}
+function closeTerms(){document.getElementById('termsModal').classList.remove('open')}
 document.getElementById('termsModal').addEventListener('click',function(e){if(e.target===this)closeTerms()});
 const stars=document.querySelectorAll('#starRating span'),ratingInput=document.getElementById('revRating');
 stars.forEach(s=>{
@@ -596,6 +644,15 @@ stars.forEach(x=>x.style.color=x.classList.contains('active')?'var(--accent)':''
 });
 });
 stars.forEach(s=>s.classList.add('active'));
+
+const revText = document.getElementById('revText');
+const charCount = document.getElementById('charCount');
+if (revText) {
+    revText.addEventListener('input', () => {
+        charCount.innerText = `${revText.value.length} / 500`;
+    });
+}
+
 let page=1,totalRev=0;const limit=9;
 async function loadReviews(isMore=false){
 const wrap=document.getElementById('reviews-list-wrapper'),cont=document.getElementById('reviews-container'),btn=document.getElementById('load-more-btn');
@@ -615,7 +672,12 @@ document.getElementById('avgRatingCount').innerText=`${totalRev} ${w} • сре
 document.getElementById('avgRating').style.display='flex';
 }
 btn.style.display=(page*limit)<totalRev?'inline-flex':'none';
-}catch(e){if(!isMore)wrap.style.display='none'}
+}catch(e){
+    if(!isMore){
+        wrap.style.display='block';
+        cont.innerHTML = '<div style="text-align:center;padding:20px;color:var(--warn);">Не удалось загрузить отзывы. Попробуйте позже.</div>';
+    }
+}
 }
 function loadMoreReviews(){page++;loadReviews(true)}
 loadReviews();
@@ -629,7 +691,7 @@ btn.disabled=true;btn.innerText='Отправка...';msg.className='form-msg';m
 try{
 const fd=new URLSearchParams();fd.append('name',name);fd.append('text',text);fd.append('rating',rating);
 const res=await fetch(ADD_REVIEW_URL,{method:'POST',body:fd,headers:{'Content-Type':'application/x-www-form-urlencoded'}});
-if(res.ok){msg.className='form-msg success';msg.innerText='Спасибо! Отзыв отправлен на модерацию.';document.getElementById('reviewForm').reset();ratingInput.value=5;stars.forEach(s=>s.classList.add('active'))}
+if(res.ok){msg.className='form-msg success';msg.innerText='Спасибо! Отзыв отправлен на модерацию.';document.getElementById('reviewForm').reset();ratingInput.value=5;charCount.innerText='0 / 500';stars.forEach(s=>s.classList.add('active'))}
 else throw new Error();
 }catch(err){msg.className='form-msg error';msg.innerText='Ошибка отправки. Попробуйте позже.'}
 finally{btn.disabled=false;btn.innerText='Отправить отзыв'}
