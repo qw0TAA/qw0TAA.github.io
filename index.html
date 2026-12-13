@@ -31,7 +31,8 @@
 :root[data-mode="light"][data-accent="emerald"]{--bg-radial:radial-gradient(circle at 50% -10%,#d1fae5 0%,var(--bg-dark) 60%)}
 
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg-radial);background-color:var(--bg-dark);color:var(--text-main);font-family:'Unbounded',sans-serif;line-height:1.5;overflow-x:hidden;transition:background .5s,color .3s;-webkit-font-smoothing:antialiased;position:relative}
+html, body { overflow-x: clip; } /* ИСПРАВЛЕНИЕ ОБРЕЗКИ ГЛОУ */
+body{background:var(--bg-radial);background-color:var(--bg-dark);color:var(--text-main);font-family:'Unbounded',sans-serif;line-height:1.5;transition:background .5s,color .3s;-webkit-font-smoothing:antialiased;position:relative}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 [data-mode="light"] body::after{opacity:.02}
 .container{max-width:1140px;margin:0 auto;padding:0 20px;position:relative;z-index:3}
@@ -132,11 +133,11 @@ h1 {
 
 .btn-lg{padding:17px 30px;height:52px;font-size:13px;border-radius:12px}
 
-/* ===== HERO (ИСПРАВЛЕНО ОБРЕЗАНИЕ) ===== */
-.hero{padding:96px 0 52px;text-align:center;position:relative;overflow:visible;} /* Убрали overflow:hidden */
+/* ===== HERO ===== */
+.hero{padding:96px 0 52px;text-align:center;position:relative;}
 .hero .container{position:relative;z-index:3}
 .hero::before{content:'';position:absolute;top:-60px;left:12%;width:480px;height:480px;background:radial-gradient(circle,var(--accent-glow),transparent 65%);filter:blur(70px);pointer-events:none;opacity:.9;transform:translate(var(--parallax-x,0),var(--parallax-y,0));transition:transform .2s ease-out;z-index:0}
-.hero::after{content:'';position:absolute;top:40%;right:-10%;width:420px;height:420px;background:radial-gradient(circle,var(--accent-glow),transparent 68%);filter:blur(70px);pointer-events:none;opacity:.85;transform:translate(calc(var(--parallax-x,0) * -1),calc(var(--parallax-y,0) * -1));transition:transform .2s ease-out;z-index:0}
+.hero::after{content:'';position:absolute;top:40%;right:0;width:420px;height:420px;background:radial-gradient(circle,var(--accent-glow),transparent 68%);filter:blur(70px);pointer-events:none;opacity:.85;transform:translate(calc(var(--parallax-x,0) * -1),calc(var(--parallax-y,0) * -1));transition:transform .2s ease-out;z-index:0}
 [data-mode="light"] .hero::before{opacity:.55}[data-mode="light"] .hero::after{opacity:.45}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--card-bg);border:1px solid var(--border);border-radius:50px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;box-shadow:0 0 24px var(--accent-glow);backdrop-filter:blur(10px);position:relative;z-index:3}
 .hero p{max-width:650px;margin:0 auto 34px;font-size:14px;font-weight:400;color:var(--text-muted);line-height:1.6;position:relative;z-index:3}
@@ -184,11 +185,12 @@ section{padding:64px 0}
 .yt-title{font-weight:700;font-size:13px;color:#f1f1f1;margin-bottom:4px;line-height:1.3}
 .yt-meta{font-size:11px;color:#aaa}
 
-/* ===== STEPS & RULES (ОБНОВЛЕННЫЕ ПЛАШКИ С ПЕРЕЛИВАЮЩИМСЯ ФОНОМ) ===== */
-@keyframes shimmer-bg {
-    0% { background-position: 100% 100%; }
-    100% { background-position: -100% -100%; }
+/* ===== STEPS & RULES (ИСПРАВЛЕННЫЕ ПЛАШКИ С ВОЛНАМИ) ===== */
+@keyframes waveMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(50%); }
 }
+
 .steps-wrap{position:relative}
 .steps-wrap::before{content:'';position:absolute;top:48px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--border),transparent);z-index:0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;position:relative;z-index:1}
@@ -198,36 +200,38 @@ section{padding:64px 0}
     padding: 26px 24px; position: relative; overflow: hidden; transition: all 0.3s ease;
     backdrop-filter: blur(10px);
 }
-/* Анимированный блик внутри фона */
-.step-card::after, .rule-card::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%);
-    background-size: 200% 200%; animation: shimmer-bg 4s infinite linear;
-    pointer-events: none; z-index: 1;
-}
-[data-mode="light"] .step-card::after, [data-mode="light"] .rule-card::after {
-    background: linear-gradient(45deg, transparent 40%, rgba(0,0,0,0.03) 50%, transparent 60%);
-}
-/* Светящаяся рамка при наведении */
-.step-card::before, .rule-card::before {
-    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px;
-    background: linear-gradient(45deg, transparent, var(--accent), transparent);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    opacity: 0; transition: opacity 0.3s; z-index: 2; pointer-events: none;
-}
-.step-card:hover::before, .rule-card:hover::before { opacity: 1; }
-.step-card:hover, .rule-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px var(--accent-glow); border-color: transparent; }
-/* Контент поверх фона и блика */
-.step-card > *, .rule-card > * { position: relative; z-index: 3; }
+.rule-card { padding: 24px 22px; }
 
+/* Волны */
+.step-card::before, .rule-card::before {
+    content: ''; position: absolute; bottom: -10px; left: -50%;
+    width: 200%; height: 40px; background: var(--accent);
+    opacity: 0.2; border-radius: 45% 55% 40% 60%;
+    animation: waveMove 6s infinite linear;
+    z-index: 0; pointer-events: none;
+}
+.step-card::after, .rule-card::after {
+    content: ''; position: absolute; bottom: -10px; left: -50%;
+    width: 200%; height: 50px; background: var(--accent-2);
+    opacity: 0.15; border-radius: 55% 45% 60% 40%;
+    animation: waveMove 8s infinite linear reverse;
+    z-index: 0; pointer-events: none;
+}
+/* Текст поверх волн */
+.step-card > *, .rule-card > * { position: relative; z-index: 1; }
+
+/* Эффект при наведении */
+.step-card:hover, .rule-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px var(--accent-glow);
+}
 .step-num{font-weight:900;font-size:24px;color:var(--accent);margin-bottom:10px;display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .step-title{font-weight:700;font-size:12px;margin-bottom:8px;color:var(--text-main);text-transform:uppercase}
 .step-desc{font-size:12px;color:var(--text-muted);line-height:1.6}
 @media (max-width: 900px){.steps-wrap::before{display:none}}
 
 .rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.rule-card { padding: 24px 22px; } /* Корректировка паддинга для нижних плашек */
 .rule-title{font-weight:700;font-size:11px;color:var(--text-main);margin-bottom:8px;text-transform:uppercase}
 .rule-text{font-size:12px;color:var(--text-muted);line-height:1.6}
 
