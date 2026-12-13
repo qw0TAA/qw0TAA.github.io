@@ -38,15 +38,8 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opac
 .container{max-width:1140px;margin:0 auto;padding:0 20px;position:relative;z-index:3}
 
 /* ===== ВРАЩАЮЩАЯСЯ ЗВЕЗДА ===== */
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-.spin-star {
-    display: inline-block;
-    animation: spin 4s linear infinite;
-    transform-origin: center;
-}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.spin-star { display: inline-block; animation: spin 4s linear infinite; transform-origin: center; }
 
 /* ===== ПАРТИКЛЫ ===== */
 #particles-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.7}
@@ -226,16 +219,23 @@ section{padding:64px 0}
 .rule-title{font-weight:700;font-size:11px;color:var(--text-main);margin-bottom:8px;text-transform:uppercase}
 .rule-text{font-size:12px;color:var(--text-muted);line-height:1.6}
 
-/* ===== FAQ ===== */
-.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.faq-item{background:var(--card-bg);border:1px solid var(--border-soft);border-radius:12px;overflow:hidden;transition:.25s}
-.faq-item:hover,.faq-item.open{border-color:var(--border)}
-.faq-question{padding:20px;font-size:13px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none;color:var(--text-main)}
-.faq-icon{font-size:20px;color:var(--accent);transition:transform .3s;flex-shrink:0}
-.faq-item.open .faq-icon{transform:rotate(45deg)}
-.faq-answer{max-height:0;overflow:hidden;transition:max-height .32s ease-out}
-.faq-answer-inner{padding:0 20px 20px 20px;font-size:12px;color:var(--text-muted);line-height:1.6}
-.faq-item.open .faq-answer{max-height:340px;transition:max-height .32s ease-in}
+/* ===== FAQ (ОБНОВЛЕНО: 2 КОЛОНКИ + ФИКС ПЛЮСИКОВ) ===== */
+.faq-list {
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 16px; 
+    max-width: 1000px; 
+    margin: 0 auto;
+}
+.faq-item { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; transition: .25s; }
+.faq-item:hover, .faq-item.open { border-color: var(--border); }
+.faq-question { padding: 20px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; user-select: none; color: var(--text-main); line-height: 1.4; }
+.faq-icon { font-size: 20px; color: var(--accent); transition: transform .3s; flex-shrink: 0; margin-top: -2px; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height .32s ease-out; }
+.faq-answer-inner { padding: 0 20px 20px 20px; font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+.faq-item.open .faq-answer { max-height: 340px; transition: max-height .32s ease-in; }
+@media (max-width: 768px) { .faq-list { grid-template-columns: 1fr; } }
 
 /* ===== REVIEWS ===== */
 .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:28px}
@@ -317,7 +317,7 @@ footer .footer-brand{font-weight:900;font-size:14px;color:var(--text-main);margi
 footer .footer-brand span{color:var(--accent)}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
 .reveal.visible{opacity:1;transform:none}
-@media (max-width: 768px){.grid,.yt-grid{grid-template-columns:1fr}.calc-box{grid-template-columns:1fr;padding:24px;gap:24px}.nav-links .btn-outline{display:none}.review-form-wrapper{padding:22px}.opt-btn{width:100%;min-width:100%}.fab-tg{bottom:18px;right:18px;width:50px;height:50px}.fab-tg svg{width:24px;height:24px}.hero{padding:64px 0 36px}.calc-res{padding:22px}.btn{padding:12px 18px;font-size:10px}section{padding:48px 0}.terms-content{padding:24px}.scroll-top{bottom:80px;right:18px;width:40px;height:40px}}
+@media (max-width: 768px){.grid,.yt-grid{grid-template-columns:1fr}.calc-box{grid-template-columns:1fr;padding:24px;gap:24px}.nav-links .btn-outline{display:none}.review-form-wrapper{padding:22px}.opt-btn{width:100%;min-width:100%}.fab-tg{bottom:18px;right:18px;width:50px;height:50px}.fab-tg svg{width:24px;height:24px}.hero{padding:64px 0 36px}.calc-res{padding:22px}.btn{padding:12px 18px;font-size:10px}section{padding:48px 0}.terms-content{padding:24px}.scroll-top{bottom:80px;right:18px;width:40px;height:40px}.faq-list{grid-template-columns:1fr;}}
 @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.online-dot{animation:none}*{transition-duration:.01ms!important;animation-duration:.01ms!important}.cursor-trail,.cursor-spark{display:none!important}}
 </style>
 </head>
@@ -395,7 +395,6 @@ footer .footer-brand span{color:var(--accent)}
 <div class="faq-item"><div class="faq-question">Как происходит оплата и сколько ждать?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Предоплаты нет. Сначала я делаю превью и присылаю черновик. Если всё устраивает — переводишь сумму на карту. Обычно работа занимает 2–3 часа.</div></div></div>
 <div class="faq-item"><div class="faq-question">Что если мне не понравится результат?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Я делаю бесплатные правки и довожу превью до идеала. Если совсем не то — ничего не платишь. Новая идея с нуля — новый заказ.</div></div></div>
 <div class="faq-item"><div class="faq-question">Дадите ли вы исходники (PSD файл)?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Нет, исходные рабочие файлы не передаются. Получаешь готовое превью в высоком качестве.</div></div></div>
-<div class="faq-item"><div class="faq-question">Вы делаете превью для Shorts/Reels?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Да, отлично делаю. Формат вертикальных превью (9:16) стоит столько же, сколько и горизонтальные, если композиция позволяет. Обсудим в Telegram.</div></div></div>
 <div class="faq-item"><div class="faq-question">А если я не знаю, что хочу?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Не проблема! Присылай мне видео или скриншоты стилей, которые тебе нравятся, и напиши, о чём вообще твой ролик. Я предложу 2-3 идеи на выбор.</div></div></div>
 <div class="faq-item"><div class="faq-question">Как именно происходит оплата?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Перевод на карту Сбера. Перед этим я присылаю черновик с ватермарком. Ты смотришь, вносишь правки (если нужно), и только когда всё устраивает — переводишь оплату.</div></div></div>
 <div class="faq-item"><div class="faq-question">Как быстро вы отвечаете?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Отвечаю в течение дня, обычно быстрее. Если пишешь ночью — отвечу утром.</div></div></div>
