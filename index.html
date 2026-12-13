@@ -191,7 +191,7 @@ h1 {
 #particles-canvas { display: block; width: 100%; height: 100%; }
 
 /* ===== БЕГУЩАЯ СТРОКА ===== */
-.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);padding:14px 0;background:var(--card-bg);backdrop-filter:blur(10px);position:relative;z-index:3}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-repeat:no-repeat;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;-webkit-mask-size:100% 100%;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);padding:14px 0;background:var(--card-bg);position:relative;z-index:3}
 .marquee-track{display:flex;width:max-content;animation:marqueeMove 30s linear infinite}
 .marquee-track span{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
 .marquee:hover .marquee-track{animation-play-state:paused}
@@ -385,7 +385,7 @@ section{padding:64px 0}
 @keyframes auroraSlide{from{left:-30%}to{left:100%}}
 footer{margin-top:20px;padding:48px 0 40px;border-top:1px solid var(--border-soft);text-align:center;color:var(--text-muted);font-weight:600;font-size:11px;position:relative;overflow:hidden;background:linear-gradient(180deg,transparent,var(--accent-glow))}
 footer::before{content:'';position:absolute;left:50%;bottom:-180px;transform:translateX(-50%);width:80%;max-width:900px;height:300px;background:radial-gradient(ellipse,var(--accent-glow),transparent 70%);filter:blur(40px);pointer-events:none}
-footer .container{position:relative;z-index:1}
+footer .container{position:relative;z-index:2}
 footer .footer-brand{font-weight:900;font-size:14px;color:var(--text-main);margin-bottom:8px}
 footer .footer-brand span{color:var(--accent)}
 footer a{color:var(--text-muted)}
@@ -580,6 +580,16 @@ window.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;trail.style.op
 document.documentElement.addEventListener('mouseleave',()=>{trail.style.opacity='0'});
 (function anim(){cX+=(mX-cX)*.15;cY+=(mY-cY)*.15;trail.style.left=cX+'px';trail.style.top=cY+'px';requestAnimationFrame(anim)})();
 })();
+
+/* ===== БЕГУЩАЯ СТРОКА: заполняем ширину экрана ===== */
+const mqTrack=document.querySelector('.marquee-track');
+function fillMarquee(){
+if(!mqTrack)return;
+while(mqTrack.scrollWidth<innerWidth*2.2){mqTrack.innerHTML+=mqTrack.innerHTML}
+}
+fillMarquee();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fillMarquee);
+addEventListener('resize',()=>{clearTimeout(window._mqT);window._mqT=setTimeout(fillMarquee,200)});
 
 /* ===== ПАРТИКЛЫ (HERO + ФУТЕР, С МЕРЦАНИЕМ) ===== */
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -833,7 +843,7 @@ if(!isMore){page=1;cont.innerHTML=''}
 try{
 const res=await fetch(`${REVIEWS_FEED_URL}?page=${page}&limit=${limit}`),data=await res.json();
 if(!data||!data.reviews){if(!isMore)wrap.style.display='none';return}
-wrap.style.display='block';totalRev=data.total;
+wrap.style.display='block';totalRev=data.total||data.reviews.length;
 if(totalRev===0){wrap.style.display='none';document.getElementById('avgRating').style.display='none';return}
 const cardsHtml=data.reviews.map(r=>{
 const st=Math.min(5,parseInt(r.stars)||0);
@@ -899,7 +909,7 @@ window.addEventListener('resize',rvSweep,{passive:true});
 setTimeout(()=>els.forEach(el=>showNow(el)),3000);
 })();
 
-/* ===== ПЛАВНАЯ ПОЯВЛЕНИЕ КАРТИНОК ===== */
+/* ===== ПЛАВНОЕ ПОЯВЛЕНИЕ КАРТИНОК ===== */
 document.querySelectorAll('img').forEach(img=>{
 const done=()=>img.classList.add('img-loaded');
 if(img.complete&&img.naturalWidth>0){done()}
