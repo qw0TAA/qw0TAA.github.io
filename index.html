@@ -14,20 +14,19 @@
 :root{
 --accent:#d946ef;--accent-2:#8b5cf6;--accent-glow:rgba(217,70,239,.35);
 --grad-1:#d946ef;--grad-2:#8b5cf6;--grad-3:#fbcfe8;
---wave-dark:#8b5cf6;
 --bg-dark:#04060c;--card-bg:rgba(12,19,36,.72);--card-solid:#0c1324;--border:rgba(217,70,239,.22);--border-soft:rgba(255,255,255,.07);--text-main:#f1f5ff;--text-muted:#8b9bb8;--bg-radial:radial-gradient(circle at 50% -10%,#4a1146 0%,var(--bg-dark) 60%);--header-bg:rgba(4,6,12,.8);--input-bg:rgba(4,6,12,.55);--ok:#22c55e;--warn:#facc15;--shadow-sm:0 1px 3px rgba(0,0,0,.12);--shadow-md:0 6px 16px rgba(0,0,0,.25);--shadow-lg:0 24px 56px rgba(0,0,0,.45)
 }
 :root[data-mode="light"]{--bg-dark:#eef2f9;--card-bg:rgba(255,255,255,.9);--card-solid:#fff;--border-soft:rgba(0,0,0,.08);--text-main:#0b1220;--text-muted:#3a4b65;--bg-radial:radial-gradient(circle at 50% -10%,#dfe7fc 0%,var(--bg-dark) 60%);--header-bg:rgba(238,242,249,.85);--input-bg:rgba(255,255,255,.95);--shadow-sm:0 2px 5px rgba(30,50,100,.06);--shadow-md:0 8px 20px rgba(30,50,100,.1);--shadow-lg:0 24px 56px rgba(30,50,100,.15)}
 
-:root[data-accent="blue"]{--accent:#4f8cff;--accent-2:#7c3aed;--accent-glow:rgba(79,140,255,.35);--border:rgba(79,140,255,.22);--grad-1:#4f8cff;--grad-2:#7c3aed;--grad-3:#bfdbfe;--wave-dark:#2563eb}
+:root[data-accent="blue"]{--accent:#4f8cff;--accent-2:#7c3aed;--accent-glow:rgba(79,140,255,.35);--border:rgba(79,140,255,.22);--grad-1:#4f8cff;--grad-2:#7c3aed;--grad-3:#bfdbfe}
 :root[data-mode="dark"][data-accent="blue"]{--bg-radial:radial-gradient(circle at 50% -10%,#142a5c 0%,var(--bg-dark) 60%)}
 :root[data-mode="light"][data-accent="blue"]{--bg-radial:radial-gradient(circle at 50% -10%,#dfe7fc 0%,var(--bg-dark) 60%)}
 
-:root[data-accent="lava"]{--accent:#ff4b4b;--accent-2:#ff7a00;--accent-glow:rgba(255,75,75,.35);--border:rgba(255,75,75,.22);--grad-1:#ff4b4b;--grad-2:#ff7a00;--grad-3:#fef08a;--wave-dark:#b91c1c}
+:root[data-accent="lava"]{--accent:#ff4b4b;--accent-2:#ff7a00;--accent-glow:rgba(255,75,75,.35);--border:rgba(255,75,75,.22);--grad-1:#ff4b4b;--grad-2:#ff7a00;--grad-3:#fef08a}
 :root[data-mode="dark"][data-accent="lava"]{--bg-radial:radial-gradient(circle at 50% -10%,#4a1111 0%,var(--bg-dark) 60%)}
 :root[data-mode="light"][data-accent="lava"]{--bg-radial:radial-gradient(circle at 50% -10%,#ffdcdc 0%,var(--bg-dark) 60%)}
 
-:root[data-accent="emerald"]{--accent:#10b981;--accent-2:#059669;--accent-glow:rgba(16,185,129,.35);--border:rgba(16,185,129,.22);--grad-1:#10b981;--grad-2:#059669;--grad-3:#a7f3d0;--wave-dark:#047857}
+:root[data-accent="emerald"]{--accent:#10b981;--accent-2:#059669;--accent-glow:rgba(16,185,129,.35);--border:rgba(16,185,129,.22);--grad-1:#10b981;--grad-2:#059669;--grad-3:#a7f3d0}
 :root[data-mode="dark"][data-accent="emerald"]{--bg-radial:radial-gradient(circle at 50% -10%,#114a31 0%,var(--bg-dark) 60%)}
 :root[data-mode="light"][data-accent="emerald"]{--bg-radial:radial-gradient(circle at 50% -10%,#d1fae5 0%,var(--bg-dark) 60%)}
 
@@ -38,7 +37,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opac
 .container{max-width:1140px;margin:0 auto;padding:0 20px;position:relative;z-index:3}
 
 /* ===== ПАРТИКЛЫ ===== */
-#particles-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.8}
+#particles-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.7}
 
 /* ===== CURSOR TRAIL ===== */
 .cursor-trail{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9999;background:var(--accent);box-shadow:0 0 12px var(--accent-glow);transform:translate(-50%,-50%);transition:opacity .5s,transform .08s;opacity:0}
@@ -72,20 +71,32 @@ header{padding:16px 0;border-bottom:1px solid var(--border-soft);backdrop-filter
 }
 h1 {
   font-weight: 900; font-size: clamp(28px, 5vw, 56px); line-height: 1.1; text-transform: uppercase; letter-spacing: -1.5px; margin-bottom: 22px;
-  background: linear-gradient(180deg, var(--text-main) 30%, var(--wave-dark) 70%, var(--accent) 100%);
-  background-size: 100% 250%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background: linear-gradient(180deg, #ffffff 30%, var(--accent) 70%, var(--accent-2) 100%);
+  background-size: 100% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   animation: liquid-text 5s ease-in-out infinite; text-wrap: balance;
+}
+[data-mode="light"] h1 {
+  background: linear-gradient(180deg, #000000 30%, var(--accent) 70%, var(--accent-2) 100%);
+  background-size: 100% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 .section-title {
   font-weight: 900; font-size: clamp(20px, 3.5vw, 30px); text-transform: uppercase; letter-spacing: -1px;
-  background: linear-gradient(180deg, var(--text-main) 40%, var(--wave-dark) 80%, var(--accent) 100%);
+  background: linear-gradient(180deg, #ffffff 40%, var(--accent) 80%, var(--accent-2) 100%);
   background-size: 100% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   animation: liquid-text 4s ease-in-out infinite;
 }
+[data-mode="light"] .section-title {
+  background: linear-gradient(180deg, #000000 40%, var(--accent) 80%, var(--accent-2) 100%);
+  background-size: 100% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
 .section-title span {
-  background: linear-gradient(180deg, var(--accent) 30%, var(--wave-dark) 70%, var(--accent-2) 100%);
-  background-size: 100% 250%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background: linear-gradient(180deg, #ffffff 20%, var(--accent-2) 80%, var(--accent) 100%);
+  background-size: 100% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   animation: liquid-text 4s ease-in-out infinite;
+}
+[data-mode="light"] .section-title span {
+  background: linear-gradient(180deg, #000000 20%, var(--accent-2) 80%, var(--accent) 100%);
+  background-size: 100% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 
 /* ===== ЖИДКИЙ ГРАДИЕНТ ДЛЯ КНОПОК ===== */
@@ -106,19 +117,24 @@ h1 {
 .btn-primary:hover::before{left:120%}
 @keyframes pulse-primary{0%{box-shadow:0 0 0 0 var(--accent-glow)}70%{box-shadow:0 0 0 10px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
 
-/* ОБНОВЛЕННАЯ КНОПКА "СМОТРЕТЬ РАБОТЫ" */
-.btn-outline{
-  background:transparent;
-  color:var(--text-main);
-  border:2px solid var(--text-muted);
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+/* ВОЗВРАЩАЕМ НОРМАЛЬНЫЙ ВИД ДЛЯ ШАПКИ */
+.btn-outline { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-soft); }
+.btn-outline:hover { border-color: var(--border); color: var(--accent); transform: translateY(-1px); }
+
+/* НОВАЯ КНОПКА ДЛЯ ГЕРОЯ (СВЕТИТСЯ) */
+.btn-hero {
+  background: transparent;
+  color: var(--text-main);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 15px var(--accent-glow);
   transition: all 0.3s ease;
 }
-.btn-outline:hover{
-  border-color:var(--accent);
-  color:var(--accent);
-  transform:translateY(-2px) scale(1.02);
-  box-shadow: 0 0 20px var(--accent-glow), inset 0 0 10px rgba(255,255,255,0.05);
+.btn-hero:hover {
+  background: var(--card-bg);
+  border-color: var(--accent-2);
+  color: var(--accent);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 25px var(--accent-glow), inset 0 0 10px rgba(255,255,255,0.1);
 }
 
 .btn-lg{padding:17px 30px;height:52px;font-size:13px;border-radius:12px}
@@ -309,7 +325,7 @@ footer .footer-brand span{color:var(--accent)}
 <div class="hero-btns">
 <a href="https://t.me/feedbaq_bot" class="btn btn-primary" target="_blank" rel="noopener">✦ Написать в Telegram</a>
 <div class="online-status"><div class="online-dot"></div>Отвечаю в течение дня</div>
-<a href="#works" class="btn btn-outline">✦ Смотреть работы</a>
+<a href="#works" class="btn btn-hero">✦ Смотреть работы</a>
 </div></div></section>
 <section class="compare-section"><div class="container">
 <div class="compare-wrapper" id="compareWrapper">
@@ -445,17 +461,36 @@ accentDots.forEach(d=>d.addEventListener('click',()=>{accent=d.getAttribute('dat
 /* ===== ПАРТИКЛЫ ===== */
 const canvas=document.getElementById('particles-canvas'),ctx=canvas.getContext('2d');
 let particles=[],particleColor='#d946ef';
-function resizeCanvas(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight}
-window.addEventListener('resize',resizeCanvas);resizeCanvas();
+function resizeCanvas(){
+const rect=canvas.parentElement.getBoundingClientRect();
+canvas.width=rect.width;canvas.height=rect.height;
+}
+window.addEventListener('resize',resizeCanvas);
+setTimeout(resizeCanvas,100);
+resizeCanvas();
+
 function updateParticlesColor(){
 const style=getComputedStyle(document.documentElement);
 particleColor=style.getPropertyValue('--accent').trim();
 }
 updateParticlesColor();
+
 class Particle{
-constructor(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*2+1;this.speedX=(Math.random()-.5)*.5;this.speedY=(Math.random()-.5)*.5;this.opacity=Math.random()*.5+.1}
-update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x<0||this.x>canvas.width)this.speedX*=-1;if(this.y<0||this.y>canvas.height)this.speedY*=-1}
-draw(){ctx.fillStyle=particleColor;ctx.globalAlpha=this.opacity;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
+constructor(){
+this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;
+this.size=Math.random()*2+1;this.speedX=(Math.random()-.5)*.5;this.speedY=(Math.random()-.5)*.5;
+this.opacity=Math.random()*.5+.1;
+}
+update(){
+this.x+=this.speedX;this.y+=this.speedY;
+if(this.x<0||this.x>canvas.width)this.speedX*=-1;
+if(this.y<0||this.y>canvas.height)this.speedY*=-1;
+}
+draw(){
+ctx.fillStyle=particleColor;ctx.globalAlpha=this.opacity;
+ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();
+ctx.globalAlpha=1;
+}
 }
 function initParticles(){particles=[];for(let i=0;i<50;i++)particles.push(new Particle())}
 function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw()});requestAnimationFrame(animateParticles)}
