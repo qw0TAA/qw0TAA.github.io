@@ -397,6 +397,44 @@ html.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s cub
 html.js .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.reveal{opacity:1 !important;transform:none !important;transition:none !important}}
 
+/* ===== ФОНОВАЯ СЕТКА ===== */
+.bg-grid{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;background-image:linear-gradient(var(--border-soft) 1px,transparent 1px),linear-gradient(90deg,var(--border-soft) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 0%,transparent 78%)}
+[data-mode="light"] .bg-grid{opacity:.5}
+
+/* ===== МЯГКИЙ СВЕТ ЗА КУРСОРОМ ===== */
+.cursor-glow{position:fixed;top:0;left:0;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,var(--accent-glow),transparent 62%);filter:blur(46px);opacity:0;transform:translate(-50%,-50%);transition:opacity .5s}
+[data-mode="light"] .cursor-glow{display:none}
+@media (hover: none){.cursor-glow{display:none!important}}
+
+/* ===== СВЕТОВЫЕ ЛУЧИ В HERO ===== */
+.beams{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.beams span{position:absolute;top:-25%;height:150%;width:150px;background:linear-gradient(180deg,transparent,var(--accent) 45%,var(--accent-2) 55%,transparent);opacity:.06;filter:blur(26px);transform:rotate(16deg);animation:beamSweep 13s ease-in-out infinite alternate}
+.beams span:nth-child(1){left:16%}
+.beams span:nth-child(2){left:62%;width:110px;opacity:.05;transform:rotate(-13deg);animation:beamSweep2 17s ease-in-out infinite alternate}
+.beams span:nth-child(3){left:85%;width:70px;opacity:.04;transform:rotate(24deg);animation:beamSweep 19s ease-in-out infinite alternate-reverse}
+@keyframes beamSweep{from{transform:rotate(16deg) translateX(-50px)}to{transform:rotate(16deg) translateX(70px)}}
+@keyframes beamSweep2{from{transform:rotate(-13deg) translateX(40px)}to{transform:rotate(-13deg) translateX(-60px)}}
+[data-mode="light"] .beams span{opacity:.035}
+
+/* ===== СВЕТЯЩАЯСЯ РАМКА КАРТОЧЕК ===== */
+@property --gb-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+.g-ring{position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .4s;z-index:4;background:conic-gradient(from var(--gb-angle),transparent 0deg,transparent 235deg,var(--accent) 295deg,var(--accent-2) 335deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.g-border:hover>.g-ring,.g-border:focus-within>.g-ring{opacity:1;animation:gbSpin 3.6s linear infinite}
+@keyframes gbSpin{to{--gb-angle:360deg}}
+
+/* ===== СТЕКЛЯНЫЙ БЛИК СВЕРХУ ===== */
+.step-card,.rule-card,.about-card,.rev-card,.faq-item{box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+
+/* ===== АНИМИРОВАННОЕ ПОДЧЁРКИВАНИЕ ССЫЛОК ===== */
+.about-card a,footer a{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) left bottom/0% 1.5px no-repeat;transition:background-size .3s ease,color .2s}
+.about-card a:hover,footer a:hover{background-size:100% 1.5px;color:var(--accent)}
+
+/* ===== ИСКРЫ-ЗВЁЗДОЧКИ ПРИ КЛИКЕ ===== */
+.spark-star{position:fixed;pointer-events:none;z-index:9999;color:var(--accent);text-shadow:0 0 10px var(--accent-glow);animation:sparkFly .85s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx,0),var(--dy,-40px)) scale(.2) rotate(120deg)}}
+
+@media (prefers-reduced-motion: reduce){.beams{display:none}.g-ring{display:none}.spark-star{display:none}.cursor-glow{display:none}}
+
 @media (max-width: 768px){.grid,.yt-grid{grid-template-columns:1fr}.calc-box{grid-template-columns:1fr;padding:24px;gap:24px}.review-form-wrapper{padding:22px}.opt-btn{width:100%;min-width:100%}.fab-tg{bottom:18px;right:18px;width:50px;height:50px}.fab-tg svg{width:24px;height:24px}.hero{padding:64px 0 36px}.calc-res{padding:22px}.btn{padding:12px 18px;font-size:10px}section{padding:48px 0}.terms-content{padding:24px}.scroll-top{bottom:80px;right:18px;width:40px;height:40px}.faq-list{grid-template-columns:1fr}}
 @media (max-width: 520px){.accent-selector{display:none}}
 @media (prefers-reduced-motion: reduce){.online-dot{animation:none}.spin-star{animation:none}h1,.section-title,.section-title span{animation:none;background:var(--text-main);-webkit-text-fill-color:var(--text-main)}.bg-orbs span,.aurora,.aurora-line::after{animation:none}*{transition-duration:.01ms!important;animation-duration:.01ms!important}.cursor-trail,.cursor-spark{display:none!important}}
@@ -409,6 +447,8 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="cursor-trail" id="cursorTrail"></div><div class="scroll-progress" id="scrollProgress"></div>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="stars-layer" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <header><div class="container nav">
 <div class="logo">✦ qwo<span>TAA!</span></div>
 <div class="nav-links">
@@ -433,6 +473,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="aurora aurora-1" aria-hidden="true"></div>
 <div class="aurora aurora-2" aria-hidden="true"></div>
 <div class="aurora aurora-3" aria-hidden="true"></div>
+<div class="beams" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="container">
 <div class="badge"><span class="spin-star">✦</span> Preview &amp; Graphic Design</div>
 <h1>Качественные превью<br>для YouTube</h1>
@@ -571,15 +612,55 @@ document.addEventListener('DOMContentLoaded',()=>{
 document.querySelectorAll('.btn,.switch-btn,.opt-btn,.faq-question,.scroll-top,.accent-dot,.mode-toggle').forEach(el=>el.addEventListener('click',playClick));
 });
 
-/* ===== КУРСОР ТРЕЙЛ ===== */
+/* ===== КУРСОР ТРЕЙЛ + СВЕТ ЗА КУРСОРОМ ===== */
 (function(){
 if(window.matchMedia('(hover: none)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const trail=document.getElementById('cursorTrail');
-let mX=innerWidth/2,mY=innerHeight/2,cX=mX,cY=mY,t;
-window.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;trail.style.opacity='1';clearTimeout(t);t=setTimeout(()=>trail.style.opacity='0',300)});
-document.documentElement.addEventListener('mouseleave',()=>{trail.style.opacity='0'});
-(function anim(){cX+=(mX-cX)*.15;cY+=(mY-cY)*.15;trail.style.left=cX+'px';trail.style.top=cY+'px';requestAnimationFrame(anim)})();
+const glow=document.getElementById('cursorGlow');
+let mX=innerWidth/2,mY=innerHeight/2,cX=mX,cY=mY,gX=mX,gY=mY,t;
+window.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;trail.style.opacity='1';glow.style.opacity='1';clearTimeout(t);t=setTimeout(()=>{trail.style.opacity='0';glow.style.opacity='0'},600)});
+document.documentElement.addEventListener('mouseleave',()=>{trail.style.opacity='0';glow.style.opacity='0'});
+(function anim(){
+cX+=(mX-cX)*.15;cY+=(mY-cY)*.15;
+gX+=(mX-gX)*.05;gY+=(mY-gY)*.05;
+trail.style.left=cX+'px';trail.style.top=cY+'px';
+if(glow){glow.style.left=gX+'px';glow.style.top=gY+'px'}
+requestAnimationFrame(anim)
 })();
+})();
+
+/* ===== ИСКРЫ-ЗВЁЗДОЧКИ ПРИ КЛИКЕ ===== */
+(function(){
+if(window.matchMedia('(hover: none)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.addEventListener('click',e=>{
+if(!e.clientX&&!e.clientY)return;
+const n=3+Math.floor(Math.random()*3);
+for(let i=0;i<n;i++){
+const s=document.createElement('span');
+s.className='spark-star';
+s.textContent='✦';
+s.style.left=e.clientX+'px';
+s.style.top=e.clientY+'px';
+const ang=Math.random()*Math.PI*2,d=28+Math.random()*55;
+s.style.setProperty('--dx',Math.round(Math.cos(ang)*d)+'px');
+s.style.setProperty('--dy',Math.round(Math.sin(ang)*d-22)+'px');
+s.style.color=i%3===2?'#fff':(i%2?'var(--accent-2)':'var(--accent)');
+s.style.fontSize=(8+Math.random()*6).toFixed(1)+'px';
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),900);
+}
+},{passive:true});
+})();
+
+/* ===== СВЕТЯЩИЕСЯ РАМКИ КАРТОЧЕК ===== */
+function addRing(el){
+if(el.querySelector(':scope > .g-ring'))return;
+const r=document.createElement('span');
+r.className='g-ring';
+r.setAttribute('aria-hidden','true');
+el.appendChild(r);
+}
+document.querySelectorAll('.work-card,.step-card,.rule-card,.about-card,.faq-item').forEach(el=>{el.classList.add('g-border');addRing(el)});
 
 /* ===== БЕГУЩАЯ СТРОКА: заполняем ширину экрана ===== */
 const mqTrack=document.querySelector('.marquee-track');
@@ -850,6 +931,7 @@ const st=Math.min(5,parseInt(r.stars)||0);
 const name=escapeHTML(r.user??'Аноним');
 return `<div class="rev-card spot"><div class="rev-top"><span class="rev-user">${name}</span><span class="rev-stars">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span></div><div class="rev-body">«${escapeHTML(r.text??'')}»</div></div>`}).join('');
 cont.insertAdjacentHTML('beforeend',cardsHtml);
+cont.querySelectorAll('.rev-card:not(.g-border)').forEach(el=>{el.classList.add('g-border');addRing(el)});
 if(!isMore){
 const avg=Number(data.avg_rating)||0;document.getElementById('avgRatingNum').innerText=avg.toFixed(1);
 const full=Math.round(avg);document.getElementById('avgRatingStars').innerText='★'.repeat(full)+'☆'.repeat(5-full);
