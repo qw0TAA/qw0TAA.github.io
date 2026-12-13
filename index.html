@@ -136,6 +136,31 @@ h1 {
   background-size: 100% 200%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 
+/* ===== ГЛИТЧ НА ЗАГОЛОВКАХ (редкий RGB-расслоение) ===== */
+.section-title{position:relative}
+.section-title::before,.section-title::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;background:none;opacity:0;text-shadow:0 0 14px var(--accent-glow)}
+.section-title::before{-webkit-text-fill-color:var(--accent-2)}
+.section-title::after{-webkit-text-fill-color:var(--accent)}
+@keyframes glitchSlice{
+0%,91.8%,94.4%,100%{opacity:0;transform:none;clip-path:inset(0 0 0 0)}
+92%{opacity:.85;transform:translate(-5px,2px);clip-path:inset(8% 0 64% 0)}
+92.7%{opacity:.85;transform:translate(5px,-2px);clip-path:inset(56% 0 16% 0)}
+93.4%{opacity:.85;transform:translate(-3px,1px);clip-path:inset(30% 0 42% 0)}
+94%{opacity:.85;transform:translate(3px,-1px);clip-path:inset(72% 0 6% 0)}
+94.4%{opacity:0}
+}
+@keyframes glitchSlice2{
+0%,91.4%,94.6%,100%{opacity:0;transform:none;clip-path:inset(0 0 0 0)}
+91.6%{opacity:.7;transform:translate(4px,-3px);clip-path:inset(64% 0 10% 0)}
+92.3%{opacity:.7;transform:translate(-4px,3px);clip-path:inset(18% 0 55% 0)}
+93.1%{opacity:.7;transform:translate(2px,-1px);clip-path:inset(40% 0 34% 0)}
+94%{opacity:.7;transform:translate(-3px,2px);clip-path:inset(6% 0 78% 0)}
+94.6%{opacity:0}
+}
+.section-title::before{animation:glitchSlice 8.5s linear infinite}
+.section-title::after{animation:glitchSlice2 8.5s linear infinite}
+.section-title:hover::before,.section-title:hover::after{animation-duration:1.2s}
+
 /* ===== ЖИДКИЙ ГРАДИЕНТ ДЛЯ КНОПОК ===== */
 @keyframes liquid-btn {
   0% { background-position: 0% 50%; }
@@ -177,13 +202,13 @@ h1 {
 .hero::after{content:'';position:absolute;top:40%;right:0;width:420px;height:420px;background:radial-gradient(circle,var(--accent-glow),transparent 68%);filter:blur(70px);pointer-events:none;opacity:.85;transform:translate(calc(var(--parallax-x,0) * -1),calc(var(--parallax-y,0) * -1));transition:transform .2s ease-out;z-index:0}
 [data-mode="light"] .hero::before{opacity:.55}[data-mode="light"] .hero::after{opacity:.45}
 
-/* ===== АВРОРА В HERO ===== */
-.aurora{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:1;animation:auroraDrift 18s ease-in-out infinite alternate}
-.aurora-1{width:420px;height:420px;background:var(--accent);opacity:.3;top:-100px;left:6%}
-.aurora-2{width:520px;height:520px;background:var(--accent-2);opacity:.22;top:18%;right:-160px;animation-delay:-6s}
-.aurora-3{width:380px;height:380px;background:var(--grad-3);opacity:.16;bottom:-180px;left:32%;animation-delay:-12s}
+/* ===== АВРОРА В HERO (мягкий градиент — не режется по краям) ===== */
+.aurora{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:1;animation:auroraDrift 18s ease-in-out infinite alternate}
+.aurora-1{width:420px;height:420px;background:radial-gradient(circle,var(--accent) 0%,transparent 62%);opacity:.42;top:-100px;left:6%}
+.aurora-2{width:520px;height:520px;background:radial-gradient(circle,var(--accent-2) 0%,transparent 62%);opacity:.32;top:18%;right:-60px;animation-delay:-6s}
+.aurora-3{width:380px;height:380px;background:radial-gradient(circle,var(--grad-3) 0%,transparent 62%);opacity:.26;bottom:-140px;left:32%;animation-delay:-12s}
 @keyframes auroraDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(45px,30px) scale(1.1)}100%{transform:translate(-35px,-22px) scale(.94)}}
-[data-mode="light"] .aurora{opacity:.14}
+[data-mode="light"] .aurora{opacity:.16}
 
 .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--card-bg);border:1px solid var(--border);border-radius:50px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;box-shadow:0 0 24px var(--accent-glow);backdrop-filter:blur(10px);position:relative;z-index:3}
 .hero p{max-width:650px;margin:0 auto 34px;font-size:14px;font-weight:400;color:var(--text-muted);line-height:1.6;position:relative;z-index:3}
@@ -407,9 +432,9 @@ html.js .reveal.visible{opacity:1;transform:none}
 .bg-grid{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;background-image:linear-gradient(var(--border-soft) 1px,transparent 1px),linear-gradient(90deg,var(--border-soft) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 0%,transparent 78%)}
 [data-mode="light"] .bg-grid{opacity:.5}
 
-/* ===== СВЕТОВЫЕ ЛУЧИ В HERO ===== */
-.beams{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.beams span{position:absolute;top:-25%;height:150%;width:150px;background:linear-gradient(180deg,transparent,var(--accent) 45%,var(--accent-2) 55%,transparent);opacity:.06;filter:blur(26px);transform:rotate(16deg);animation:beamSweep 13s ease-in-out infinite alternate}
+/* ===== СВЕТОВЫЕ ЛУЧИ В HERO (без жёсткого клипа) ===== */
+.beams{position:absolute;inset:0;pointer-events:none;z-index:0}
+.beams span{position:absolute;top:-25%;height:150%;width:150px;background:linear-gradient(180deg,transparent 0%,var(--accent) 45%,var(--accent-2) 55%,transparent 100%);opacity:.06;filter:blur(26px);transform:rotate(16deg);animation:beamSweep 13s ease-in-out infinite alternate}
 .beams span:nth-child(1){left:16%}
 .beams span:nth-child(2){left:62%;width:110px;opacity:.05;transform:rotate(-13deg);animation:beamSweep2 17s ease-in-out infinite alternate}
 .beams span:nth-child(3){left:85%;width:70px;opacity:.04;transform:rotate(24deg);animation:beamSweep 19s ease-in-out infinite alternate-reverse}
@@ -434,7 +459,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 .spark-star{position:fixed;pointer-events:none;z-index:9999;color:var(--accent);text-shadow:0 0 10px var(--accent-glow);animation:sparkFly .85s ease-out forwards}
 @keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx,0),var(--dy,-40px)) scale(.2) rotate(120deg)}}
 
-@media (prefers-reduced-motion: reduce){.beams{display:none}.g-ring{display:none}.spark-star{display:none}.shooting-star{display:none}}
+@media (prefers-reduced-motion: reduce){.beams{display:none}.g-ring{display:none}.spark-star{display:none}.shooting-star{display:none}.section-title::before,.section-title::after{display:none}}
 
 @media (max-width: 768px){.grid,.yt-grid{grid-template-columns:1fr}.calc-box{grid-template-columns:1fr;padding:24px;gap:24px}.review-form-wrapper{padding:22px}.opt-btn{width:100%;min-width:100%}.fab-tg{bottom:18px;right:18px;width:50px;height:50px}.fab-tg svg{width:24px;height:24px}.hero{padding:64px 0 36px}.calc-res{padding:22px}.btn{padding:12px 18px;font-size:10px}section{padding:48px 0}.terms-content{padding:24px}.scroll-top{bottom:80px;right:18px;width:40px;height:40px}.faq-list{grid-template-columns:1fr}}
 @media (max-width: 520px){.accent-selector{display:none}}
@@ -492,7 +517,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>3D-типографика ✦ Контровой свет ✦ Ретушь ✦ Без предоплаты ✦ Бесплатные правки ✦ FullHD-результат ✦ Срок от 2 часов ✦&nbsp;</span><span>3D-типографика ✦ Контровой свет ✦ Ретушь ✦ Без предоплаты ✦ Бесплатные правки ✦ FullHD-результат ✦ Срок от 2 часов ✦&nbsp;</span></div></div>
 <section id="works" class="reveal"><div class="container">
 <div class="sec-head">
-<h2 class="section-title">✦ Примеры <span>работ</span></h2>
+<h2 class="section-title" data-text="✦ Примеры работ">✦ Примеры <span>работ</span></h2>
 <div class="view-switch"><button type="button" id="btn-grid" class="switch-btn active" onclick="setView('grid')">Сетка</button><button type="button" id="btn-yt" class="switch-btn" onclick="setView('yt')">В ленте (пример)</button></div>
 </div>
 <div class="grid" id="view-grid">
@@ -508,7 +533,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="yt-card" tabindex="0" role="button" aria-label="Открыть эпичное превью" onclick="openModal('4.jpg', 'Эпичное превью')" onmouseenter="playHover()"><div class="yt-thumb"><img src="4.jpg" alt="Превью видео" loading="lazy" decoding="async"><span class="yt-time">37:42</span></div><div class="yt-info"><div class="yt-ava">Q</div><div><div class="yt-title">ЭТОГО ГЕРОЯ СЛОМАЛИ В НОВОМ ПАТЧЕ!</div><div class="yt-meta">Пример: как превью выглядит в ленте</div></div></div></div>
 </div></div></section>
 <section id="steps" class="reveal"><div class="container">
-<h2 class="section-title" style="margin-bottom:32px;">✦ Как идёт <span>работа</span></h2>
+<h2 class="section-title" data-text="✦ Как идёт работа" style="margin-bottom:32px;">✦ Как идёт <span>работа</span></h2>
 <div class="steps-wrap"><div class="steps">
 <div class="step-card spot"><div class="step-num">01</div><div class="step-title">ТЗ</div><div class="step-desc">Обсуждаем идею ролика и детали. Никакой предоплаты на этом этапе — сразу беру заказ в работу.</div></div>
 <div class="step-card spot"><div class="step-num">02</div><div class="step-title">Черновик</div><div class="step-desc">Делаю композицию, ретушь, контровой свет и объёмный 3D-текст за 2–3 часа.</div></div>
@@ -516,7 +541,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="step-card spot"><div class="step-num">04</div><div class="step-title">Оплата и файл</div><div class="step-desc">Понравилось — переводишь сумму. Сразу отправляю превью без ватермарка в FullHD.</div></div>
 </div></div></div></section>
 <section id="about" class="reveal"><div class="container">
-<h2 class="section-title" style="margin-bottom:32px;">✦ Обо <span>мне</span></h2>
+<h2 class="section-title" data-text="✦ Обо мне" style="margin-bottom:32px;">✦ Обо <span>мне</span></h2>
 <div class="about-grid">
 <div class="about-card spot">
 <p>Привет! Я — <strong>qwoTAA</strong>, делаю превью для YouTube-каналов: от игровых роликов CS2 и Dota 2 до разговорных форматов.</p>
@@ -531,7 +556,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 </div>
 </div></section>
 <section id="rules" class="reveal"><div class="container">
-<h2 class="section-title" style="margin-bottom:32px;">✦ Правила <span>сделки</span></h2>
+<h2 class="section-title" data-text="✦ Правила сделки" style="margin-bottom:32px;">✦ Правила <span>сделки</span></h2>
 <div class="rules-grid">
 <div class="rule-card spot"><div class="rule-title">▸ Оплата после черновика</div><div class="rule-text">Предоплаты нет. Сначала присылаю черновик с ватермарком. Понравилось — переводишь сумму.</div></div>
 <div class="rule-card spot"><div class="rule-title">▸ Ватермарк</div><div class="rule-text">На этапе черновика превью защищено знаком. Убираю его сразу после оплаты.</div></div>
@@ -539,7 +564,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="rule-card spot"><div class="rule-title">▸ Бесплатные правки</div><div class="rule-text">Мелкие и средние правки по тексту, свету или цвету — бесплатно.</div></div>
 </div></div></section>
 <section id="faq" class="reveal"><div class="container">
-<h2 class="section-title" style="margin-bottom:32px;text-align:center;">✦ Частые <span>вопросы</span></h2>
+<h2 class="section-title" data-text="✦ Частые вопросы" style="margin-bottom:32px;text-align:center;">✦ Частые <span>вопросы</span></h2>
 <div class="faq-list">
 <div class="faq-item spot"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Как происходит оплата и сколько ждать?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Предоплаты нет. Сначала я делаю превью и присылаю черновик с ватермарком. Если всё устраивает — переводишь сумму на карту, реквизиты отправляю в Telegram. Обычно работа занимает 2–3 часа.</div></div></div>
 <div class="faq-item spot"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Что если мне не понравится результат?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Я делаю бесплатные правки и довожу превью до идеала. Если совсем не то — ничего не платишь. Новая идея с нуля — новый заказ.</div></div></div>
@@ -565,7 +590,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="form-msg" id="formMsg"></div>
 </form></div></div></section>
 <section id="calc" class="reveal"><div class="container">
-<h2 class="section-title" style="margin-bottom:32px;">✦ Калькулятор <span>заказа</span></h2>
+<h2 class="section-title" data-text="✦ Калькулятор заказа" style="margin-bottom:32px;">✦ Калькулятор <span>заказа</span></h2>
 <div class="calc-box">
 <div>
 <div class="calc-group"><span class="calc-label">1. Выберите объём:</span><div class="calc-opts" id="qty-opts"><button type="button" class="opt-btn selected" onclick="selectQty(1, 300, this)">1 превью — 300 ₽</button><button type="button" class="opt-btn" onclick="selectQty(3, 800, this)">Пак 3 шт. — 800 ₽</button><button type="button" class="opt-btn" onclick="selectQty(5, 1300, this)">Пак 5 шт. — 1300 ₽</button></div></div>
@@ -771,6 +796,21 @@ d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefau
 /* ===== ОСТАЛЬНОЕ ===== */
 const scrollProgress=document.getElementById('scrollProgress');
 window.addEventListener('scroll',()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight;scrollProgress.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';},{passive:true});
+
+/* ===== ПАРАЛЛАКС ФОНА ПРИ СКРОЛЛЕ (звёзды и сетка двигаются с разной скоростью) ===== */
+(function(){
+if(reduceMotion)return;
+const starsLayer=document.querySelector('.stars-layer'),gridLayer=document.querySelector('.bg-grid');
+if(!starsLayer&&!gridLayer)return;
+let lastPar=0;
+window.addEventListener('scroll',()=>{
+const now=performance.now();if(now-lastPar<50)return;lastPar=now;
+const y=window.scrollY;
+if(starsLayer)starsLayer.style.transform=`translateY(${y*0.14}px)`;
+if(gridLayer)gridLayer.style.transform=`translateY(${y*0.055}px)`;
+},{passive:true});
+})();
+
 const hero=document.querySelector('.hero');
 if(hero&&!reduceMotion){
 hero.addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*20,y=(e.clientY/innerHeight-.5)*20;hero.style.setProperty('--parallax-x',x+'px');hero.style.setProperty('--parallax-y',y+'px');});
@@ -1007,7 +1047,7 @@ if(rvTick)return;rvTick=true;
 requestAnimationFrame(()=>{rvTick=false;els.forEach(el=>{if(!el.classList.contains('visible')&&el.getBoundingClientRect().top<innerHeight*1.6)showNow(el)})});
 }
 window.addEventListener('scroll',rvSweep,{passive:true});
-window.addEventListener('resize',rvSweep,{passive:true});
+window.addEventListener('resize', rvSweep,{passive:true});
 /* гарантия: через 3 секунды вся страница видима */
 setTimeout(()=>els.forEach(el=>showNow(el)),3000);
 })();
