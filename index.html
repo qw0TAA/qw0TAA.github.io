@@ -39,18 +39,18 @@
     <style>
         /* ===== БАЗОВЫЕ ПЕРЕМЕННЫЕ ===== */
         :root {
-            --accent: #4f8cff;
-            --accent-2: #7c3aed;
-            --accent-glow: rgba(79, 140, 255, 0.35);
+            --accent: #d946ef;
+            --accent-2: #8b5cf6;
+            --accent-glow: rgba(217, 70, 239, 0.35);
             
             --bg-dark: #04060c;
             --card-bg: rgba(12, 19, 36, 0.72);
             --card-solid: #0c1324;
-            --border: rgba(79, 140, 255, 0.22);
+            --border: rgba(217, 70, 239, 0.22);
             --border-soft: rgba(255, 255, 255, 0.07);
             --text-main: #f1f5ff;
             --text-muted: #8b9bb8;
-            --bg-radial: radial-gradient(circle at 50% -10%, #142a5c 0%, var(--bg-dark) 60%);
+            --bg-radial: radial-gradient(circle at 50% -10%, #4a1146 0%, var(--bg-dark) 60%);
             --header-bg: rgba(4, 6, 12, 0.8);
             --input-bg: rgba(4, 6, 12, 0.55);
             
@@ -68,7 +68,7 @@
             --card-solid: #ffffff;
             --border-soft: rgba(0, 0, 0, 0.08);
             --text-main: #0b1220;
-            --text-muted: #5b6b85;
+            --text-muted: #3a4b65;
             --bg-radial: radial-gradient(circle at 50% -10%, #dfe7fc 0%, var(--bg-dark) 60%);
             --header-bg: rgba(238, 242, 249, 0.85);
             --input-bg: rgba(255, 255, 255, 0.95);
@@ -147,10 +147,10 @@
         .accent-dot { width: 20px; height: 20px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s, border-color 0.2s; }
         .accent-dot:hover { transform: scale(1.15); }
         .accent-dot.active { border-color: var(--text-main); }
+        .accent-dot[data-accent-val="fuchsia"] { background: linear-gradient(135deg, #d946ef, #8b5cf6); }
         .accent-dot[data-accent-val="blue"] { background: #4f8cff; }
         .accent-dot[data-accent-val="lava"] { background: linear-gradient(135deg, #ff4b4b, #ff7a00); }
         .accent-dot[data-accent-val="emerald"] { background: linear-gradient(135deg, #10b981, #059669); }
-        .accent-dot[data-accent-val="fuchsia"] { background: linear-gradient(135deg, #d946ef, #8b5cf6); }
 
         /* ===== КНОПКИ ===== */
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; text-decoration: none; border-radius: 10px; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; border: none; text-align: center; white-space: nowrap; height: 40px; position: relative; overflow: hidden; }
@@ -834,6 +834,7 @@
         const htmlElement = document.documentElement;
         let currentMode, currentAccent;
         
+        // По умолчанию ставим темную и фуксию
         try {
             currentMode = localStorage.getItem('site_mode') || 'dark';
             currentAccent = localStorage.getItem('site_accent') || 'fuchsia';
@@ -848,9 +849,11 @@
                 else dot.classList.remove('active');
             });
             try { localStorage.setItem('site_mode', currentMode); localStorage.setItem('site_accent', currentAccent); } catch(e) {}
-            playSwoosh(); // Звук при смене темы
+            playSwoosh();
         }
+        
         applyTheme();
+        
         modeToggle.addEventListener('click', () => { currentMode = currentMode === 'dark' ? 'light' : 'dark'; applyTheme(); });
         accentDots.forEach(dot => dot.addEventListener('click', () => { currentAccent = dot.getAttribute('data-accent-val'); applyTheme(); }));
 
