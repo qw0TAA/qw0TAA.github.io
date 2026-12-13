@@ -37,6 +37,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        /* ===== БАЗОВЫЕ ЦВЕТА (ТЁМНАЯ ТЕМА) ===== */
         :root {
             --bg-dark: #04060c;
             --accent: #4f8cff;
@@ -58,6 +59,7 @@
             --shadow-lg: 0 24px 56px rgba(0,0,0,0.45), 0 12px 24px rgba(0,0,0,0.3);
         }
 
+        /* ===== СВЕТЛАЯ ТЕМА ===== */
         [data-theme="light"] {
             --bg-dark: #eef2f9;
             --accent: #2563eb;
@@ -77,6 +79,66 @@
             --shadow-lg: 0 24px 56px rgba(30,50,100,0.15), 0 12px 24px rgba(30,50,100,0.08);
         }
 
+        /* ===== ЛАВОВАЯ ТЕМА (КРАСНАЯ) ===== */
+        [data-theme="lava"] {
+            --bg-dark: #0a0404;
+            --accent: #ff4b4b;
+            --accent-2: #ff7a00;
+            --accent-glow: rgba(255, 75, 75, 0.35);
+            --card-bg: rgba(26, 10, 10, 0.72);
+            --card-solid: #1a0a0a;
+            --border: rgba(255, 75, 75, 0.22);
+            --border-soft: rgba(255, 255, 255, 0.07);
+            --text-main: #ffecec;
+            --text-muted: #b88b8b;
+            --bg-radial: radial-gradient(circle at 50% -10%, #4a1111 0%, var(--bg-dark) 60%);
+            --header-bg: rgba(10, 4, 4, 0.8);
+            --input-bg: rgba(10, 4, 4, 0.55);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+            --shadow-md: 0 6px 16px rgba(0,0,0,0.3);
+            --shadow-lg: 0 24px 56px rgba(0,0,0,0.5);
+        }
+
+        /* ===== ИЗУМРУДНАЯ ТЕМА (ЗЕЛЁНАЯ) ===== */
+        [data-theme="emerald"] {
+            --bg-dark: #020a06;
+            --accent: #10b981;
+            --accent-2: #059669;
+            --accent-glow: rgba(16, 185, 129, 0.35);
+            --card-bg: rgba(8, 26, 17, 0.72);
+            --card-solid: #081a11;
+            --border: rgba(16, 185, 129, 0.22);
+            --border-soft: rgba(255, 255, 255, 0.07);
+            --text-main: #e6fff4;
+            --text-muted: #8bb8a3;
+            --bg-radial: radial-gradient(circle at 50% -10%, #114a31 0%, var(--bg-dark) 60%);
+            --header-bg: rgba(2, 10, 6, 0.8);
+            --input-bg: rgba(2, 10, 6, 0.55);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+            --shadow-md: 0 6px 16px rgba(0,0,0,0.3);
+            --shadow-lg: 0 24px 56px rgba(0,0,0,0.5);
+        }
+
+        /* ===== ФУКСИЯ ТЕМА (РОЗОВАЯ) ===== */
+        [data-theme="fuchsia"] {
+            --bg-dark: #0c020a;
+            --accent: #d946ef;
+            --accent-2: #8b5cf6;
+            --accent-glow: rgba(217, 70, 239, 0.35);
+            --card-bg: rgba(26, 8, 24, 0.72);
+            --card-solid: #1a0818;
+            --border: rgba(217, 70, 239, 0.22);
+            --border-soft: rgba(255, 255, 255, 0.07);
+            --text-main: #fce6ff;
+            --text-muted: #b88bb3;
+            --bg-radial: radial-gradient(circle at 50% -10%, #4a1146 0%, var(--bg-dark) 60%);
+            --header-bg: rgba(12, 2, 10, 0.8);
+            --input-bg: rgba(12, 2, 10, 0.55);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+            --shadow-md: 0 6px 16px rgba(0,0,0,0.3);
+            --shadow-lg: 0 24px 56px rgba(0,0,0,0.5);
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         html { scroll-behavior: smooth; }
@@ -88,7 +150,7 @@
             font-family: 'Inter', sans-serif;
             line-height: 1.5;
             overflow-x: hidden;
-            transition: background 0.3s, color 0.3s;
+            transition: background 0.5s, color 0.3s;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
@@ -161,7 +223,7 @@
             top: 0;
             z-index: 100;
             background: var(--header-bg);
-            transition: background 0.3s;
+            transition: background 0.5s;
         }
 
         .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -181,23 +243,30 @@
 
         .nav-links { display: flex; gap: 10px; align-items: center; }
 
-        .theme-toggle {
-            background: transparent;
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            color: var(--text-main);
-            cursor: pointer;
-            padding: 10px;
+        /* ===== СЕЛЕКТОР ТЕМ ===== */
+        .theme-selector {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.2s;
-            font-size: 15px;
-            line-height: 1;
-            height: 40px;
-            width: 40px;
+            gap: 6px;
+            background: var(--card-bg);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border-soft);
         }
-        .theme-toggle:hover { background: var(--card-bg); border-color: var(--border); transform: rotate(15deg); }
+        .theme-dot {
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .theme-dot:hover { transform: scale(1.15); }
+        .theme-dot.active { border-color: var(--text-main); }
+        
+        .theme-dot[data-theme-val="dark"] { background: #04060c; }
+        .theme-dot[data-theme-val="light"] { background: #eef2f9; }
+        .theme-dot[data-theme-val="lava"] { background: linear-gradient(135deg, #ff4b4b, #ff7a00); }
+        .theme-dot[data-theme-val="emerald"] { background: linear-gradient(135deg, #10b981, #059669); }
+        .theme-dot[data-theme-val="fuchsia"] { background: linear-gradient(135deg, #d946ef, #8b5cf6); }
 
         .btn {
             display: inline-flex;
@@ -223,7 +292,7 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--accent) 0%, #2563eb 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
             color: #fff;
             box-shadow: 0 8px 24px var(--accent-glow), 0 2px 6px rgba(0,0,0,0.2);
         }
@@ -273,7 +342,7 @@
             position: absolute;
             top: 40%; right: 8%;
             width: 420px; height: 420px;
-            background: radial-gradient(circle, rgba(124, 58, 237, 0.28), transparent 68%);
+            background: radial-gradient(circle, var(--accent-glow), transparent 68%);
             filter: blur(70px);
             pointer-events: none;
             opacity: 0.85;
@@ -298,7 +367,7 @@
             text-transform: uppercase;
             color: var(--accent);
             margin-bottom: 24px;
-            box-shadow: 0 0 24px rgba(79, 140, 255, 0.1);
+            box-shadow: 0 0 24px var(--accent-glow);
             backdrop-filter: blur(10px);
         }
 
@@ -432,7 +501,7 @@
         .work-card:hover {
             transform: translateY(-5px);
             border-color: var(--accent);
-            box-shadow: 0 24px 48px rgba(79, 140, 255, 0.22), 0 12px 24px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 24px 48px var(--accent-glow), 0 12px 24px rgba(0, 0, 0, 0.4);
         }
         .work-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
         .work-card:hover img { transform: scale(1.04); }
@@ -461,7 +530,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 4px 16px rgba(79, 140, 255, 0.4);
+            box-shadow: 0 4px 16px var(--accent-glow);
             transform: translateY(8px);
             transition: transform 0.3s;
         }
@@ -578,7 +647,7 @@
         .stars-input span { transition: 0.2s; }
         .stars-input span.active { color: var(--warn); }
         .stars-input span:hover { transform: scale(1.15); }
-        .btn-submit { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--accent) 0%, #2563eb 100%); color: #fff; border: none; border-radius: 10px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 13px; text-transform: uppercase; cursor: pointer; transition: 0.25s; box-shadow: 0 8px 20px var(--accent-glow); }
+        .btn-submit { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%); color: #fff; border: none; border-radius: 10px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 13px; text-transform: uppercase; cursor: pointer; transition: 0.25s; box-shadow: 0 8px 20px var(--accent-glow); }
         .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 28px var(--accent-glow); }
         .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         .form-msg { margin-top: 15px; font-size: 14px; text-align: center; font-weight: 600; display: none; }
@@ -632,7 +701,7 @@
         /* ===== CTA BANNER ===== */
         .cta-section { padding: 40px 0 80px; }
         .cta-banner {
-            background: linear-gradient(135deg, rgba(79, 140, 255, 0.14), rgba(124, 58, 237, 0.14));
+            background: linear-gradient(135deg, var(--card-bg), transparent);
             border: 1px solid var(--border);
             border-radius: 24px;
             padding: 64px 40px;
@@ -746,6 +815,7 @@
             .cta-banner { padding: 44px 22px; }
             .terms-content { padding: 24px; }
             .scroll-top { bottom: 80px; right: 18px; width: 40px; height: 40px; }
+            .theme-selector { display: none; } /* Скрываем палитру на мобилках, чтобы не теснить меню */
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -767,7 +837,14 @@
         <div class="container nav">
             <div class="logo">✦ qwo<span>TAA!</span></div>
             <div class="nav-links">
-                <button class="theme-toggle" id="themeToggle" title="Переключить тему">☀️</button>
+                <!-- Селектор тем -->
+                <div class="theme-selector">
+                    <div class="theme-dot active" data-theme-val="dark" title="Тёмная"></div>
+                    <div class="theme-dot" data-theme-val="light" title="Светлая"></div>
+                    <div class="theme-dot" data-theme-val="lava" title="Лавовая"></div>
+                    <div class="theme-dot" data-theme-val="emerald" title="Изумрудная"></div>
+                    <div class="theme-dot" data-theme-val="fuchsia" title="Фуксия"></div>
+                </div>
                 <a href="https://t.me/qwotaa_design" class="btn btn-outline" target="_blank" rel="noopener">ТГК</a>
                 <a href="#reviews" class="btn btn-outline">Отзывы</a>
                 <a href="#calc" class="btn btn-primary">Заказать</a>
@@ -1125,6 +1202,66 @@
         const REVIEWS_FEED_URL = API_BASE + "/api/get_reviews";
         const ADD_REVIEW_URL = API_BASE + "/api/add_review";
 
+        // --- Синтезатор звуков (Web Audio API) ---
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playClick() {
+            initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.1);
+            
+            gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        function playSwoosh() {
+            initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+            osc.frequency.linearRampToValueAtTime(400, audioCtx.currentTime + 0.15);
+            
+            gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.15);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.15);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Вешаем звук на клики
+            const clickableElements = document.querySelectorAll('.btn, .switch-btn, .opt-btn, .work-card, .faq-question, .scroll-top, .theme-dot');
+            clickableElements.forEach(el => {
+                el.addEventListener('click', () => {
+                    playClick();
+                });
+            });
+        });
+
         // --- Cursor Trail Logic ---
         (function() {
             if (window.matchMedia('(hover: none)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1181,6 +1318,35 @@
             animate();
         })();
 
+        // --- Переключатель тем ---
+        const themeDots = document.querySelectorAll('.theme-dot');
+        const htmlElement = document.documentElement;
+
+        function setTheme(themeName) {
+            htmlElement.setAttribute('data-theme', themeName);
+            localStorage.setItem('theme', themeName);
+            
+            // Обновляем активную точку
+            themeDots.forEach(dot => {
+                if (dot.getAttribute('data-theme-val') === themeName) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Инициализация темы
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        setTheme(savedTheme);
+
+        themeDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const themeVal = dot.getAttribute('data-theme-val');
+                setTheme(themeVal);
+            });
+        });
+
         // --- Scroll progress ---
         const scrollProgress = document.getElementById('scrollProgress');
         window.addEventListener('scroll', () => {
@@ -1207,7 +1373,7 @@
 
         // --- Magnetic Buttons ---
         if (!window.matchMedia('(hover: none)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const btns = document.querySelectorAll('.btn, .theme-toggle');
+            const btns = document.querySelectorAll('.btn');
             btns.forEach(btn => {
                 btn.addEventListener('mousemove', (e) => {
                     const rect = btn.getBoundingClientRect();
@@ -1241,22 +1407,6 @@
             });
         }
 
-        // --- Темы ---
-        const themeToggle = document.getElementById('themeToggle');
-        const htmlElement = document.documentElement;
-
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        htmlElement.setAttribute('data-theme', savedTheme);
-        themeToggle.innerText = savedTheme === 'dark' ? '☀️' : '🌙';
-
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = htmlElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            htmlElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            themeToggle.innerText = newTheme === 'dark' ? '☀️' : '🌙';
-        });
-
         function openModal(src) {
             document.getElementById('modal-img').src = src;
             document.getElementById('modal').classList.add('open');
@@ -1273,6 +1423,7 @@
         const compareSlider = document.getElementById('compareSlider');
         const afterImg = document.getElementById('afterImg');
         let isDragging = false;
+        let lastSwooshTime = 0;
 
         function moveSlider(x) {
             const rect = compareWrapper.getBoundingClientRect();
@@ -1282,6 +1433,13 @@
 
             compareSlider.style.left = position + '%';
             afterImg.style.clipPath = `polygon(${position}% 0, 100% 0, 100% 100%, ${position}% 100%)`;
+            
+            // Звук вжух с задержкой (чтобы не спамило)
+            const now = Date.now();
+            if (now - lastSwooshTime > 150) {
+                playSwoosh();
+                lastSwooshTime = now;
+            }
         }
 
         compareWrapper.addEventListener('mousedown', (e) => { isDragging = true; moveSlider(e.clientX); });
