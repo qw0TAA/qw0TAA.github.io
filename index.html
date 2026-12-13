@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-mode="dark" data-accent="fuchsia">
 <head>
     <meta charset="UTF-8">
     <meta name="google-site-verification" content="2zWGXYqahqBWuZlu2zjwDQ0MujtXU4-E06Wm-aAcit0" />
@@ -62,7 +62,7 @@
         }
 
         /* Светлая тема */
-        [data-mode="light"] {
+        :root[data-mode="light"] {
             --bg-dark: #eef2f9;
             --card-bg: rgba(255, 255, 255, 0.9);
             --card-solid: #ffffff;
@@ -78,21 +78,21 @@
         }
 
         /* Акценты */
-        [data-accent="blue"] { --accent: #4f8cff; --accent-2: #7c3aed; --accent-glow: rgba(79, 140, 255, 0.35); --border: rgba(79, 140, 255, 0.22); }
-        [data-mode="dark"][data-accent="blue"] { --bg-radial: radial-gradient(circle at 50% -10%, #142a5c 0%, var(--bg-dark) 60%); }
-        [data-mode="light"][data-accent="blue"] { --bg-radial: radial-gradient(circle at 50% -10%, #dfe7fc 0%, var(--bg-dark) 60%); }
+        :root[data-accent="blue"] { --accent: #4f8cff; --accent-2: #7c3aed; --accent-glow: rgba(79, 140, 255, 0.35); --border: rgba(79, 140, 255, 0.22); }
+        :root[data-mode="dark"][data-accent="blue"] { --bg-radial: radial-gradient(circle at 50% -10%, #142a5c 0%, var(--bg-dark) 60%); }
+        :root[data-mode="light"][data-accent="blue"] { --bg-radial: radial-gradient(circle at 50% -10%, #dfe7fc 0%, var(--bg-dark) 60%); }
 
-        [data-accent="lava"] { --accent: #ff4b4b; --accent-2: #ff7a00; --accent-glow: rgba(255, 75, 75, 0.35); --border: rgba(255, 75, 75, 0.22); }
-        [data-mode="dark"][data-accent="lava"] { --bg-radial: radial-gradient(circle at 50% -10%, #4a1111 0%, var(--bg-dark) 60%); }
-        [data-mode="light"][data-accent="lava"] { --bg-radial: radial-gradient(circle at 50% -10%, #ffdcdc 0%, var(--bg-dark) 60%); }
+        :root[data-accent="lava"] { --accent: #ff4b4b; --accent-2: #ff7a00; --accent-glow: rgba(255, 75, 75, 0.35); --border: rgba(255, 75, 75, 0.22); }
+        :root[data-mode="dark"][data-accent="lava"] { --bg-radial: radial-gradient(circle at 50% -10%, #4a1111 0%, var(--bg-dark) 60%); }
+        :root[data-mode="light"][data-accent="lava"] { --bg-radial: radial-gradient(circle at 50% -10%, #ffdcdc 0%, var(--bg-dark) 60%); }
 
-        [data-accent="emerald"] { --accent: #10b981; --accent-2: #059669; --accent-glow: rgba(16, 185, 129, 0.35); --border: rgba(16, 185, 129, 0.22); }
-        [data-mode="dark"][data-accent="emerald"] { --bg-radial: radial-gradient(circle at 50% -10%, #114a31 0%, var(--bg-dark) 60%); }
-        [data-mode="light"][data-accent="emerald"] { --bg-radial: radial-gradient(circle at 50% -10%, #d1fae5 0%, var(--bg-dark) 60%); }
+        :root[data-accent="emerald"] { --accent: #10b981; --accent-2: #059669; --accent-glow: rgba(16, 185, 129, 0.35); --border: rgba(16, 185, 129, 0.22); }
+        :root[data-mode="dark"][data-accent="emerald"] { --bg-radial: radial-gradient(circle at 50% -10%, #114a31 0%, var(--bg-dark) 60%); }
+        :root[data-mode="light"][data-accent="emerald"] { --bg-radial: radial-gradient(circle at 50% -10%, #d1fae5 0%, var(--bg-dark) 60%); }
 
-        [data-accent="fuchsia"] { --accent: #d946ef; --accent-2: #8b5cf6; --accent-glow: rgba(217, 70, 239, 0.35); --border: rgba(217, 70, 239, 0.22); }
-        [data-mode="dark"][data-accent="fuchsia"] { --bg-radial: radial-gradient(circle at 50% -10%, #4a1146 0%, var(--bg-dark) 60%); }
-        [data-mode="light"][data-accent="fuchsia"] { --bg-radial: radial-gradient(circle at 50% -10%, #fae8ff 0%, var(--bg-dark) 60%); }
+        :root[data-accent="fuchsia"] { --accent: #d946ef; --accent-2: #8b5cf6; --accent-glow: rgba(217, 70, 239, 0.35); --border: rgba(217, 70, 239, 0.22); }
+        :root[data-mode="dark"][data-accent="fuchsia"] { --bg-radial: radial-gradient(circle at 50% -10%, #4a1146 0%, var(--bg-dark) 60%); }
+        :root[data-mode="light"][data-accent="fuchsia"] { --bg-radial: radial-gradient(circle at 50% -10%, #fae8ff 0%, var(--bg-dark) 60%); }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -320,14 +320,6 @@
         .agree-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); margin-top: 1px; cursor: pointer; flex-shrink: 0; }
         .agree-label a { color: var(--accent); text-decoration: underline; cursor: pointer; }
 
-        /* ===== CTA BANNER ===== */
-        .cta-section { padding: 40px 0 80px; }
-        .cta-banner { background: linear-gradient(135deg, var(--card-bg), transparent); border: 1px solid var(--border); border-radius: 24px; padding: 64px 40px; text-align: center; position: relative; overflow: hidden; box-shadow: var(--shadow-lg); }
-        .cta-banner::before { content: ''; position: absolute; top: -120px; left: 50%; transform: translateX(-50%); width: 600px; height: 400px; background: radial-gradient(circle, var(--accent-glow), transparent 65%); filter: blur(60px); pointer-events: none; opacity: 0.8; }
-        .cta-banner > * { position: relative; z-index: 1; }
-        .cta-banner h2 { font-weight: 900; font-size: clamp(22px, 3.5vw, 36px); text-transform: uppercase; letter-spacing: -1px; margin-bottom: 16px; background: linear-gradient(180deg, var(--text-main) 30%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-wrap: balance; }
-        .cta-banner p { max-width: 520px; margin: 0 auto 28px; font-size: 13px; color: var(--text-muted); font-weight: 400; }
-
         /* ===== MODALS ===== */
         .terms-modal, .modal { display: none; position: fixed; inset: 0; z-index: 2000; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(6px); }
         .terms-modal { background: rgba(0,0,0,0.75); }
@@ -371,7 +363,6 @@
             .calc-res { padding: 22px; }
             .btn { padding: 12px 18px; font-size: 10px; }
             section { padding: 48px 0; }
-            .cta-banner { padding: 44px 22px; }
             .terms-content { padding: 24px; }
             .scroll-top { bottom: 80px; right: 18px; width: 40px; height: 40px; }
         }
@@ -384,7 +375,7 @@
         }
     </style>
 </head>
-<body data-mode="dark" data-accent="fuchsia">
+<body>
 
     <div class="cursor-trail" id="cursorTrail"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
@@ -697,20 +688,11 @@
                             <span>Я согласен с <a onclick="openTerms()">условиями работы</a>: сначала черновик с ватермарком, оплата — только если понравится.</span>
                         </label>
 
+                        <!-- ИЗМЕНЕННЫЙ ТЕКСТ КНОПКИ -->
                         <a href="https://t.me/feedbaq_bot" target="_blank" rel="noopener" class="btn btn-primary" id="order-link" style="width:100%; pointer-events:none; opacity:0.4;">
-                            ✦ Получить черновик
+                            ✦ Связаться с продавцом
                         </a>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="cta-section reveal">
-            <div class="container">
-                <div class="cta-banner">
-                    <h2>Понравились работы?</h2>
-                    <p>Посмотри еще больше примеров в моем канале или сразу напиши мне в Telegram, чтобы обсудить твою идею.</p>
-                    <a href="#works" class="btn btn-primary btn-lg">✦ Смотреть работы</a>
                 </div>
             </div>
         </section>
@@ -834,7 +816,6 @@
         const htmlElement = document.documentElement;
         let currentMode, currentAccent;
         
-        // По умолчанию ставим темную и фуксию
         try {
             currentMode = localStorage.getItem('site_mode') || 'dark';
             currentAccent = localStorage.getItem('site_accent') || 'fuchsia';
