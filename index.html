@@ -37,12 +37,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* ===== БАЗОВЫЕ ЦВЕТА (ТЁМНАЯ ТЕМА) ===== */
+        /* ===== БАЗОВЫЕ ПЕРЕМЕННЫЕ ===== */
         :root {
-            --bg-dark: #04060c;
+            /* Дефолтные значения (синий на тёмном) */
             --accent: #4f8cff;
             --accent-2: #7c3aed;
             --accent-glow: rgba(79, 140, 255, 0.35);
+            
+            --bg-dark: #04060c;
             --card-bg: rgba(12, 19, 36, 0.72);
             --card-solid: #0c1324;
             --border: rgba(79, 140, 255, 0.22);
@@ -52,6 +54,7 @@
             --bg-radial: radial-gradient(circle at 50% -10%, #142a5c 0%, var(--bg-dark) 60%);
             --header-bg: rgba(4, 6, 12, 0.8);
             --input-bg: rgba(4, 6, 12, 0.55);
+            
             --ok: #22c55e;
             --warn: #facc15;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.06);
@@ -59,15 +62,11 @@
             --shadow-lg: 0 24px 56px rgba(0,0,0,0.45), 0 12px 24px rgba(0,0,0,0.3);
         }
 
-        /* ===== СВЕТЛАЯ ТЕМА ===== */
-        [data-theme="light"] {
+        /* ===== РЕЖИМ: СВЕТЛЫЙ ===== */
+        [data-mode="light"] {
             --bg-dark: #eef2f9;
-            --accent: #2563eb;
-            --accent-2: #7c3aed;
-            --accent-glow: rgba(37, 99, 235, 0.2);
             --card-bg: rgba(255, 255, 255, 0.9);
             --card-solid: #ffffff;
-            --border: rgba(37, 99, 235, 0.2);
             --border-soft: rgba(0, 0, 0, 0.08);
             --text-main: #0b1220;
             --text-muted: #5b6b85;
@@ -79,65 +78,43 @@
             --shadow-lg: 0 24px 56px rgba(30,50,100,0.15), 0 12px 24px rgba(30,50,100,0.08);
         }
 
-        /* ===== ЛАВОВАЯ ТЕМА (КРАСНАЯ) ===== */
-        [data-theme="lava"] {
-            --bg-dark: #0a0404;
+        /* ===== АКЦЕНТ: ЛАВА ===== */
+        [data-accent="lava"] {
             --accent: #ff4b4b;
             --accent-2: #ff7a00;
             --accent-glow: rgba(255, 75, 75, 0.35);
-            --card-bg: rgba(26, 10, 10, 0.72);
-            --card-solid: #1a0a0a;
             --border: rgba(255, 75, 75, 0.22);
-            --border-soft: rgba(255, 255, 255, 0.07);
-            --text-main: #ffecec;
-            --text-muted: #b88b8b;
-            --bg-radial: radial-gradient(circle at 50% -10%, #4a1111 0%, var(--bg-dark) 60%);
-            --header-bg: rgba(10, 4, 4, 0.8);
-            --input-bg: rgba(10, 4, 4, 0.55);
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
-            --shadow-md: 0 6px 16px rgba(0,0,0,0.3);
-            --shadow-lg: 0 24px 56px rgba(0,0,0,0.5);
         }
 
-        /* ===== ИЗУМРУДНАЯ ТЕМА (ЗЕЛЁНАЯ) ===== */
-        [data-theme="emerald"] {
-            --bg-dark: #020a06;
+        /* ===== АКЦЕНТ: ИЗУМРУД ===== */
+        [data-accent="emerald"] {
             --accent: #10b981;
             --accent-2: #059669;
             --accent-glow: rgba(16, 185, 129, 0.35);
-            --card-bg: rgba(8, 26, 17, 0.72);
-            --card-solid: #081a11;
             --border: rgba(16, 185, 129, 0.22);
-            --border-soft: rgba(255, 255, 255, 0.07);
-            --text-main: #e6fff4;
-            --text-muted: #8bb8a3;
-            --bg-radial: radial-gradient(circle at 50% -10%, #114a31 0%, var(--bg-dark) 60%);
-            --header-bg: rgba(2, 10, 6, 0.8);
-            --input-bg: rgba(2, 10, 6, 0.55);
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
-            --shadow-md: 0 6px 16px rgba(0,0,0,0.3);
-            --shadow-lg: 0 24px 56px rgba(0,0,0,0.5);
         }
 
-        /* ===== ФУКСИЯ ТЕМА (РОЗОВАЯ) ===== */
-        [data-theme="fuchsia"] {
-            --bg-dark: #0c020a;
+        /* ===== АКЦЕНТ: ФУКСИЯ ===== */
+        [data-accent="fuchsia"] {
             --accent: #d946ef;
             --accent-2: #8b5cf6;
             --accent-glow: rgba(217, 70, 239, 0.35);
-            --card-bg: rgba(26, 8, 24, 0.72);
-            --card-solid: #1a0818;
             --border: rgba(217, 70, 239, 0.22);
-            --border-soft: rgba(255, 255, 255, 0.07);
-            --text-main: #fce6ff;
-            --text-muted: #b88bb3;
-            --bg-radial: radial-gradient(circle at 50% -10%, #4a1146 0%, var(--bg-dark) 60%);
-            --header-bg: rgba(12, 2, 10, 0.8);
-            --input-bg: rgba(12, 2, 10, 0.55);
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
-            --shadow-md: 0 6px 16px rgba(0,0,0,0.3);
-            --shadow-lg: 0 24px 56px rgba(0,0,0,0.5);
         }
+
+        /* ===== АКЦЕНТ: ОРИГИНАЛЬНЫЙ СИНИЙ ===== */
+        [data-accent="blue"] {
+            --accent: #4f8cff;
+            --accent-2: #7c3aed;
+            --accent-glow: rgba(79, 140, 255, 0.35);
+            --border: rgba(79, 140, 255, 0.22);
+        }
+
+        /* Переопределение фона для светлой темы с акцентами (если нужно) */
+        [data-mode="light"][data-accent="lava"] { --bg-radial: radial-gradient(circle at 50% -10%, #ffdcdc 0%, var(--bg-dark) 60%); }
+        [data-mode="light"][data-accent="emerald"] { --bg-radial: radial-gradient(circle at 50% -10%, #d1fae5 0%, var(--bg-dark) 60%); }
+        [data-mode="light"][data-accent="fuchsia"] { --bg-radial: radial-gradient(circle at 50% -10%, #fae8ff 0%, var(--bg-dark) 60%); }
+        [data-mode="light"][data-accent="blue"] { --bg-radial: radial-gradient(circle at 50% -10%, #dfe7fc 0%, var(--bg-dark) 60%); }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -165,7 +142,7 @@
             opacity: 0.028;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
-        [data-theme="light"] body::after { opacity: 0.02; }
+        [data-mode="light"] body::after { opacity: 0.02; }
 
         .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 3; }
 
@@ -243,30 +220,50 @@
 
         .nav-links { display: flex; gap: 10px; align-items: center; }
 
-        /* ===== СЕЛЕКТОР ТЕМ ===== */
-        .theme-selector {
+        /* ===== СЕЛЕКТОРЫ ТЕМ ===== */
+        .theme-controls {
             display: flex;
-            gap: 6px;
+            gap: 8px;
+            align-items: center;
             background: var(--card-bg);
             padding: 4px;
             border-radius: 10px;
             border: 1px solid var(--border-soft);
         }
-        .theme-dot {
-            width: 24px; height: 24px;
+
+        .mode-toggle {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .mode-toggle:hover { background: rgba(128,128,128,0.1); }
+
+        .accent-selector {
+            display: flex;
+            gap: 6px;
+            padding-left: 8px;
+            border-left: 1px solid var(--border-soft);
+        }
+
+        .accent-dot {
+            width: 20px; height: 20px;
             border-radius: 50%;
             cursor: pointer;
             border: 2px solid transparent;
             transition: transform 0.2s, border-color 0.2s;
         }
-        .theme-dot:hover { transform: scale(1.15); }
-        .theme-dot.active { border-color: var(--text-main); }
+        .accent-dot:hover { transform: scale(1.15); }
+        .accent-dot.active { border-color: var(--text-main); }
         
-        .theme-dot[data-theme-val="dark"] { background: #04060c; }
-        .theme-dot[data-theme-val="light"] { background: #eef2f9; }
-        .theme-dot[data-theme-val="lava"] { background: linear-gradient(135deg, #ff4b4b, #ff7a00); }
-        .theme-dot[data-theme-val="emerald"] { background: linear-gradient(135deg, #10b981, #059669); }
-        .theme-dot[data-theme-val="fuchsia"] { background: linear-gradient(135deg, #d946ef, #8b5cf6); }
+        .accent-dot[data-accent-val="blue"] { background: #4f8cff; }
+        .accent-dot[data-accent-val="lava"] { background: linear-gradient(135deg, #ff4b4b, #ff7a00); }
+        .accent-dot[data-accent-val="emerald"] { background: linear-gradient(135deg, #10b981, #059669); }
+        .accent-dot[data-accent-val="fuchsia"] { background: linear-gradient(135deg, #d946ef, #8b5cf6); }
 
         .btn {
             display: inline-flex;
@@ -350,8 +347,8 @@
             transform: translate(calc(var(--parallax-x, 0) * -1), calc(var(--parallax-y, 0) * -1));
             transition: transform 0.2s ease-out;
         }
-        [data-theme="light"] .hero::before { opacity: 0.55; }
-        [data-theme="light"] .hero::after { opacity: 0.45; }
+        [data-mode="light"] .hero::before { opacity: 0.55; }
+        [data-mode="light"] .hero::after { opacity: 0.45; }
 
         .badge {
             display: inline-flex;
@@ -815,7 +812,7 @@
             .cta-banner { padding: 44px 22px; }
             .terms-content { padding: 24px; }
             .scroll-top { bottom: 80px; right: 18px; width: 40px; height: 40px; }
-            .theme-selector { display: none; } /* Скрываем палитру на мобилках, чтобы не теснить меню */
+            .theme-controls { display: none; } /* Скрываем на мобилках */
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -826,7 +823,7 @@
         }
     </style>
 </head>
-<body>
+<body data-mode="dark" data-accent="blue">
 
     <!-- Кастомный курсор-трейл -->
     <div class="cursor-trail" id="cursorTrail"></div>
@@ -837,14 +834,18 @@
         <div class="container nav">
             <div class="logo">✦ qwo<span>TAA!</span></div>
             <div class="nav-links">
-                <!-- Селектор тем -->
-                <div class="theme-selector">
-                    <div class="theme-dot active" data-theme-val="dark" title="Тёмная"></div>
-                    <div class="theme-dot" data-theme-val="light" title="Светлая"></div>
-                    <div class="theme-dot" data-theme-val="lava" title="Лавовая"></div>
-                    <div class="theme-dot" data-theme-val="emerald" title="Изумрудная"></div>
-                    <div class="theme-dot" data-theme-val="fuchsia" title="Фуксия"></div>
+                
+                <!-- КОНТРОЛЬ ТЕМ -->
+                <div class="theme-controls">
+                    <button class="mode-toggle" id="modeToggle" title="Светлая/Тёмная тема">☀️</button>
+                    <div class="accent-selector">
+                        <div class="accent-dot active" data-accent-val="blue" title="Синий"></div>
+                        <div class="accent-dot" data-accent-val="lava" title="Лавовый"></div>
+                        <div class="accent-dot" data-accent-val="emerald" title="Изумрудный"></div>
+                        <div class="accent-dot" data-accent-val="fuchsia" title="Фуксия"></div>
+                    </div>
                 </div>
+
                 <a href="https://t.me/qwotaa_design" class="btn btn-outline" target="_blank" rel="noopener">ТГК</a>
                 <a href="#reviews" class="btn btn-outline">Отзывы</a>
                 <a href="#calc" class="btn btn-primary">Заказать</a>
@@ -1254,7 +1255,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             // Вешаем звук на клики
-            const clickableElements = document.querySelectorAll('.btn, .switch-btn, .opt-btn, .work-card, .faq-question, .scroll-top, .theme-dot');
+            const clickableElements = document.querySelectorAll('.btn, .switch-btn, .opt-btn, .work-card, .faq-question, .scroll-top, .accent-dot, .mode-toggle');
             clickableElements.forEach(el => {
                 el.addEventListener('click', () => {
                     playClick();
@@ -1318,32 +1319,46 @@
             animate();
         })();
 
-        // --- Переключатель тем ---
-        const themeDots = document.querySelectorAll('.theme-dot');
+        // --- НОВЫЙ ПЕРЕКЛЮЧАТЕЛЬ ТЕМ (Раздельный) ---
+        const modeToggle = document.getElementById('modeToggle');
+        const accentDots = document.querySelectorAll('.accent-dot');
         const htmlElement = document.documentElement;
 
-        function setTheme(themeName) {
-            htmlElement.setAttribute('data-theme', themeName);
-            localStorage.setItem('theme', themeName);
+        // Инициализация
+        let currentMode = localStorage.getItem('site_mode') || 'dark';
+        let currentAccent = localStorage.getItem('site_accent') || 'blue';
+
+        function applyTheme() {
+            htmlElement.setAttribute('data-mode', currentMode);
+            htmlElement.setAttribute('data-accent', currentAccent);
             
-            // Обновляем активную точку
-            themeDots.forEach(dot => {
-                if (dot.getAttribute('data-theme-val') === themeName) {
+            // Меняем иконку
+            modeToggle.innerText = currentMode === 'dark' ? '☀️' : '🌙';
+            
+            // Активная точка
+            accentDots.forEach(dot => {
+                if (dot.getAttribute('data-accent-val') === currentAccent) {
                     dot.classList.add('active');
                 } else {
                     dot.classList.remove('active');
                 }
             });
+            
+            localStorage.setItem('site_mode', currentMode);
+            localStorage.setItem('site_accent', currentAccent);
         }
 
-        // Инициализация темы
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        setTheme(savedTheme);
+        applyTheme();
 
-        themeDots.forEach(dot => {
+        modeToggle.addEventListener('click', () => {
+            currentMode = currentMode === 'dark' ? 'light' : 'dark';
+            applyTheme();
+        });
+
+        accentDots.forEach(dot => {
             dot.addEventListener('click', () => {
-                const themeVal = dot.getAttribute('data-theme-val');
-                setTheme(themeVal);
+                currentAccent = dot.getAttribute('data-accent-val');
+                applyTheme();
             });
         });
 
