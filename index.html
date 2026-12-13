@@ -31,11 +31,22 @@
 :root[data-mode="light"][data-accent="emerald"]{--bg-radial:radial-gradient(circle at 50% -10%,#d1fae5 0%,var(--bg-dark) 60%)}
 
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-html, body { overflow-x: clip; } /* ИСПРАВЛЕНИЕ ОБРЕЗКИ ГЛОУ */
+html, body { overflow-x: clip; }
 body{background:var(--bg-radial);background-color:var(--bg-dark);color:var(--text-main);font-family:'Unbounded',sans-serif;line-height:1.5;transition:background .5s,color .3s;-webkit-font-smoothing:antialiased;position:relative}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 [data-mode="light"] body::after{opacity:.02}
 .container{max-width:1140px;margin:0 auto;padding:0 20px;position:relative;z-index:3}
+
+/* ===== ВРАЩАЮЩАЯСЯ ЗВЕЗДА ===== */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.spin-star {
+    display: inline-block;
+    animation: spin 4s linear infinite;
+    transform-origin: center;
+}
 
 /* ===== ПАРТИКЛЫ ===== */
 #particles-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.7}
@@ -190,39 +201,27 @@ section{padding:64px 0}
     0%, 100% { opacity: 0.15; }
     50% { opacity: 0.45; }
 }
-
 .steps-wrap{position:relative}
 .steps-wrap::before{content:'';position:absolute;top:48px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--border),transparent);z-index:0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;position:relative;z-index:1}
-
 .step-card, .rule-card {
     background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 14px;
     padding: 26px 24px; position: relative; overflow: hidden; transition: all 0.3s ease;
     backdrop-filter: blur(10px);
 }
 .rule-card { padding: 24px 22px; }
-
-/* Мягкое пульсирующее свечение снизу */
 .step-card::before, .rule-card::before {
     content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
     background: linear-gradient(to top, var(--accent), transparent);
     opacity: 0.3; animation: pulse-bottom 3s ease-in-out infinite;
     pointer-events: none; z-index: 0;
 }
-
-/* Текст поверх свечения */
 .step-card > *, .rule-card > * { position: relative; z-index: 1; }
-
-.step-card:hover, .rule-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 30px var(--accent-glow);
-}
+.step-card:hover, .rule-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 30px var(--accent-glow); }
 .step-num{font-weight:900;font-size:24px;color:var(--accent);margin-bottom:10px;display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .step-title{font-weight:700;font-size:12px;margin-bottom:8px;color:var(--text-main);text-transform:uppercase}
 .step-desc{font-size:12px;color:var(--text-muted);line-height:1.6}
 @media (max-width: 900px){.steps-wrap::before{display:none}}
-
 .rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .rule-title{font-weight:700;font-size:11px;color:var(--text-main);margin-bottom:8px;text-transform:uppercase}
 .rule-text{font-size:12px;color:var(--text-muted);line-height:1.6}
@@ -287,6 +286,12 @@ section{padding:64px 0}
 .agree-label input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);margin-top:1px;cursor:pointer;flex-shrink:0}
 .agree-label a{color:var(--accent);text-decoration:underline;cursor:pointer}
 
+/* ===== РЕКВИЗИТЫ ===== */
+.requisites-box { margin-top: 16px; padding: 12px; background: var(--input-bg); border: 1px dashed var(--border); border-radius: 12px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.requisites-box span { font-weight: 600; color: var(--text-muted); }
+.requisites-box .card-num { font-family: monospace; font-weight: 700; color: var(--text-main); cursor: pointer; letter-spacing: 1px; }
+.requisites-box .card-num:hover { color: var(--accent); }
+
 /* ===== MODALS ===== */
 .terms-modal,.modal{display:none;position:fixed;inset:0;z-index:2000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
 .terms-modal{background:rgba(0,0,0,.75)}.modal{background:rgba(0,0,0,.92);z-index:1000}
@@ -337,7 +342,7 @@ footer .footer-brand span{color:var(--accent)}
 <section class="hero">
 <canvas id="particles-canvas"></canvas>
 <div class="container">
-<div class="badge">✦ Preview &amp; Graphic Design</div>
+<div class="badge"><span class="spin-star">✦</span> Preview &amp; Graphic Design</div>
 <h1>Качественные превью<br>для YouTube</h1>
 <p>Проработанный свет, объёмная 3D-типографика и плотная композиция. Сначала показываю черновик с ватермарком — оплата только если понравится.</p>
 <div class="hero-btns">
@@ -390,6 +395,9 @@ footer .footer-brand span{color:var(--accent)}
 <div class="faq-item"><div class="faq-question">Как происходит оплата и сколько ждать?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Предоплаты нет. Сначала я делаю превью и присылаю черновик. Если всё устраивает — переводишь сумму на карту. Обычно работа занимает 2–3 часа.</div></div></div>
 <div class="faq-item"><div class="faq-question">Что если мне не понравится результат?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Я делаю бесплатные правки и довожу превью до идеала. Если совсем не то — ничего не платишь. Новая идея с нуля — новый заказ.</div></div></div>
 <div class="faq-item"><div class="faq-question">Дадите ли вы исходники (PSD файл)?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Нет, исходные рабочие файлы не передаются. Получаешь готовое превью в высоком качестве.</div></div></div>
+<div class="faq-item"><div class="faq-question">Вы делаете превью для Shorts/Reels?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Да, отлично делаю. Формат вертикальных превью (9:16) стоит столько же, сколько и горизонтальные, если композиция позволяет. Обсудим в Telegram.</div></div></div>
+<div class="faq-item"><div class="faq-question">А если я не знаю, что хочу?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Не проблема! Присылай мне видео или скриншоты стилей, которые тебе нравятся, и напиши, о чём вообще твой ролик. Я предложу 2-3 идеи на выбор.</div></div></div>
+<div class="faq-item"><div class="faq-question">Как именно происходит оплата?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Перевод на карту Сбера. Перед этим я присылаю черновик с ватермарком. Ты смотришь, вносишь правки (если нужно), и только когда всё устраивает — переводишь оплату.</div></div></div>
 <div class="faq-item"><div class="faq-question">Как быстро вы отвечаете?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Отвечаю в течение дня, обычно быстрее. Если пишешь ночью — отвечу утром.</div></div></div>
 </div></div></section>
 <section id="reviews" class="reveal"><div class="container">
@@ -419,6 +427,13 @@ footer .footer-brand span{color:var(--accent)}
 <div class="pay-note">Черновик с ватермарком — бесплатно.<br>Оплата только после согласования.</div>
 <label class="agree-label"><input type="checkbox" id="agreeCheckbox" onchange="toggleOrderBtn()"><span>Я согласен с <a onclick="openTerms()">условиями работы</a>: сначала черновик с ватермарком, оплата — только если понравится.</span></label>
 <a href="https://t.me/feedbaq_bot" target="_blank" rel="noopener" class="btn btn-primary" id="order-link" style="width:100%;pointer-events:none;opacity:0.4;">✦ Связаться с продавцом</a>
+
+<!-- Реквизиты -->
+<div class="requisites-box" id="requisitesBox">
+    <span>💳 Реквизиты (Сбер):</span>
+    <span class="card-num" id="cardNum" onclick="copyCard(this)">2202 2089 0306 9939</span>
+</div>
+
 </div></div></div></section>
 </main>
 <footer><div class="footer-brand">✦ qwo<span>TAA!</span></div>Качественные превью для YouTube</footer>
@@ -441,6 +456,18 @@ const playClick=()=>playTone('sine',800,300,0.1,0.1);
 const playSwoosh=()=>playTone('triangle',150,400,0.15,0.05);
 const playHover=()=>playTone('sine',600,600,0.05,0.02);
 const playType=()=>playTone('square',1200,800,0.03,0.02);
+
+/* КОПИРОВАНИЕ КАРТЫ */
+function copyCard(el) {
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        const originalText = el.innerText;
+        el.innerText = 'Скопировано! ✓';
+        playClick();
+        setTimeout(() => { el.innerText = originalText; }, 2000);
+    });
+}
+
 document.addEventListener('DOMContentLoaded',()=>{
 document.querySelectorAll('.btn,.switch-btn,.opt-btn,.faq-question,.scroll-top,.accent-dot,.mode-toggle').forEach(el=>el.addEventListener('click',playClick));
 });
@@ -464,37 +491,14 @@ requestAnimationFrame(()=>{s.style.transform=`translate(${dx}px,${dy}px) scale(0
 /* ===== ПАРТИКЛЫ ===== */
 const canvas=document.getElementById('particles-canvas'),ctx=canvas.getContext('2d');
 let particles=[],particleColor='#d946ef';
-
-function resizeCanvas(){
-const rect=canvas.parentElement.getBoundingClientRect();
-canvas.width=rect.width;canvas.height=rect.height;
-}
-window.addEventListener('resize',resizeCanvas);
-setTimeout(resizeCanvas,100);
-resizeCanvas();
-
-function updateParticlesColor(){
-const style=getComputedStyle(document.documentElement);
-particleColor=style.getPropertyValue('--accent').trim();
-}
+function resizeCanvas(){const rect=canvas.parentElement.getBoundingClientRect();canvas.width=rect.width;canvas.height=rect.height;}
+window.addEventListener('resize',resizeCanvas);setTimeout(resizeCanvas,100);resizeCanvas();
+function updateParticlesColor(){const style=getComputedStyle(document.documentElement);particleColor=style.getPropertyValue('--accent').trim();}
 updateParticlesColor();
-
 class Particle{
-constructor(){
-this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;
-this.size=Math.random()*2+1;this.speedX=(Math.random()-.5)*.5;this.speedY=(Math.random()-.5)*.5;
-this.opacity=Math.random()*.5+.1;
-}
-update(){
-this.x+=this.speedX;this.y+=this.speedY;
-if(this.x<0||this.x>canvas.width)this.speedX*=-1;
-if(this.y<0||this.y>canvas.height)this.speedY*=-1;
-}
-draw(){
-ctx.fillStyle=particleColor;ctx.globalAlpha=this.opacity;
-ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();
-ctx.globalAlpha=1;
-}
+constructor(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*2+1;this.speedX=(Math.random()-.5)*.5;this.speedY=(Math.random()-.5)*.5;this.opacity=Math.random()*.5+.1;}
+update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x<0||this.x>canvas.width)this.speedX*=-1;if(this.y<0||this.y>canvas.height)this.speedY*=-1;}
+draw(){ctx.fillStyle=particleColor;ctx.globalAlpha=this.opacity;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
 }
 function initParticles(){particles=[];for(let i=0;i<50;i++)particles.push(new Particle())}
 function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw()});requestAnimationFrame(animateParticles)}
@@ -504,7 +508,6 @@ initParticles();animateParticles();
 const modeToggle=document.getElementById('modeToggle'),accentDots=document.querySelectorAll('.accent-dot'),html=document.documentElement;
 let mode,accent;
 try{mode=localStorage.getItem('site_mode')||'dark';accent=localStorage.getItem('site_accent')||'fuchsia'}catch(e){mode='dark';accent='fuchsia'}
-
 function applyTheme(){
 html.setAttribute('data-mode',mode);html.setAttribute('data-accent',accent);
 modeToggle.innerText=mode==='dark'?'☀️':'🌙';
@@ -514,38 +517,24 @@ playSwoosh();
 updateParticlesColor();
 }
 applyTheme();
-
 modeToggle.addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';applyTheme()});
 accentDots.forEach(d=>d.addEventListener('click',()=>{accent=d.getAttribute('data-accent-val');applyTheme()}));
 
 /* ===== ОСТАЛЬНОЕ ===== */
 const scrollProgress=document.getElementById('scrollProgress');
-window.addEventListener('scroll',()=>{
-const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-scrollProgress.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
-},{passive:true});
+window.addEventListener('scroll',()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight;scrollProgress.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';},{passive:true});
 const hero=document.querySelector('.hero');
 if(hero&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-hero.addEventListener('mousemove',e=>{
-const x=(e.clientX/innerWidth-.5)*20,y=(e.clientY/innerHeight-.5)*20;
-hero.style.setProperty('--parallax-x',x+'px');hero.style.setProperty('--parallax-y',y+'px');
-});
+hero.addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*20,y=(e.clientY/innerHeight-.5)*20;hero.style.setProperty('--parallax-x',x+'px');hero.style.setProperty('--parallax-y',y+'px');});
 hero.addEventListener('mouseleave',()=>{hero.style.setProperty('--parallax-x','0px');hero.style.setProperty('--parallax-y','0px')});
 }
 if(!window.matchMedia('(hover: none)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 document.querySelectorAll('.btn').forEach(b=>{
-b.addEventListener('mousemove',e=>{
-const r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
-b.style.transform=`translate(${x*.2}px,${y*.2}px)`;
-});
+b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform=`translate(${x*.2}px,${y*.2}px)`;});
 b.addEventListener('mouseleave',()=>b.style.transform='');
 });
 document.querySelectorAll('.work-card').forEach(c=>{
-c.addEventListener('mousemove',e=>{
-const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,cx=r.width/2,cy=r.height/2;
-const rx=((y-cy)/cy)*-8,ry=((x-cx)/cx)*8;
-c.style.transform=`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px) scale(1.02)`;
-});
+c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,cx=r.width/2,cy=r.height/2;const rx=((y-cy)/cy)*-8,ry=((x-cx)/cx)*8;c.style.transform=`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px) scale(1.02)`;});
 c.addEventListener('mouseleave',()=>c.style.transform='');
 });
 }
@@ -650,7 +639,6 @@ function escapeHTML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
 const topBtn=document.getElementById('scrollTopBtn');
 window.addEventListener('scroll',()=>{window.scrollY>500?topBtn.classList.add('show'):topBtn.classList.remove('show')});
 topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-
 if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
