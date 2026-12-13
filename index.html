@@ -41,14 +41,24 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opac
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 .spin-star { display: inline-block; animation: spin 4s linear infinite; transform-origin: center; }
 
-/* ===== ПАРТИКЛЫ ===== */
-#particles-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.7}
-
-/* ===== CURSOR TRAIL ===== */
-.cursor-trail{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9999;background:var(--accent);box-shadow:0 0 12px var(--accent-glow);transform:translate(-50%,-50%);transition:opacity .5s,transform .08s;opacity:0}
-.cursor-spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:9999;background:var(--accent);box-shadow:0 0 8px var(--accent-glow);transform:translate(-50%,-50%);animation:sparkFade .7s ease-out forwards}
-@keyframes sparkFade{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}}
-@media (hover: none), (prefers-reduced-motion: reduce){.cursor-trail,.cursor-spark{display:none!important}}
+/* ===== ТРЕЙЛ ЗА КУРСОРОМ (ШЛЕЙФ) ===== */
+.cursor-dot {
+    position: fixed; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 10px var(--accent);
+    pointer-events: none; z-index: 10000; transform: translate(-50%, -50%);
+    transition: opacity 0.3s;
+}
+.cursor-spark {
+    position: fixed; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);
+    pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+    animation: sparkFade 0.8s ease-out forwards;
+}
+@keyframes sparkFade {
+    0% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.1); }
+}
+@media (hover: none), (prefers-reduced-motion: reduce){.cursor-dot, .cursor-spark{display:none!important}}
 .scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:200;transition:width .08s linear;box-shadow:0 0 10px var(--accent-glow)}
 
 /* ===== HEADER ===== */
@@ -318,11 +328,12 @@ footer .footer-brand span{color:var(--accent)}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
 .reveal.visible{opacity:1;transform:none}
 @media (max-width: 768px){.grid,.yt-grid{grid-template-columns:1fr}.calc-box{grid-template-columns:1fr;padding:24px;gap:24px}.nav-links .btn-outline{display:none}.review-form-wrapper{padding:22px}.opt-btn{width:100%;min-width:100%}.fab-tg{bottom:18px;right:18px;width:50px;height:50px}.fab-tg svg{width:24px;height:24px}.hero{padding:64px 0 36px}.calc-res{padding:22px}.btn{padding:12px 18px;font-size:10px}section{padding:48px 0}.terms-content{padding:24px}.scroll-top{bottom:80px;right:18px;width:40px;height:40px}.faq-list{grid-template-columns:1fr;}}
-@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.online-dot{animation:none}*{transition-duration:.01ms!important;animation-duration:.01ms!important}.cursor-trail,.cursor-spark{display:none!important}}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.online-dot{animation:none}*{transition-duration:.01ms!important;animation-duration:.01ms!important}.cursor-dot,.cursor-spark{display:none!important}}
 </style>
 </head>
 <body>
-<div class="cursor-trail" id="cursorTrail"></div><div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
 <header><div class="container nav">
 <div class="logo">✦ qwo<span>TAA!</span></div>
 <div class="nav-links">
@@ -397,7 +408,7 @@ footer .footer-brand span{color:var(--accent)}
 <div class="faq-item"><div class="faq-question">Дадите ли вы исходники (PSD файл)?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Нет, исходные рабочие файлы не передаются. Получаешь готовое превью в высоком качестве.</div></div></div>
 <div class="faq-item"><div class="faq-question">А если я не знаю, что хочу?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Не проблема! Присылай мне видео или скриншоты стилей, которые тебе нравятся, и напиши, о чём вообще твой ролик. Я предложу 2-3 идеи на выбор.</div></div></div>
 <div class="faq-item"><div class="faq-question">Как именно происходит оплата?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Перевод на карту Сбера. Перед этим я присылаю черновик с ватермарком. Ты смотришь, вносишь правки (если нужно), и только когда всё устраивает — переводишь оплату.</div></div></div>
-<div class="faq-item"><div class="faq-question">Как быстро вы отвечаете?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Отвечаю в течение дня, обычно быстрее. Если пишешь ночью — отвечу утром.</div></div></div>
+<div class="faq-item"><div class="faq-question">Как быстро вы отвечаете?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Днем обычно тяжелее отвечать из-за учебы (школа), поэтому могу не прочитать сразу. Но утром и вечером я на связи и обязательно отвечу! Если пишешь ночью — отвечу утром первым делом.</div></div></div>
 </div></div></section>
 <section id="reviews" class="reveal"><div class="container">
 <div id="reviews-list-wrapper" style="display:none;">
@@ -471,20 +482,56 @@ document.addEventListener('DOMContentLoaded',()=>{
 document.querySelectorAll('.btn,.switch-btn,.opt-btn,.faq-question,.scroll-top,.accent-dot,.mode-toggle').forEach(el=>el.addEventListener('click',playClick));
 });
 
+/* ===== КУРСОР ТРЕЙЛ ===== */
 (function(){
 if(window.matchMedia('(hover: none)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const trail=document.getElementById('cursorTrail');
+const dot=document.getElementById('cursorDot');
 let mX=innerWidth/2,mY=innerHeight/2,cX=mX,cY=mY,t;
-window.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;trail.style.opacity='1';clearTimeout(t);t=setTimeout(()=>trail.style.opacity='0',300)});
+let lastTime=0;
+
+window.addEventListener('mousemove',e=>{
+    mX=e.clientX;mY=e.clientY;
+    dot.style.opacity='1';
+    
+    // Создаем искры (трейл) с задержкой
+    const now=Date.now();
+    if(now-lastTime>30) { // частота искр
+        const spark=document.createElement('div');
+        spark.className='cursor-spark';
+        spark.style.left=mX+'px';spark.style.top=mY+'px';
+        // Случайный разброс
+        const angle=Math.random()*Math.PI*2;
+        const dist=Math.random()*10;
+        spark.style.setProperty('--x', Math.cos(angle)*dist+'px');
+        spark.style.setProperty('--y', Math.sin(angle)*dist+'px');
+        document.body.appendChild(spark);
+        setTimeout(()=>spark.remove(), 800);
+        lastTime=now;
+    }
+
+    clearTimeout(t);
+    t=setTimeout(()=>{dot.style.opacity='0'},300);
+});
+
 window.addEventListener('click',e=>{
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-for(let i=0;i<8;i++){
-const s=document.createElement('div');s.className='cursor-spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
-const a=Math.random()*Math.PI*2,d=20+Math.random()*40,dx=Math.cos(a)*d,dy=Math.sin(a)*d;
-s.style.transition='transform .6s ease-out, opacity .6s ease-out';document.body.appendChild(s);
-requestAnimationFrame(()=>{s.style.transform=`translate(${dx}px,${dy}px) scale(0.2)`;s.style.opacity='0'});setTimeout(()=>s.remove(),700);
-}});
-(function anim(){cX+=(mX-cX)*.15;cY+=(mY-cY)*.15;trail.style.left=cX+'px';trail.style.top=cY+'px';requestAnimationFrame(anim)})();
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    for(let i=0;i<8;i++){
+        const s=document.createElement('div');s.className='cursor-spark';
+        s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+        const a=Math.random()*Math.PI*2,d=20+Math.random()*40;
+        s.style.setProperty('--x', Math.cos(a)*d+'px');
+        s.style.setProperty('--y', Math.sin(a)*d+'px');
+        s.style.animation='sparkFade 0.6s ease-out forwards';
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),600);
+    }
+});
+
+(function anim(){
+    cX+=(mX-cX)*.15;cY+=(mY-cY)*.15;
+    dot.style.left=cX+'px';dot.style.top=cY+'px';
+    requestAnimationFrame(anim);
+})();
 })();
 
 /* ===== ПАРТИКЛЫ ===== */
