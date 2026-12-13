@@ -398,7 +398,7 @@ footer .footer-brand span{color:var(--accent)}
 <div class="faq-item"><div class="faq-question" tabindex="0" role="button">Дадите ли вы исходники (PSD файл)?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Нет, исходные рабочие файлы не передаются. Получаешь готовое превью в высоком качестве.</div></div></div>
 <div class="faq-item"><div class="faq-question" tabindex="0" role="button">А если я не знаю, что хочу?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Не проблема! Присылай мне видео или скриншоты стилей, которые тебе нравятся, и напиши, о чём вообще твой ролик. Я предложу 2-3 идеи на выбор.</div></div></div>
 <div class="faq-item"><div class="faq-question" tabindex="0" role="button">Как именно происходит оплата?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Перевод на карту Сбера. Перед этим я присылаю черновик с ватермарком. Ты смотришь, вносишь правки (если нужно), и только когда всё устраивает — переводишь оплату.</div></div></div>
-<div class="faq-item"><div class="faq-question" tabindex="0" role="button">Как быстро вы отвечаете?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Днем обычно тяжелее отвечать из-за учебы (школа), поэтому могу не прочитать сразу. Но утром и вечером я на связи и обязательно отвечу! Если пишешь ночью — отвечу утром первым делом.</div></div></div>
+<div class="faq-item"><div class="faq-question" tabindex="0" role="button">Как быстро вы отвечаете?</div><div class="faq-icon">+</div><div class="faq-answer"><div class="faq-answer-inner">Обычно на связи в течение дня. Если я занят — напишу, как освобожусь, и обязательно отвечу позже.</div></div></div>
 </div></div></section>
 <section id="reviews" class="reveal"><div class="container">
 <div id="reviews-list-wrapper" style="display:none;">
@@ -505,10 +505,14 @@ requestAnimationFrame(()=>{s.style.transform=`translate(${dx}px,${dy}px) scale(0
 (function anim(){cX+=(mX-cX)*.15;cY+=(mY-cY)*.15;trail.style.left=cX+'px';trail.style.top=cY+'px';requestAnimationFrame(anim)})();
 })();
 
-/* ===== ПАРТИКЛЫ ===== */
+/* ===== ПАРТИКЛЫ (ИСПРАВЛЕНЫ) ===== */
 const canvas=document.getElementById('particles-canvas'),ctx=canvas.getContext('2d');
 let particles=[],particleColor='#d946ef',particleAnimationId;
-function resizeCanvas(){const rect=canvas.parentElement.getBoundingClientRect();canvas.width=rect.width;canvas.height=rect.height;}
+function resizeCanvas(){
+    const rect=canvas.parentElement.getBoundingClientRect();
+    canvas.width=rect.width;
+    canvas.height=rect.height;
+}
 window.addEventListener('resize',resizeCanvas);setTimeout(resizeCanvas,100);resizeCanvas();
 function updateParticlesColor(){const style=getComputedStyle(document.documentElement);particleColor=style.getPropertyValue('--accent').trim();}
 updateParticlesColor();
@@ -588,7 +592,7 @@ const now=Date.now();if(now-lastSwoosh>150){playSwoosh();lastSwoosh=now}
 }
 cmpWrap.addEventListener('mousedown',e=>{isDrag=true;moveSlider(e.clientX)});
 window.addEventListener('mouseup',()=>isDrag=false);
-window.addEventListener('mouseleave',()=>isDrag=false); // Fix for leaving window
+window.addEventListener('mouseleave',()=>isDrag=false);
 window.addEventListener('mousemove',e=>{if(isDrag)moveSlider(e.clientX)});
 cmpWrap.addEventListener('touchstart',e=>{isDrag=true;moveSlider(e.touches[0].clientX)},{passive:true});
 window.addEventListener('touchend',()=>isDrag=false);
