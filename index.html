@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --accent:#d946ef;--accent-2:#8b5cf6;--accent-glow:rgba(217,70,239,.35);
-  --grad-1:#d946ef;--grad-2:#8b5cf6;--grad-3:#fbcfe8;
-  --bg-dark:#04060c;--card-bg:rgba(12,19,36,.72);--card-solid:#0c1324;--border:rgba(217,70,239,.22);--border-soft:rgba(255,255,255,.07);--text-main:#f1f5ff;--text-muted:#8b9bb8;--bg-radial:radial-gradient(circle at 50% -10%,#4a1146 0%,#0a1224 34%,var(--bg-dark) 72%);--header-bg:rgba(4,6,12,.8);--input-bg:rgba(4,6,12,.55);--ok:#22c55e;--warn:#facc15;--shadow-sm:0 1px 3px rgba(0,0,0,.12);--shadow-md:0 6px 16px rgba(0,0,0,.25);--shadow-lg:0 24px 56px rgba(0,0,0,.45)
+--accent:#d946ef;--accent-2:#8b5cf6;--accent-glow:rgba(217,70,239,.35);
+--grad-1:#d946ef;--grad-2:#8b5cf6;--grad-3:#fbcfe8;
+--bg-dark:#04060c;--card-bg:rgba(12,19,36,.72);--card-solid:#0c1324;--border:rgba(217,70,239,.22);--border-soft:rgba(255,255,255,.07);--text-main:#f1f5ff;--text-muted:#8b9bb8;--bg-radial:radial-gradient(circle at 50% -10%,#4a1146 0%,#0a1224 34%,var(--bg-dark) 72%);--header-bg:rgba(4,6,12,.8);--input-bg:rgba(4,6,12,.55);--ok:#22c55e;--warn:#facc15;--shadow-sm:0 1px 3px rgba(0,0,0,.12);--shadow-md:0 6px 16px rgba(0,0,0,.25);--shadow-lg:0 24px 56px rgba(0,0,0,.45)
 }
 :root[data-mode="light"]{--bg-dark:#eef2f9;--card-bg:rgba(255,255,255,.9);--card-solid:#fff;--border-soft:rgba(0,0,0,.08);--text-main:#0b1220;--text-muted:#3a4b65;--bg-radial:radial-gradient(circle at 50% -10%,#dfe7fc 0%,#f2f6ff 34%,var(--bg-dark) 72%);--header-bg:rgba(238,242,249,.85);--input-bg:rgba(255,255,255,.95);--shadow-sm:0 2px 5px rgba(30,50,100,.06);--shadow-md:0 8px 20px rgba(30,50,100,.1);--shadow-lg:0 24px 56px rgba(30,50,100,.15)}
 
@@ -42,7 +42,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opac
 section[id]{scroll-margin-top:76px}
 
 /* ===== ФОНОВЫЕ ОРБЫ (весь низ страницы) ===== */
-.bg-orbs{position:fixed;inset:-10%;z-index:0;pointer-events:none;filter:blur(90px);opacity:.55}
+.bg-orbs{position:fixed;inset:-10%;z-index:0;pointer-events:none;filter:blur(90px);opacity:.55;will-change:transform}
 .bg-orbs span{position:absolute;border-radius:50%;animation:orbFloat 26s ease-in-out infinite alternate}
 .bg-orbs span:nth-child(1){width:44vw;height:44vw;left:-12%;top:52%;background:var(--accent);opacity:.14;animation-delay:-4s}
 .bg-orbs span:nth-child(2){width:36vw;height:36vw;right:-10%;top:68%;background:var(--accent-2);opacity:.12;animation-delay:-11s}
@@ -76,11 +76,6 @@ background-repeat:repeat;background-size:640px 640px}
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 .spin-star { display: inline-block; animation: spin 4s linear infinite; transform-origin: center; }
 
-/* ===== CURSOR TRAIL ===== */
-.cursor-trail{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9999;background:var(--accent);box-shadow:0 0 12px var(--accent-glow);transform:translate(-50%,-50%);transition:opacity .5s,transform .08s;opacity:0}
-.cursor-spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:9999;background:var(--accent);box-shadow:0 0 8px var(--accent-glow);transform:translate(-50%,-50%);animation:sparkFade .7s ease-out forwards}
-@keyframes sparkFade{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}}
-@media (hover: none), (prefers-reduced-motion: reduce){.cursor-trail,.cursor-spark{display:none!important}}
 .scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:200;transition:width .08s linear;box-shadow:0 0 10px var(--accent-glow)}
 
 /* ===== HEADER ===== */
@@ -135,31 +130,6 @@ h1 {
   background: linear-gradient(180deg, #000000 20%, var(--accent-2) 80%, var(--accent) 100%);
   background-size: 100% 200%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-
-/* ===== ГЛИТЧ НА ЗАГОЛОВКАХ (редкий RGB-расслоение) ===== */
-.section-title{position:relative}
-.section-title::before,.section-title::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;background:none;opacity:0;text-shadow:0 0 14px var(--accent-glow)}
-.section-title::before{-webkit-text-fill-color:var(--accent-2)}
-.section-title::after{-webkit-text-fill-color:var(--accent)}
-@keyframes glitchSlice{
-0%,91.8%,94.4%,100%{opacity:0;transform:none;clip-path:inset(0 0 0 0)}
-92%{opacity:.85;transform:translate(-5px,2px);clip-path:inset(8% 0 64% 0)}
-92.7%{opacity:.85;transform:translate(5px,-2px);clip-path:inset(56% 0 16% 0)}
-93.4%{opacity:.85;transform:translate(-3px,1px);clip-path:inset(30% 0 42% 0)}
-94%{opacity:.85;transform:translate(3px,-1px);clip-path:inset(72% 0 6% 0)}
-94.4%{opacity:0}
-}
-@keyframes glitchSlice2{
-0%,91.4%,94.6%,100%{opacity:0;transform:none;clip-path:inset(0 0 0 0)}
-91.6%{opacity:.7;transform:translate(4px,-3px);clip-path:inset(64% 0 10% 0)}
-92.3%{opacity:.7;transform:translate(-4px,3px);clip-path:inset(18% 0 55% 0)}
-93.1%{opacity:.7;transform:translate(2px,-1px);clip-path:inset(40% 0 34% 0)}
-94%{opacity:.7;transform:translate(-3px,2px);clip-path:inset(6% 0 78% 0)}
-94.6%{opacity:0}
-}
-.section-title::before{animation:glitchSlice 8.5s linear infinite}
-.section-title::after{animation:glitchSlice2 8.5s linear infinite}
-.section-title:hover::before,.section-title:hover::after{animation-duration:1.2s}
 
 /* ===== ЖИДКИЙ ГРАДИЕНТ ДЛЯ КНОПОК ===== */
 @keyframes liquid-btn {
@@ -230,7 +200,7 @@ h1 {
 
 /* ===== COMPARE ===== */
 .compare-section{padding:16px 0 64px}
-.compare-wrapper{touch-action:none;position:relative;width:100%;max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-lg);user-select:none;background:var(--card-solid)}
+.compare-wrapper{touch-action:pan-y;position:relative;width:100%;max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-lg);user-select:none;background:var(--card-solid)}
 .compare-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .5s ease}
 .compare-img.img-loaded{opacity:1}
 .compare-after{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%)}
@@ -430,7 +400,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 
 /* ===== ФОНОВАЯ СЕТКА ===== */
 .bg-grid{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;background-image:linear-gradient(var(--border-soft) 1px,transparent 1px),linear-gradient(90deg,var(--border-soft) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 0%,transparent 78%)}
-[data-mode="light"] .bg-grid{opacity:.5}
+[data-mode="light"] .bg-grid{opacity:.1}
 
 /* ===== СВЕТОВЫЕ ЛУЧИ В HERO (без жёсткого клипа) ===== */
 .beams{position:absolute;inset:0;pointer-events:none;z-index:0}
@@ -459,18 +429,18 @@ html.js .reveal.visible{opacity:1;transform:none}
 .spark-star{position:fixed;pointer-events:none;z-index:9999;color:var(--accent);text-shadow:0 0 10px var(--accent-glow);animation:sparkFly .85s ease-out forwards}
 @keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx,0),var(--dy,-40px)) scale(.2) rotate(120deg)}}
 
-@media (prefers-reduced-motion: reduce){.beams{display:none}.g-ring{display:none}.spark-star{display:none}.shooting-star{display:none}.section-title::before,.section-title::after{display:none}}
+@media (prefers-reduced-motion: reduce){.beams{display:none}.g-ring{display:none}.spark-star{display:none}.shooting-star{display:none}}
 
 @media (max-width: 768px){.grid,.yt-grid{grid-template-columns:1fr}.calc-box{grid-template-columns:1fr;padding:24px;gap:24px}.review-form-wrapper{padding:22px}.opt-btn{width:100%;min-width:100%}.fab-tg{bottom:18px;right:18px;width:50px;height:50px}.fab-tg svg{width:24px;height:24px}.hero{padding:64px 0 36px}.calc-res{padding:22px}.btn{padding:12px 18px;font-size:10px}section{padding:48px 0}.terms-content{padding:24px}.scroll-top{bottom:80px;right:18px;width:40px;height:40px}.faq-list{grid-template-columns:1fr}}
 @media (max-width: 520px){.accent-selector{display:none}}
-@media (prefers-reduced-motion: reduce){.online-dot{animation:none}.spin-star{animation:none}h1,.section-title,.section-title span{animation:none;background:var(--text-main);-webkit-text-fill-color:var(--text-main)}.bg-orbs span,.aurora,.aurora-line::after{animation:none}*{transition-duration:.01ms!important;animation-duration:.01ms!important}.cursor-trail,.cursor-spark{display:none!important}}
+@media (prefers-reduced-motion: reduce){.online-dot{animation:none}.spin-star{animation:none}h1,.section-title,.section-title span{animation:none;background:var(--text-main);-webkit-text-fill-color:var(--text-main)}.bg-orbs span,.aurora,.aurora-line::after{animation:none}*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <!-- Яндекс.Метрика: создай счётчик на metrika.yandex.ru и вставь его код сюда.
      Цель — клик по кнопкам Telegram (кликабельные ссылки с t.me). -->
 <noscript><style>.reveal{opacity:1;transform:none}.work-card img,.yt-thumb img,.compare-img{opacity:1}</style></noscript>
-<div class="cursor-trail" id="cursorTrail"></div><div class="scroll-progress" id="scrollProgress"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="stars-layer" aria-hidden="true"></div>
 <div class="bg-grid" aria-hidden="true"></div>
@@ -517,7 +487,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>3D-типографика ✦ Контровой свет ✦ Ретушь ✦ Без предоплаты ✦ Бесплатные правки ✦ FullHD-результат ✦ Срок от 2 часов ✦&nbsp;</span><span>3D-типографика ✦ Контровой свет ✦ Ретушь ✦ Без предоплаты ✦ Бесплатные правки ✦ FullHD-результат ✦ Срок от 2 часов ✦&nbsp;</span></div></div>
 <section id="works" class="reveal"><div class="container">
 <div class="sec-head">
-<h2 class="section-title" data-text="✦ Примеры работ">✦ Примеры <span>работ</span></h2>
+<h2 class="section-title">✦ Примеры <span>работ</span></h2>
 <div class="view-switch"><button type="button" id="btn-grid" class="switch-btn active" onclick="setView('grid')">Сетка</button><button type="button" id="btn-yt" class="switch-btn" onclick="setView('yt')">В ленте (пример)</button></div>
 </div>
 <div class="grid" id="view-grid">
@@ -533,7 +503,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="yt-card" tabindex="0" role="button" aria-label="Открыть эпичное превью" onclick="openModal('4.jpg', 'Эпичное превью')" onmouseenter="playHover()"><div class="yt-thumb"><img src="4.jpg" alt="Превью видео" loading="lazy" decoding="async"><span class="yt-time">37:42</span></div><div class="yt-info"><div class="yt-ava">Q</div><div><div class="yt-title">ЭТОГО ГЕРОЯ СЛОМАЛИ В НОВОМ ПАТЧЕ!</div><div class="yt-meta">Пример: как превью выглядит в ленте</div></div></div></div>
 </div></div></section>
 <section id="steps" class="reveal"><div class="container">
-<h2 class="section-title" data-text="✦ Как идёт работа" style="margin-bottom:32px;">✦ Как идёт <span>работа</span></h2>
+<h2 class="section-title" style="margin-bottom:32px;">✦ Как идёт <span>работа</span></h2>
 <div class="steps-wrap"><div class="steps">
 <div class="step-card spot"><div class="step-num">01</div><div class="step-title">ТЗ</div><div class="step-desc">Обсуждаем идею ролика и детали. Никакой предоплаты на этом этапе — сразу беру заказ в работу.</div></div>
 <div class="step-card spot"><div class="step-num">02</div><div class="step-title">Черновик</div><div class="step-desc">Делаю композицию, ретушь, контровой свет и объёмный 3D-текст за 2–3 часа.</div></div>
@@ -541,7 +511,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="step-card spot"><div class="step-num">04</div><div class="step-title">Оплата и файл</div><div class="step-desc">Понравилось — переводишь сумму. Сразу отправляю превью без ватермарка в FullHD.</div></div>
 </div></div></div></section>
 <section id="about" class="reveal"><div class="container">
-<h2 class="section-title" data-text="✦ Обо мне" style="margin-bottom:32px;">✦ Обо <span>мне</span></h2>
+<h2 class="section-title" style="margin-bottom:32px;">✦ Обо <span>мне</span></h2>
 <div class="about-grid">
 <div class="about-card spot">
 <p>Привет! Я — <strong>qwoTAA</strong>, делаю превью для YouTube-каналов: от игровых роликов CS2 и Dota 2 до разговорных форматов.</p>
@@ -556,7 +526,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 </div>
 </div></section>
 <section id="rules" class="reveal"><div class="container">
-<h2 class="section-title" data-text="✦ Правила сделки" style="margin-bottom:32px;">✦ Правила <span>сделки</span></h2>
+<h2 class="section-title" style="margin-bottom:32px;">✦ Правила <span>сделки</span></h2>
 <div class="rules-grid">
 <div class="rule-card spot"><div class="rule-title">▸ Оплата после черновика</div><div class="rule-text">Предоплаты нет. Сначала присылаю черновик с ватермарком. Понравилось — переводишь сумму.</div></div>
 <div class="rule-card spot"><div class="rule-title">▸ Ватермарк</div><div class="rule-text">На этапе черновика превью защищено знаком. Убираю его сразу после оплаты.</div></div>
@@ -564,7 +534,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="rule-card spot"><div class="rule-title">▸ Бесплатные правки</div><div class="rule-text">Мелкие и средние правки по тексту, свету или цвету — бесплатно.</div></div>
 </div></div></section>
 <section id="faq" class="reveal"><div class="container">
-<h2 class="section-title" data-text="✦ Частые вопросы" style="margin-bottom:32px;text-align:center;">✦ Частые <span>вопросы</span></h2>
+<h2 class="section-title" style="margin-bottom:32px;text-align:center;">✦ Частые <span>вопросы</span></h2>
 <div class="faq-list">
 <div class="faq-item spot"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Как происходит оплата и сколько ждать?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Предоплаты нет. Сначала я делаю превью и присылаю черновик с ватермарком. Если всё устраивает — переводишь сумму на карту, реквизиты отправляю в Telegram. Обычно работа занимает 2–3 часа.</div></div></div>
 <div class="faq-item spot"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Что если мне не понравится результат?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Я делаю бесплатные правки и довожу превью до идеала. Если совсем не то — ничего не платишь. Новая идея с нуля — новый заказ.</div></div></div>
@@ -590,7 +560,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="form-msg" id="formMsg"></div>
 </form></div></div></section>
 <section id="calc" class="reveal"><div class="container">
-<h2 class="section-title" data-text="✦ Калькулятор заказа" style="margin-bottom:32px;">✦ Калькулятор <span>заказа</span></h2>
+<h2 class="section-title" style="margin-bottom:32px;">✦ Калькулятор <span>заказа</span></h2>
 <div class="calc-box">
 <div>
 <div class="calc-group"><span class="calc-label">1. Выберите объём:</span><div class="calc-opts" id="qty-opts"><button type="button" class="opt-btn selected" onclick="selectQty(1, 300, this)">1 превью — 300 ₽</button><button type="button" class="opt-btn" onclick="selectQty(3, 800, this)">Пак 3 шт. — 800 ₽</button><button type="button" class="opt-btn" onclick="selectQty(5, 1300, this)">Пак 5 шт. — 1300 ₽</button></div></div>
@@ -637,16 +607,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 document.querySelectorAll('.btn,.switch-btn,.opt-btn,.faq-question,.scroll-top,.accent-dot,.mode-toggle').forEach(el=>el.addEventListener('click',playClick));
 });
 
-/* ===== КУРСОР ТРЕЙЛ ===== */
-(function(){
-if(window.matchMedia('(hover: none)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const trail=document.getElementById('cursorTrail');
-let mX=innerWidth/2,mY=innerHeight/2,cX=mX,cY=mY,t;
-window.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;trail.style.opacity='1';clearTimeout(t);t=setTimeout(()=>trail.style.opacity='0',300)});
-document.documentElement.addEventListener('mouseleave',()=>{trail.style.opacity='0'});
-(function anim(){cX+=(mX-cX)*.15;cY+=(mY-cY)*.15;trail.style.left=cX+'px';trail.style.top=cY+'px';requestAnimationFrame(anim)})();
-})();
-
 /* ===== ИСКРЫ-ЗВЁЗДОЧКИ ПРИ КЛИКЕ ===== */
 (function(){
 if(window.matchMedia('(hover: none)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -685,8 +645,7 @@ s.style.left=(Math.random()*innerWidth*.55-innerWidth*.1)+'px';
 s.style.top=startY+'px';
 s.style.setProperty('--ang',angle+'deg');
 s.style.setProperty('--dist',dist+'px');
-const w=90+Math.random()*90;
-s.style.width=w+'px';
+s.style.width=(90+Math.random()*90)+'px';
 document.body.appendChild(s);
 s.classList.add('fly');
 setTimeout(()=>s.remove(),1400);
@@ -793,23 +752,25 @@ d.addEventListener('click',()=>{accent=d.getAttribute('data-accent-val');applyTh
 d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();accent=d.getAttribute('data-accent-val');applyTheme()}});
 });
 
-/* ===== ОСТАЛЬНОЕ ===== */
+/* ===== ЕДИНЫЙ ОБРАБОТЧИК СКРОЛЛА (прогресс + кнопка наверх + параллакс, через rAF) ===== */
 const scrollProgress=document.getElementById('scrollProgress');
-window.addEventListener('scroll',()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight;scrollProgress.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';},{passive:true});
-
-/* ===== ПАРАЛЛАКС ФОНА ПРИ СКРОЛЛЕ (звёзды и сетка двигаются с разной скоростью) ===== */
-(function(){
-if(reduceMotion)return;
+const topBtn=document.getElementById('scrollTopBtn');
 const starsLayer=document.querySelector('.stars-layer'),gridLayer=document.querySelector('.bg-grid');
-if(!starsLayer&&!gridLayer)return;
-let lastPar=0;
+let scrollRaf=false;
 window.addEventListener('scroll',()=>{
-const now=performance.now();if(now-lastPar<50)return;lastPar=now;
-const y=window.scrollY;
+if(scrollRaf)return;scrollRaf=true;
+requestAnimationFrame(()=>{
+scrollRaf=false;
+const y=window.scrollY,h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+scrollProgress.style.width=(max>0?(y/max)*100:0)+'%';
+topBtn.classList.toggle('show',y>500);
+if(!reduceMotion){
 if(starsLayer)starsLayer.style.transform=`translateY(${y*0.14}px)`;
 if(gridLayer)gridLayer.style.transform=`translateY(${y*0.055}px)`;
+}
+});
 },{passive:true});
-})();
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 const hero=document.querySelector('.hero');
 if(hero&&!reduceMotion){
@@ -817,7 +778,8 @@ hero.addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*20,y=(e.
 hero.addEventListener('mouseleave',()=>{hero.style.setProperty('--parallax-x','0px');hero.style.setProperty('--parallax-y','0px')});
 }
 if(!window.matchMedia('(hover: none)').matches&&!reduceMotion){
-document.querySelectorAll('.btn').forEach(b=>{
+/* первичные кнопки не трогаем: их hover-анимация перебивалась инлайновым transform */
+document.querySelectorAll('.btn:not(.btn-primary)').forEach(b=>{
 b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform=`translate(${x*.2}px,${y*.2}px)`;});
 b.addEventListener('mouseleave',()=>b.style.transform='');
 });
@@ -827,14 +789,21 @@ c.addEventListener('mouseleave',()=>c.style.transform='');
 });
 }
 
-/* ===== SPOTLIGHT (делегирование, работает и на новых карточках) ===== */
+/* ===== SPOTLIGHT (делегирование, через rAF) ===== */
 if(!window.matchMedia('(hover: none)').matches&&!reduceMotion){
+let spotRaf=false,lastSpotEl=null,lastMX=0,lastMY=0;
 document.addEventListener('mousemove',e=>{
 const t=e.target.closest('.spot');
 if(!t)return;
-const r=t.getBoundingClientRect();
-t.style.setProperty('--mx',(e.clientX-r.left)+'px');
-t.style.setProperty('--my',(e.clientY-r.top)+'px');
+lastSpotEl=t;lastMX=e.clientX;lastMY=e.clientY;
+if(spotRaf)return;spotRaf=true;
+requestAnimationFrame(()=>{
+spotRaf=false;
+if(!lastSpotEl)return;
+const r=lastSpotEl.getBoundingClientRect();
+lastSpotEl.style.setProperty('--mx',(lastMX-r.left)+'px');
+lastSpotEl.style.setProperty('--my',(lastMY-r.top)+'px');
+});
 },{passive:true});
 }
 
@@ -1028,9 +997,6 @@ else throw new Error();
 finally{btn.disabled=false;btn.innerText='Отправить отзыв'}
 });
 function escapeHTML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-const topBtn=document.getElementById('scrollTopBtn');
-window.addEventListener('scroll',()=>{window.scrollY>500?topBtn.classList.add('show'):topBtn.classList.remove('show')},{passive:true});
-topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 /* ===== ПЛАВНОЕ ПОЯВЛЕНИЕ СЕКЦИЙ ===== */
 (function(){
@@ -1047,7 +1013,7 @@ if(rvTick)return;rvTick=true;
 requestAnimationFrame(()=>{rvTick=false;els.forEach(el=>{if(!el.classList.contains('visible')&&el.getBoundingClientRect().top<innerHeight*1.6)showNow(el)})});
 }
 window.addEventListener('scroll',rvSweep,{passive:true});
-window.addEventListener('resize', rvSweep,{passive:true});
+window.addEventListener('resize',rvSweep,{passive:true});
 /* гарантия: через 3 секунды вся страница видима */
 setTimeout(()=>els.forEach(el=>showNow(el)),3000);
 })();
