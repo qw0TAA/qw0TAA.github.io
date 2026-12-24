@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="ru" data-mode="dark" data-accent="raspberry">
 <head>
-<script>(function(){try{var m=localStorage.getItem('site_mode');if(m)document.documentElement.setAttribute('data-mode',m);var a=localStorage.getItem('site_accent');if(a==='fuchsia')a='raspberry';if(a)document.documentElement.setAttribute('data-accent',a)}catch(e){}document.documentElement.classList.add('js')})()</script>
+<script>(function(){try{var m=localStorage.getItem('site_mode');if(m)document.documentElement.setAttribute('data-mode',m);var a=localStorage.getItem('site_accent');if(a==='fuchsia'||a==='emerald')a='raspberry';if(a)document.documentElement.setAttribute('data-accent',a)}catch(e){}document.documentElement.classList.add('js')})()</script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>qwoTAA! | Превью для YouTube на заказ</title>
 <meta name="description" content="Качественные превью для YouTube. Черновик с ватермарком — бесплатно, оплата только после согласования.">
 <meta name="author" content="qwoTAA"><meta name="robots" content="index, follow">
 <link rel="canonical" href="https://qw0taa.github.io/">
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
-<meta name="theme-color" content="#ff2d55">
+<meta name="theme-color" content="#ff2e63">
 <meta property="og:type" content="website"><meta property="og:title" content="qwoTAA! | Превью для YouTube на заказ"><meta property="og:description" content="Черновик с ватермарком — бесплатно. Понравилось — оплата, потом чистый файл."><meta property="og:image" content="https://qw0taa.github.io/1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://qw0taa.github.io/"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"qwoTAA!","alternateName":["qwoTAA","Превью для YouTube"],"url":"https://qw0taa.github.io/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* ===== МАЛИНОВАЯ (кислотно-красно-розовая) ===== */
-  --accent:#ff2d55;--accent-2:#ff0a8f;--accent-glow:rgba(255,45,85,.42);
-  --grad-1:#ff2d55;--grad-2:#ff0a8f;--grad-3:#ffb3d1;
+  /* ===== 🍒 МАЛИНОВАЯ (неоновая ягода) ===== */
+  --accent:#ff2e63;--accent-2:#ff6ec7;--accent-glow:rgba(255,46,99,.42);
+  --grad-1:#ff2e63;--grad-2:#ff6ec7;--grad-3:#ffd1e8;
   --on-accent:#fff;
-  --bg-dark:#04060c;--card-bg:rgba(12,19,36,.72);--card-solid:#0c1324;--border:rgba(255,45,85,.28);--border-soft:rgba(255,255,255,.07);--text-main:#f1f5ff;--text-muted:#8b9bb8;
-  --bg-radial:radial-gradient(circle at 50% -10%,#5c0f33 0%,#0a1224 34%,var(--bg-dark) 72%);
+  --bg-dark:#04060c;--card-bg:rgba(12,19,36,.72);--card-solid:#0c1324;--border:rgba(255,46,99,.28);--border-soft:rgba(255,255,255,.07);--text-main:#f1f5ff;--text-muted:#8b9bb8;
+  --bg-radial:radial-gradient(circle at 50% -10%,#5c0f2e 0%,#0a1224 34%,var(--bg-dark) 72%);
   --header-bg:rgba(4,6,12,.82);--input-bg:rgba(4,6,12,.55);
   --ok:#22c55e;--warn:#facc15;
   --shadow-sm:0 1px 3px rgba(0,0,0,.12);--shadow-md:0 6px 16px rgba(0,0,0,.25);--shadow-lg:0 24px 56px rgba(0,0,0,.45)
@@ -28,26 +28,21 @@
 :root[data-mode="light"]{
   --bg-dark:#eef2f9;--card-bg:rgba(255,255,255,.88);--card-solid:#fff;--border-soft:rgba(0,0,0,.08);
   --text-main:#0b1220;--text-muted:#3a4b65;
-  --bg-radial:radial-gradient(circle at 50% -10%,#ffe1ea 0%,#f2f6ff 34%,var(--bg-dark) 72%);
+  --bg-radial:radial-gradient(circle at 50% -10%,#ffe1ec 0%,#f2f6ff 34%,var(--bg-dark) 72%);
   --header-bg:rgba(238,242,249,.9);--input-bg:rgba(255,255,255,.95);
   --shadow-sm:0 2px 5px rgba(30,50,100,.06);--shadow-md:0 8px 20px rgba(30,50,100,.1);--shadow-lg:0 24px 56px rgba(30,50,100,.15);
-  --accent:#e11d48;--accent-2:#d6008f;--accent-glow:rgba(225,29,72,.22);--border:rgba(225,29,72,.3)
+  --accent:#e11d48;--accent-2:#d6409f;--accent-glow:rgba(225,29,72,.22);--border:rgba(225,29,72,.3)
 }
 
-/* ===== СИНИЙ → ГЛУБОКИЙ ИНДИГО-ФИОЛЕТОВЫЙ ===== */
-:root[data-accent="blue"]{--accent:#5b54ff;--accent-2:#9333ea;--accent-glow:rgba(91,84,255,.4);--border:rgba(91,84,255,.28);--grad-1:#5b54ff;--grad-2:#9333ea;--grad-3:#c7c8ff}
-:root[data-mode="dark"][data-accent="blue"]{--bg-radial:radial-gradient(circle at 50% -10%,#221a5c 0%,#0a1224 34%,var(--bg-dark) 72%)}
-:root[data-mode="light"][data-accent="blue"]{--bg-radial:radial-gradient(circle at 50% -10%,#e6e4ff 0%,#eef2ff 34%,var(--bg-dark) 72%);--accent:#4f46e5;--accent-2:#7c3aed;--accent-glow:rgba(79,70,229,.22)}
+/* ===== 🔮 ИНДИГО (глубокий сине-фиолетовый) ===== */
+:root[data-accent="blue"]{--accent:#6d5cff;--accent-2:#a855f7;--accent-glow:rgba(109,92,255,.42);--border:rgba(124,92,255,.28);--grad-1:#6d5cff;--grad-2:#a855f7;--grad-3:#d8ccff}
+:root[data-mode="dark"][data-accent="blue"]{--bg-radial:radial-gradient(circle at 50% -10%,#2a1e6e 0%,#0a1224 34%,var(--bg-dark) 72%)}
+:root[data-mode="light"][data-accent="blue"]{--bg-radial:radial-gradient(circle at 50% -10%,#e8e4ff 0%,#eef2ff 34%,var(--bg-dark) 72%);--accent:#5b48e8;--accent-2:#9333ea;--accent-glow:rgba(91,72,232,.22);--border:rgba(91,72,232,.3)}
 
-/* ===== ЛАВА (без изменений) ===== */
-:root[data-accent="lava"]{--accent:#ff4b4b;--accent-2:#ff7a00;--accent-glow:rgba(255,75,75,.35);--border:rgba(255,75,75,.25);--grad-1:#ff4b4b;--grad-2:#ff7a00;--grad-3:#fef08a}
-:root[data-mode="dark"][data-accent="lava"]{--bg-radial:radial-gradient(circle at 50% -10%,#4a1111 0%,#1a0f14 34%,var(--bg-dark) 72%)}
-:root[data-mode="light"][data-accent="lava"]{--bg-radial:radial-gradient(circle at 50% -10%,#ffdcdc 0%,#fff0ec 34%,var(--bg-dark) 72%)}
-
-/* ===== ЗЕЛЁНАЯ → САЛАТОВАЯ (ЛАЙМ) ===== */
-:root[data-accent="emerald"]{--accent:#a3e635;--accent-2:#16a34a;--accent-glow:rgba(163,230,53,.4);--border:rgba(163,230,53,.3);--grad-1:#a3e635;--grad-2:#16a34a;--grad-3:#d9f99d;--on-accent:#06260f}
-:root[data-mode="dark"][data-accent="emerald"]{--bg-radial:radial-gradient(circle at 50% -10%,#1a4a0d 0%,#0a1a1c 34%,var(--bg-dark) 72%)}
-:root[data-mode="light"][data-accent="emerald"]{--bg-radial:radial-gradient(circle at 50% -10%,#ecfccb 0%,#f0fdf4 34%,var(--bg-dark) 72%);--accent:#65a30d;--accent-2:#15803d;--accent-glow:rgba(101,163,13,.22);--border:rgba(101,163,13,.3);--on-accent:#fff}
+/* ===== 🌋 ЛАВА (раскалённая) ===== */
+:root[data-accent="lava"]{--accent:#ff4d2e;--accent-2:#ff9500;--accent-glow:rgba(255,90,40,.4);--border:rgba(255,90,40,.27);--grad-1:#ff4d2e;--grad-2:#ff9500;--grad-3:#ffd166}
+:root[data-mode="dark"][data-accent="lava"]{--bg-radial:radial-gradient(circle at 50% -10%,#5c150a 0%,#1a0f14 34%,var(--bg-dark) 72%)}
+:root[data-mode="light"][data-accent="lava"]{--bg-radial:radial-gradient(circle at 50% -10%,#ffe0d4 0%,#fff0ec 34%,var(--bg-dark) 72%);--accent:#e63c1a;--accent-2:#f97316;--accent-glow:rgba(230,60,26,.22);--border:rgba(230,60,26,.3)}
 
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
@@ -106,7 +101,8 @@ header.scrolled::after{content:'';position:absolute;left:0;right:0;bottom:-1px;h
 @keyframes headerLine{0%,100%{opacity:.55}50%{opacity:1}}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{font-weight:900;font-size:19px;letter-spacing:-.5px;text-transform:uppercase;color:var(--text-main);white-space:nowrap;transition:.2s}
-.logo span{color:var(--accent)}.logo:hover{text-shadow:0 0 16px var(--accent-glow)}
+.logo span{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.logo:hover{filter:drop-shadow(0 0 14px var(--accent-glow))}
 .nav-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .theme-controls{display:flex;gap:8px;align-items:center;background:var(--card-bg);padding:4px;border-radius:10px;border:1px solid var(--border-soft);backdrop-filter:blur(8px)}
 .mode-toggle,.sound-toggle{background:0;border:0;color:var(--text-main);cursor:pointer;font-size:16px;padding:4px 8px;border-radius:6px;transition:background .2s}
@@ -118,22 +114,18 @@ header.scrolled::after{content:'';position:absolute;left:0;right:0;bottom:-1px;h
 .accent-dot.active{border-color:var(--text-main);box-shadow:0 0 0 3px var(--accent-glow)}
 .accent-dot.pop{animation:dotPop .35s cubic-bezier(.34,1.56,.64,1)}
 @keyframes dotPop{0%{transform:scale(.7)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
-/* тултип с названием темы */
 .accent-dot::after{content:attr(data-label);position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(5px);background:var(--card-solid);color:var(--text-main);border:1px solid var(--border-soft);font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:5px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;z-index:60;box-shadow:var(--shadow-md)}
 .accent-dot:hover::after,.accent-dot:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
-.accent-dot[data-accent-val="raspberry"]{background:linear-gradient(135deg,#ff2d55,#ff0a8f)}
-.accent-dot[data-accent-val="blue"]{background:linear-gradient(135deg,#5b54ff,#9333ea)}
-.accent-dot[data-accent-val="lava"]{background:linear-gradient(135deg,#ff4b4b,#ff7a00)}
-.accent-dot[data-accent-val="emerald"]{background:linear-gradient(135deg,#a3e635,#16a34a)}
+.accent-dot[data-accent-val="raspberry"]{background:linear-gradient(135deg,#ff2e63,#ff6ec7)}
+.accent-dot[data-accent-val="blue"]{background:linear-gradient(135deg,#6d5cff,#a855f7)}
+.accent-dot[data-accent-val="lava"]{background:linear-gradient(135deg,#ff4d2e,#ff9500)}
 
 /* ===== ЖИДКИЙ ТЕКСТ ===== */
 @keyframes liquid-text{0%{background-position:50% 0%}50%{background-position:50% 100%}100%{background-position:50% 0%}}
 h1{font-weight:900;font-size:clamp(28px,5vw,56px);line-height:1.1;text-transform:uppercase;letter-spacing:-1.5px;margin-bottom:22px;background:linear-gradient(180deg,#ffffff 30%,var(--accent) 70%,var(--accent-2) 100%);background-size:100% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:liquid-text 5s ease-in-out infinite;text-wrap:balance}
 [data-mode="light"] h1{background:linear-gradient(180deg,#0f172a 30%,var(--accent) 70%,var(--accent-2) 100%);background-size:100% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.section-title{position:relative;font-weight:900;font-size:clamp(20px,3.5vw,30px);text-transform:uppercase;letter-spacing:-1px;padding-bottom:16px;background:linear-gradient(180deg,#ffffff 40%,var(--accent) 80%,var(--accent-2) 100%);background-size:100% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:liquid-text 4s ease-in-out infinite}
+.section-title{font-weight:900;font-size:clamp(20px,3.5vw,30px);text-transform:uppercase;letter-spacing:-1px;background:linear-gradient(180deg,#ffffff 40%,var(--accent) 80%,var(--accent-2) 100%);background-size:100% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:liquid-text 4s ease-in-out infinite}
 [data-mode="light"] .section-title{background:linear-gradient(180deg,#0f172a 40%,var(--accent) 80%,var(--accent-2) 100%);background-size:100% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.section-title::after{content:'';position:absolute;left:0;bottom:0;width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 12px var(--accent-glow)}
-.section-title.tc::after{left:50%;transform:translateX(-50%)}
 .section-title span{background:linear-gradient(180deg,#ffffff 20%,var(--accent-2) 80%,var(--accent) 100%);background-size:100% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:liquid-text 4s ease-in-out infinite}
 [data-mode="light"] .section-title span{background:linear-gradient(180deg,#0f172a 20%,var(--accent-2) 80%,var(--accent) 100%);background-size:100% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
@@ -168,7 +160,6 @@ h1{font-weight:900;font-size:clamp(28px,5vw,56px);line-height:1.1;text-transform
 @keyframes auroraDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(45px,30px) scale(1.1)}100%{transform:translate(-35px,-22px) scale(.94)}}
 [data-mode="light"] .aurora{opacity:.16}
 
-/* индикатор скролла в hero */
 .scroll-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-muted);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:color .2s}
 .scroll-hint:hover{color:var(--accent)}
 .scroll-hint .chev{font-size:14px;animation:chevBob 1.6s ease-in-out infinite}
@@ -208,7 +199,6 @@ h1{font-weight:900;font-size:clamp(28px,5vw,56px);line-height:1.1;text-transform
 .compare-handle::after{content:'';display:block;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid var(--accent);margin-left:3px}
 .compare-label{position:absolute;bottom:18px;padding:6px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:10px;font-weight:800;letter-spacing:.5px;border-radius:6px;text-transform:uppercase;z-index:5;pointer-events:none;backdrop-filter:blur(6px)}
 .label-before{left:18px}.label-after{right:18px;border:1px solid var(--accent)}
-/* подсказка «потяни» */
 .compare-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-150%);background:rgba(0,0,0,.72);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:7px 14px;border-radius:50px;border:1px solid var(--border);backdrop-filter:blur(6px);z-index:11;pointer-events:none;white-space:nowrap;animation:hintBob 2s ease-in-out infinite;transition:opacity .5s}
 .compare-hint.hide{opacity:0}
 @keyframes hintBob{0%,100%{transform:translate(-50%,-150%)}50%{transform:translate(-50%,-165%)}}
@@ -384,7 +374,7 @@ footer{margin-top:20px;padding:48px 0 40px;border-top:1px solid var(--border-sof
 footer::before{content:'';position:absolute;left:50%;bottom:-180px;transform:translateX(-50%);width:80%;max-width:900px;height:300px;background:radial-gradient(ellipse,var(--accent-glow),transparent 70%);filter:blur(40px);pointer-events:none}
 footer .container{position:relative;z-index:2}
 footer .footer-brand{font-weight:900;font-size:14px;color:var(--text-main);margin-bottom:8px}
-footer .footer-brand span{color:var(--accent)}
+footer .footer-brand span{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 footer a{color:var(--text-muted)}
 .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:14px 0 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
 
@@ -441,7 +431,6 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="accent-dot active" data-accent-val="raspberry" data-label="Малиновый" role="button" tabindex="0" aria-label="Малиновая тема" title="Малиновый"></div>
 <div class="accent-dot" data-accent-val="blue" data-label="Индиго" role="button" tabindex="0" aria-label="Индиго тема" title="Индиго"></div>
 <div class="accent-dot" data-accent-val="lava" data-label="Лава" role="button" tabindex="0" aria-label="Лавовая тема" title="Лава"></div>
-<div class="accent-dot" data-accent-val="emerald" data-label="Лайм" role="button" tabindex="0" aria-label="Салатовая тема" title="Лайм"></div>
 </div></div>
 <a href="https://t.me/qwotaa_design" class="btn btn-outline" target="_blank" rel="noopener">ТГК</a>
 <a href="#reviews" class="btn btn-outline">Отзывы</a>
@@ -522,7 +511,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 <div class="rule-card spot"><div class="rule-title">▸ Бесплатные правки</div><div class="rule-text">Мелкие и средние правки по тексту, свету или цвету — бесплатно.</div></div>
 </div></div></section>
 <section id="faq" class="reveal"><div class="container">
-<h2 class="section-title tc" style="margin-bottom:32px;text-align:center;">✦ Частые <span>вопросы</span></h2>
+<h2 class="section-title" style="margin-bottom:32px;text-align:center;">✦ Частые <span>вопросы</span></h2>
 <div class="faq-list">
 <div class="faq-item spot"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Как происходит оплата и сколько ждать?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Предоплаты нет. Сначала я делаю превью и присылаю черновик с ватермарком. Если всё устраивает — переводишь сумму на карту, реквизиты отправляю в Telegram. Обычно работа занимает 2–3 часа.</div></div></div>
 <div class="faq-item spot"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Что если мне не понравится результат?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Я делаю бесплатные правки и довожу превью до идеала. Если совсем не то — ничего не платишь. Новая идея с нуля — новый заказ.</div></div></div>
@@ -664,13 +653,13 @@ addEventListener('resize',()=>{clearTimeout(window._mqT);window._mqT=setTimeout(
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const particleScenes=[];
 function updateParticlesColor(){
-const c=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#ff2d55';
+const c=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#ff2e63';
 particleScenes.forEach(s=>s.setColor(c));
 }
 function createParticleScene(canvasEl,density){
 if(!canvasEl)return;
 const ctx=canvasEl.getContext('2d');
-let particles=[],color='#ff2d55',raf=null;
+let particles=[],color='#ff2e63',raf=null;
 class Particle{
 constructor(){
 this.x=Math.random()*canvasEl.width;this.y=Math.random()*canvasEl.height;
@@ -717,11 +706,11 @@ createParticleScene(document.getElementById('particles-canvas'),50);
 createParticleScene(document.getElementById('particles-canvas-bottom'),34);
 
 /* ===== ТЕМЫ ===== */
-const ACCENT_HEX={raspberry:'#ff2d55',blue:'#5b54ff',lava:'#ff4b4b',emerald:'#a3e635'};
+const ACCENT_HEX={raspberry:'#ff2e63',blue:'#6d5cff',lava:'#ff4d2e'};
 const themeColorMeta=document.querySelector('meta[name="theme-color"]');
 const modeToggle=document.getElementById('modeToggle'),accentDots=document.querySelectorAll('.accent-dot'),html=document.documentElement;
 let mode,accent;
-try{mode=localStorage.getItem('site_mode')||'dark';accent=localStorage.getItem('site_accent')||'raspberry';if(accent==='fuchsia')accent='raspberry'}catch(e){mode='dark';accent='raspberry'}
+try{mode=localStorage.getItem('site_mode')||'dark';accent=localStorage.getItem('site_accent')||'raspberry';if(accent==='fuchsia'||accent==='emerald')accent='raspberry'}catch(e){mode='dark';accent='raspberry'}
 function applyTheme(){
 html.setAttribute('data-mode',mode);html.setAttribute('data-accent',accent);
 modeToggle.innerText=mode==='dark'?'☀️':'🌙';
@@ -741,7 +730,7 @@ d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop');
 d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.click()}});
 });
 
-/* ===== СКРОЛЛ (прогресс + наверх + параллакс + шапка) ===== */
+/* ===== СКРОЛЛ ===== */
 const scrollProgress=document.getElementById('scrollProgress');
 const topBtn=document.getElementById('scrollTopBtn');
 const headerEl=document.getElementById('siteHeader');
