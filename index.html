@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"qwoTAA!","alternateName":["qwoTAA","Превью для YouTube"],"url":"https://qw0taa.github.io/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>(function(){try{var m=localStorage.getItem('site_mode');if(m)document.documentElement.setAttribute('data-mode',m);var a=localStorage.getItem('site_accent');if(a==='fuchsia'||a==='emerald')a='blue';if(a)document.documentElement.setAttribute('data-accent',a)}catch(e){}document.documentElement.classList.add('js')})()</script>
 <style>
 /* ============================================================
@@ -35,7 +35,7 @@
   --line:rgba(255,255,255,.08);--line-strong:rgba(255,46,99,.32);
   --text:#eef2ff;--text-dim:#95a3c0;
   --font-display:'Unbounded',system-ui,sans-serif;
-  --font-body:'Golos Text',system-ui,-apple-system,sans-serif;
+  --font-body:'Onest',system-ui,-apple-system,sans-serif;
   --r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:28px;
   --ease:cubic-bezier(.22,.61,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);
   --shadow-md:0 8px 28px rgba(0,0,0,.35);
@@ -341,103 +341,6 @@ header.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .step-title{font-family:var(--font-display);font-weight:700;font-size:12px;margin-bottom:8px;color:var(--text);text-transform:uppercase;letter-spacing:.04em}
 .step-desc{font-size:13px;font-weight:500;color:var(--text-dim);line-height:1.75}
 
-/* ===== 3D HEART SPARKLE (ABOUT) ===== */
-.about-hero{display:flex;justify-content:center;margin-bottom:56px}
-.heart-stage{
-  position:relative;width:350px;height:350px;display:grid;place-items:center;
-  perspective:1200px;pointer-events:none;
-}
-.heart-glow{
-  position:absolute;inset:-6%;border-radius:50%;
-  background:radial-gradient(circle, var(--accent-glow) 0%, transparent 62%);
-  filter:blur(42px);opacity:.9;
-  animation:heartGlow 6s ease-in-out infinite;
-}
-@keyframes heartGlow{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
-
-.heart-flare{
-  position:absolute;left:50%;top:50%;pointer-events:none;filter:blur(3px);
-}
-.heart-flare--h{
-  width:440px;height:2px;transform:translate(-50%,-50%);
-  background:linear-gradient(90deg,transparent 0%,var(--accent) 30%,#fff 50%,var(--accent) 70%,transparent 100%);
-  animation:flarePulse 5s ease-in-out infinite;
-}
-.heart-flare--v{
-  width:2px;height:340px;transform:translate(-50%,-50%);
-  background:linear-gradient(180deg,transparent 0%,var(--accent) 30%,#fff 50%,var(--accent) 70%,transparent 100%);
-  animation:flarePulse 5s ease-in-out infinite .8s;
-}
-@keyframes flarePulse{0%,100%{opacity:.22}50%{opacity:.7}}
-
-.heart-ring{
-  position:absolute;inset:0;margin:auto;
-  width:290px;height:290px;border-radius:50%;
-  transform:rotateX(42deg);
-  background:conic-gradient(from 0deg, transparent 0deg, var(--accent) 55deg, var(--accent-2) 90deg, transparent 145deg);
-  -webkit-mask:radial-gradient(circle closest-side, transparent 97%, #000 98%, #000 100%);
-  mask:radial-gradient(circle closest-side, transparent 97%, #000 98%, #000 100%);
-  animation:ringSpin 14s linear infinite;
-  opacity:.9;
-}
-.heart-ring--2{
-  width:230px;height:230px;
-  background:conic-gradient(from 180deg, transparent 0deg, var(--accent-2) 45deg, transparent 110deg);
-  opacity:.55;
-  animation:ringSpin2 18s linear infinite;
-}
-@keyframes ringSpin{
-  from{transform:rotateX(42deg) rotateZ(0deg)}
-  to{transform:rotateX(42deg) rotateZ(360deg)}
-}
-@keyframes ringSpin2{
-  from{transform:rotateX(42deg) rotateZ(360deg)}
-  to{transform:rotateX(42deg) rotateZ(0deg)}
-}
-
-.heart-bob{
-  position:relative;z-index:3;
-  transform-style:preserve-3d;
-  animation:heartBob 7s ease-in-out infinite;
-}
-@keyframes heartBob{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
-
-.heart-3d{
-  position:relative;width:200px;height:200px;
-  transform-style:preserve-3d;
-  animation:heartSway 10s ease-in-out infinite alternate;
-  will-change:transform;
-}
-@keyframes heartSway{
-  from{transform:rotateX(-8deg) rotateY(-34deg) rotateZ(-4deg)}
-  to{transform:rotateX(-8deg) rotateY(34deg) rotateZ(-4deg)}
-}
-.heart-layer{
-  position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;
-  backface-visibility:visible;
-}
-.heart-core{animation:corePulse 3.4s ease-in-out infinite}
-@keyframes corePulse{0%,100%{opacity:.55}50%{opacity:1}}
-
-#starOrbit{position:absolute;inset:0;pointer-events:none;z-index:4}
-.orbit-star{
-  position:absolute;top:50%;left:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;
-  color:var(--accent-2);filter:drop-shadow(0 0 8px var(--accent-glow));
-  pointer-events:none;will-change:transform;
-}
-.orbit-star svg{width:100%;height:100%;display:block;fill:currentColor;animation:osPulse 2.8s ease-in-out infinite}
-@keyframes osPulse{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
-
-@media (max-width:768px){
-  .heart-stage{width:270px;height:270px}
-  .heart-3d{width:154px;height:154px}
-  .heart-ring{width:222px;height:222px}
-  .heart-ring--2{width:176px;height:176px}
-  .heart-flare--h{width:320px}
-  .heart-flare--v{height:260px}
-  .orbit-star{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
-}
-
 .about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .about-grid .card p{font-size:13.5px;font-weight:500;line-height:1.8;margin-bottom:12px;color:var(--text-dim)}
 .about-grid .card p:last-child{margin-bottom:0}
@@ -568,7 +471,7 @@ html.js .reveal.visible{opacity:1;transform:none}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   html.js .reveal{opacity:1;transform:none}
   .compare-hint{display:none}
-  .heart-3d,.heart-bob,.heart-glow,.heart-core,.heart-ring,.heart-ring--2,.heart-flare,.orbit-star svg,.bg-orbs span,.marquee-track,.pill-star{animation:none}
+  .bg-orbs span,.marquee-track,.pill-star{animation:none}
   .shooting-star,.spark-star,.hero-beams{display:none}
 }
 
@@ -752,20 +655,6 @@ html.js .reveal.visible{opacity:1;transform:none}
   <div class="container">
     <div class="sec-head">
       <h2 class="section-title"><span class="mark"></span> Обо <em>мне</em></h2>
-    </div>
-
-    <div class="about-hero">
-      <div class="heart-stage" aria-hidden="true">
-        <div class="heart-glow"></div>
-        <div class="heart-flare heart-flare--h"></div>
-        <div class="heart-flare heart-flare--v"></div>
-        <div class="heart-ring"></div>
-        <div class="heart-ring heart-ring--2"></div>
-        <div class="heart-bob">
-          <div class="heart-3d" id="star3d"></div>
-        </div>
-        <div id="starOrbit"></div>
-      </div>
     </div>
 
     <div class="about-grid">
@@ -1024,7 +913,6 @@ function applyTheme(silent) {
   if (themeColorMeta) themeColorMeta.setAttribute('content', ACCENT_HEX[accent] || '#6d5cff');
   try { localStorage.setItem('site_mode', mode); localStorage.setItem('site_accent', accent); } catch (e) {}
   if (!silent) playSwoosh();
-  recolorStar();
   updateParticleColor();
 }
 modeToggle.addEventListener('click', () => { mode = mode === 'dark' ? 'light' : 'dark'; applyTheme(); });
@@ -1496,219 +1384,10 @@ $$('img').forEach(img => {
   }, { passive: true });
 })();
 
-/* ===== BUILD 3D HEART SPARKLE + SVG SECTION MARKS ===== */
+/* ===== SVG SECTION MARKS ===== */
 const SPARKLE_D = 'M50 0 Q56 44 100 50 Q56 56 50 100 Q44 56 0 50 Q44 44 50 0 Z';
-const starLayers = [];
-let starFront = null;
-
-function parseColor(str) {
-  str = (str || '').trim();
-  if (str.startsWith('#')) {
-    let h = str.slice(1);
-    if (h.length === 3) h = h.split('').map(c => c + c).join('');
-    const n = parseInt(h, 16);
-    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
-  }
-  const m = str.match(/rgba?\(([^)]+)\)/);
-  if (m) {
-    const p = m[1].split(',').map(v => parseFloat(v));
-    return { r: p[0], g: p[1], b: p[2] };
-  }
-  return { r: 109, g: 92, b: 255 };
-}
-function mixC(a, b, t) {
-  return {
-    r: Math.round(a.r + (b.r - a.r) * t),
-    g: Math.round(a.g + (b.g - a.g) * t),
-    b: Math.round(a.b + (b.b - a.b) * t)
-  };
-}
-function cssC(c) {
-  return `rgb(${c.r},${c.g},${c.b})`;
-}
-
-function buildStar() {
-  const host = $('#star3d');
-  if (!host) return;
-  const ns = 'http://www.w3.org/2000/svg';
-  const N = 56;
-  const half = 6.5;
-
-  for (let i = 0; i < N; i++) {
-    const t = i / (N - 1);
-    const z = -half + t * half * 2;
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 100 100');
-    svg.setAttribute('class', 'heart-layer');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.style.transform = `translateZ(${z.toFixed(2)}px)`;
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', SPARKLE_D);
-    svg.appendChild(path);
-    host.appendChild(svg);
-    starLayers.push({ el: path, t });
-  }
-
-  // front face
-  const fsvg = document.createElementNS(ns, 'svg');
-  fsvg.setAttribute('viewBox', '0 0 100 100');
-  fsvg.setAttribute('class', 'heart-layer');
-  fsvg.setAttribute('aria-hidden', 'true');
-  fsvg.style.transform = `translateZ(${(half + 0.5).toFixed(2)}px)`;
-
-  const defs = document.createElementNS(ns, 'defs');
-
-  const lg = document.createElementNS(ns, 'linearGradient');
-  lg.setAttribute('id', 'heartFaceGrad');
-  lg.setAttribute('x1', '0.12'); lg.setAttribute('y1', '0.08');
-  lg.setAttribute('x2', '0.88'); lg.setAttribute('y2', '0.94');
-  const s1 = document.createElementNS(ns, 'stop'); s1.setAttribute('offset', '0');
-  const s2 = document.createElementNS(ns, 'stop'); s2.setAttribute('offset', '0.5');
-  const s3 = document.createElementNS(ns, 'stop'); s3.setAttribute('offset', '1');
-  lg.append(s1, s2, s3);
-  defs.appendChild(lg);
-
-  const rg = document.createElementNS(ns, 'radialGradient');
-  rg.setAttribute('id', 'heartCore');
-  rg.setAttribute('gradientUnits', 'userSpaceOnUse');
-  rg.setAttribute('cx', '50'); rg.setAttribute('cy', '50'); rg.setAttribute('r', '17');
-  const r1 = document.createElementNS(ns, 'stop'); r1.setAttribute('offset', '0');
-  const r2 = document.createElementNS(ns, 'stop'); r2.setAttribute('offset', '0.45');
-  const r3 = document.createElementNS(ns, 'stop'); r3.setAttribute('offset', '1');
-  rg.append(r1, r2, r3);
-  defs.appendChild(rg);
-
-  const mkFilter = (id, sd) => {
-    const f = document.createElementNS(ns, 'filter');
-    f.setAttribute('id', id);
-    f.setAttribute('x', '-40%'); f.setAttribute('y', '-40%');
-    f.setAttribute('width', '180%'); f.setAttribute('height', '180%');
-    const b = document.createElementNS(ns, 'feGaussianBlur');
-    b.setAttribute('stdDeviation', String(sd));
-    f.appendChild(b);
-    return f;
-  };
-  defs.appendChild(mkFilter('heartBlur', 3.2));
-  defs.appendChild(mkFilter('heartBlurSm', 1.1));
-
-  fsvg.appendChild(defs);
-
-  const face = document.createElementNS(ns, 'path');
-  face.setAttribute('d', SPARKLE_D);
-  face.setAttribute('fill', 'url(#heartFaceGrad)');
-  face.setAttribute('stroke', 'rgba(255,255,255,.2)');
-  face.setAttribute('stroke-width', '0.8');
-  face.setAttribute('stroke-linejoin', 'round');
-  fsvg.appendChild(face);
-
-  const core = document.createElementNS(ns, 'circle');
-  core.setAttribute('cx', '50'); core.setAttribute('cy', '50');
-  core.setAttribute('r', '17');
-  core.setAttribute('fill', 'url(#heartCore)');
-  core.setAttribute('filter', 'url(#heartBlur)');
-  core.setAttribute('class', 'heart-core');
-  fsvg.appendChild(core);
-
-  const hi = document.createElementNS(ns, 'path');
-  hi.setAttribute('d', 'M39 33 Q40 38 45 39 Q40 40 39 45 Q38 40 33 39 Q38 38 39 33 Z');
-  hi.setAttribute('fill', 'rgba(255,255,255,.62)');
-  hi.setAttribute('filter', 'url(#heartBlurSm)');
-  fsvg.appendChild(hi);
-
-  const glint = document.createElementNS(ns, 'circle');
-  glint.setAttribute('cx', '38'); glint.setAttribute('cy', '37');
-  glint.setAttribute('r', '1.7');
-  glint.setAttribute('fill', 'rgba(255,255,255,.92)');
-  fsvg.appendChild(glint);
-
-  host.appendChild(fsvg);
-
-  starFront = { s1, s2, s3, r1, r2, r3 };
-  recolorStar();
-}
-
-function recolorStar() {
-  const cs = getComputedStyle(document.documentElement);
-  const ac  = parseColor(cs.getPropertyValue('--accent').trim());
-  const ac2 = parseColor(cs.getPropertyValue('--accent-2').trim());
-  const dark = { r: 4, g: 6, b: 12 };
-  const base = mixC(dark, ac, .12);
-
-  for (const L of starLayers) {
-    const t = L.t;
-    let c;
-    if (t < .82) c = mixC(base, ac, Math.pow(t / .82, 1.1));
-    else c = mixC(ac, ac2, (t - .82) / .18);
-    L.el.style.fill = cssC(c);
-  }
-
-  if (starFront) {
-    starFront.s1.setAttribute('stop-color', cssC(mixC(ac2, { r: 255, g: 255, b: 255 }, .28)));
-    starFront.s2.setAttribute('stop-color', cssC(ac));
-    starFront.s3.setAttribute('stop-color', cssC(mixC(ac, dark, .38)));
-
-    starFront.r1.setAttribute('stop-color', '#ffffff');
-    starFront.r1.setAttribute('stop-opacity', '0.92');
-    starFront.r2.setAttribute('stop-color', cssC(ac2));
-    starFront.r2.setAttribute('stop-opacity', '0.5');
-    starFront.r3.setAttribute('stop-color', cssC(ac));
-    starFront.r3.setAttribute('stop-opacity', '0');
-  }
-}
-
-buildStar();
-
 const markSvg = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${SPARKLE_D}"/></svg>`;
 $$('.section-title .mark').forEach(el => { el.innerHTML = markSvg; });
-
-/* ===== ORBIT STARS (ровный эллипс, 120°, под наклон кольца) ===== */
-(function () {
-  const orbit = $('#starOrbit');
-  const ring = $('.heart-ring');
-  if (!orbit || !ring) return;
-
-  const items = [];
-  for (let i = 0; i < 3; i++) {
-    const s = document.createElement('span');
-    s.className = 'orbit-star';
-    s.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${SPARKLE_D}"/></svg>`;
-    orbit.appendChild(s);
-    items.push(s);
-  }
-
-  let R = 0;
-  const SQUASH = Math.cos(42 * Math.PI / 180);
-  const PERIOD = 16;
-
-  function measure() { R = ring.offsetWidth / 2; }
-
-  function place(now) {
-    const t = now / 1000;
-    const speed = Math.PI * 2 / PERIOD;
-    items.forEach((el, i) => {
-      const a = t * speed + i * (Math.PI * 2 / 3);
-      const x = Math.cos(a) * R;
-      const y = Math.sin(a) * R * SQUASH;
-      const depth = (Math.sin(a) + 1) / 2;
-      const sc = 0.7 + 0.45 * depth;
-      el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${sc.toFixed(3)})`;
-      el.style.opacity = (0.35 + 0.65 * depth).toFixed(3);
-    });
-  }
-
-  measure();
-  if (reduceMotion) {
-    place(0);
-  } else {
-    const loop = now => { place(now); requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
-  }
-
-  window.addEventListener('resize', () => {
-    clearTimeout(window._orT);
-    window._orT = setTimeout(measure, 150);
-  });
-})();
 
 /* ===== particles (hero only, subtle) ===== */
 const canvasEl = $('#particles-canvas');
