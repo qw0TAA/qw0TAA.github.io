@@ -438,11 +438,8 @@ header.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .btn-close-terms:hover{border-color:var(--accent);color:var(--accent)}
 .modal img{max-width:95%;max-height:90vh;border-radius:12px;border:1px solid var(--accent);box-shadow:0 30px 80px rgba(0,0,0,.7)}
 
-/* ===== FAB / SCROLL TOP ===== */
-.fab-tg{position:fixed;bottom:26px;right:26px;width:56px;height:56px;background:linear-gradient(135deg,#2AABEE,#229ED9);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(42,171,238,.55);z-index:999;transition:all .3s var(--ease);text-decoration:none}
-.fab-tg:hover{transform:scale(1.08) translateY(-3px);box-shadow:0 14px 36px rgba(42,171,238,.75)}
-.fab-tg svg{width:27px;height:27px;fill:#fff;margin-right:2px}
-.scroll-top{position:fixed;bottom:96px;right:26px;width:42px;height:42px;background:var(--card-solid);border:1px solid var(--line-strong);border-radius:50%;color:var(--text);font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:998;opacity:0;visibility:hidden;transform:translateY(16px);transition:all .3s;box-shadow:var(--shadow-md);backdrop-filter:blur(10px)}
+/* ===== SCROLL TOP ===== */
+.scroll-top{position:fixed;bottom:26px;right:26px;width:42px;height:42px;background:var(--card-solid);border:1px solid var(--line-strong);border-radius:50%;color:var(--text);font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:998;opacity:0;visibility:hidden;transform:translateY(16px);transition:all .3s;box-shadow:var(--shadow-md);backdrop-filter:blur(10px)}
 .scroll-top.show{opacity:1;visibility:visible;transform:none}
 .scroll-top:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 20px var(--accent-glow)}
 
@@ -480,9 +477,7 @@ html.js .reveal.visible{opacity:1;transform:none}
   .calc-box{grid-template-columns:1fr;padding:24px;gap:24px}
   .review-form-wrapper{padding:22px}
   .opt-btn{width:100%;min-width:100%}
-  .fab-tg{bottom:18px;right:18px;width:50px;height:50px}
-  .fab-tg svg{width:24px;height:24px}
-  .scroll-top{bottom:80px;right:18px;width:40px;height:40px}
+  .scroll-top{bottom:18px;right:18px;width:40px;height:40px}
   .terms-content{padding:24px}
   .grid,.yt-grid{grid-template-columns:1fr}
 }
@@ -509,8 +504,8 @@ html.js .reveal.visible{opacity:1;transform:none}
       <a href="#reviews" class="nav-link">Отзывы</a>
       <a href="#calc" class="nav-link">Цены</a>
       <div class="theme-controls">
-        <button type="button" class="icon-btn" id="soundToggle" title="Звук" aria-label="Включить или выключить звук">🔊</button>
-        <button type="button" class="icon-btn" id="modeToggle" title="Светлая/Тёмная тема" aria-label="Переключить тему">☀️</button>
+        <button type="button" class="icon-btn" id="soundToggle" title="Звук" aria-label="Включить или выключить звук">&#128266;</button>
+        <button type="button" class="icon-btn" id="modeToggle" title="Светлая/Тёмная тема" aria-label="Переключить тему">&#9728;&#65039;</button>
         <div class="accent-selector" role="group" aria-label="Цветовая схема">
           <button type="button" class="accent-dot active" data-accent-val="blue" aria-label="Тема индиго" title="Индиго"></button>
           <button type="button" class="accent-dot" data-accent-val="raspberry" aria-label="Малиновая тема" title="Малиновый"></button>
@@ -540,19 +535,19 @@ html.js .reveal.visible{opacity:1;transform:none}
   <canvas id="particles-canvas" aria-hidden="true"></canvas>
   <div class="hero-beams" aria-hidden="true"><span></span><span></span></div>
   <div class="container">
-    <div class="status-pill"><span class="dot"></span><span class="pill-star">✦</span>Открыт для заказов</div>
+    <div class="status-pill"><span class="dot"></span><span class="pill-star">&#10022;</span>Открыт для заказов</div>
     <h1>Превью для YouTube</h1>
     <p class="lead">Проработанный свет, объёмная 3D-типографика и плотная композиция. Сначала показываю черновик с ватермарком — оплата только если понравится.</p>
     <div class="hero-actions">
-      <a href="https://t.me/feedbaq_bot" class="btn btn-primary btn-lg" target="_blank" rel="noopener">✦ Написать в Telegram</a>
+      <a href="https://t.me/feedbaq_bot" class="btn btn-primary btn-lg" target="_blank" rel="noopener">&#10022; Написать в Telegram</a>
       <a href="#works" class="btn btn-ghost btn-lg">Смотреть работы</a>
     </div>
     <div class="hero-trust">
-      <span><b>0 ₽</b> предоплата</span>
+      <span><b>0 &#8381;</b> предоплата</span>
       <span class="sep"></span>
-      <span><b>2–3 ч</b> средний срок</span>
+      <span><b>2&#8211;3 ч</b> средний срок</span>
       <span class="sep"></span>
-      <span><b>∞</b> бесплатные правки</span>
+      <span><b>&#8734;</b> бесплатные правки</span>
     </div>
   </div>
 </section>
@@ -560,8 +555,8 @@ html.js .reveal.visible{opacity:1;transform:none}
 <!-- ===== MARQUEE ===== -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>3D-типографика ✦ Контровой свет ✦ Ретушь ✦ Без предоплаты ✦ Бесплатные правки ✦ FullHD ✦ Срок от 2 часов ✦</span>
-    <span>3D-типографика ✦ Контровой свет ✦ Ретушь ✦ Без предоплаты ✦ Бесплатные правки ✦ FullHD ✦ Срок от 2 часов ✦</span>
+    <span>3D-типографика &#10022; Контровой свет &#10022; Ретушь &#10022; Без предоплаты &#10022; Бесплатные правки &#10022; FullHD &#10022; Срок от 2 часов &#10022;</span>
+    <span>3D-типографика &#10022; Контровой свет &#10022; Ретушь &#10022; Без предоплаты &#10022; Бесплатные правки &#10022; FullHD &#10022; Срок от 2 часов &#10022;</span>
   </div>
 </div>
 
@@ -576,7 +571,7 @@ html.js .reveal.visible{opacity:1;transform:none}
       <img src="after.jpg" class="compare-img compare-after" id="afterImg" alt="Обработанное превью с 3D-эффектами" loading="eager" decoding="async">
       <div class="compare-label label-before">До</div>
       <div class="compare-label label-after">После</div>
-      <div class="compare-hint" id="compareHint">⟵ Потяни ⟶</div>
+      <div class="compare-hint" id="compareHint">&#10229; Потяни &#10230;</div>
       <div class="compare-slider" id="compareSlider" role="slider" tabindex="0" aria-label="Сравнение до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <div class="compare-handle"></div>
       </div>
@@ -598,19 +593,19 @@ html.js .reveal.visible{opacity:1;transform:none}
     <div class="grid" id="view-grid">
       <div class="work-card" tabindex="0" role="button" aria-label="Открыть превью для видео про CS2" data-src="1.jpg" data-caption="Превью для видео про CS2">
         <img src="1.jpg" alt="Дизайн превью с 3D текстом и красными облаками" loading="lazy" decoding="async">
-        <div class="work-overlay"><span class="work-name">CS2 • 3D-типографика</span><span class="work-open">Открыть ↗</span></div>
+        <div class="work-overlay"><span class="work-name">CS2 &#8226; 3D-типографика</span><span class="work-open">Открыть &#8599;</span></div>
       </div>
       <div class="work-card" tabindex="0" role="button" aria-label="Открыть превью с AWP в CS2" data-src="2.jpg" data-caption="Превью с AWP в CS2">
         <img src="2.jpg" alt="Превью с оружием и динамичным фоном" loading="lazy" decoding="async">
-        <div class="work-overlay"><span class="work-name">AWP • Контровой свет</span><span class="work-open">Открыть ↗</span></div>
+        <div class="work-overlay"><span class="work-name">AWP &#8226; Контровой свет</span><span class="work-open">Открыть &#8599;</span></div>
       </div>
       <div class="work-card" tabindex="0" role="button" aria-label="Открыть обложку для Dota 2" data-src="3.jpg" data-caption="Обложка для Dota 2">
         <img src="3.jpg" alt="Дизайн обложки с фиолетовым персонажем" loading="lazy" decoding="async">
-        <div class="work-overlay"><span class="work-name">Dota 2 • Обложка</span><span class="work-open">Открыть ↗</span></div>
+        <div class="work-overlay"><span class="work-name">Dota 2 &#8226; Обложка</span><span class="work-open">Открыть &#8599;</span></div>
       </div>
       <div class="work-card" tabindex="0" role="button" aria-label="Открыть эпичное превью" data-src="4.jpg" data-caption="Эпичное превью">
         <img src="4.jpg" alt="Превью с винрейтом и темным фоном" loading="lazy" decoding="async">
-        <div class="work-overlay"><span class="work-name">Винрейт • Эпик</span><span class="work-open">Открыть ↗</span></div>
+        <div class="work-overlay"><span class="work-name">Винрейт &#8226; Эпик</span><span class="work-open">Открыть &#8599;</span></div>
       </div>
     </div>
 
@@ -679,10 +674,10 @@ html.js .reveal.visible{opacity:1;transform:none}
       <h2 class="section-title"><span class="mark"></span> Правила <em>сделки</em></h2>
     </div>
     <div class="rules-grid">
-      <div class="card"><div class="rule-title">▸ Оплата после черновика</div><div class="rule-text">Предоплаты нет. Сначала присылаю черновик с ватермарком. Понравилось — переводишь сумму.</div></div>
-      <div class="card"><div class="rule-title">▸ Ватермарк</div><div class="rule-text">На этапе черновика превью защищено знаком. Убираю его сразу после оплаты.</div></div>
-      <div class="card"><div class="rule-title">▸ Без исходников</div><div class="rule-text">Рабочие файлы (.psd) не передаются. Получаешь готовую картинку в FullHD.</div></div>
-      <div class="card"><div class="rule-title">▸ Бесплатные правки</div><div class="rule-text">Мелкие и средние правки по тексту, свету или цвету — бесплатно.</div></div>
+      <div class="card"><div class="rule-title">&#9656; Оплата после черновика</div><div class="rule-text">Предоплаты нет. Сначала присылаю черновик с ватермарком. Понравилось — переводишь сумму.</div></div>
+      <div class="card"><div class="rule-title">&#9656; Ватермарк</div><div class="rule-text">На этапе черновика превью защищено знаком. Убираю его сразу после оплаты.</div></div>
+      <div class="card"><div class="rule-title">&#9656; Без исходников</div><div class="rule-text">Рабочие файлы (.psd) не передаются. Получаешь готовую картинку в FullHD.</div></div>
+      <div class="card"><div class="rule-title">&#9656; Бесплатные правки</div><div class="rule-text">Мелкие и средние правки по тексту, свету или цвету — бесплатно.</div></div>
     </div>
   </div>
 </section>
@@ -694,11 +689,11 @@ html.js .reveal.visible{opacity:1;transform:none}
       <h2 class="section-title"><span class="mark"></span> Частые <em>вопросы</em></h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Как происходит оплата и сколько ждать?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Предоплаты нет. Сначала я делаю превью и присылаю черновик с ватермарком. Если всё устраивает — переводишь сумму на карту, реквизиты отправляю в Telegram. Обычно работа занимает 2–3 часа.</div></div></div>
-      <div class="faq-item"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Что если мне не понравится результат?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Я делаю бесплатные правки и довожу превью до идеала. Если совсем не то — ничего не платишь. Новая идея с нуля — новый заказ.</div></div></div>
-      <div class="faq-item"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Дадите ли вы исходники (PSD файл)?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Нет, исходные рабочие файлы не передаются. Получаешь готовое превью в высоком качестве.</div></div></div>
-      <div class="faq-item"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">А если я не знаю, что хочу?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Не проблема! Присылай мне видео или скриншоты стилей, которые тебе нравятся, и напиши, о чём вообще твой ролик. Я предложу 2–3 идеи на выбор.</div></div></div>
-      <div class="faq-item"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Как быстро вы отвечаете?<span class="faq-icon">✦</span></div><div class="faq-answer"><div class="faq-answer-inner">Обычно на связи в течение дня. Если я занят — напишу, как освобожусь, и обязательно отвечу позже.</div></div></div>
+      <div class="faq-item"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Как происходит оплата и сколько ждать?<span class="faq-icon">&#10022;</span></div><div class="faq-answer"><div class="faq-answer-inner">Предоплаты нет. Сначала я делаю превью и присылаю черновик с ватермарком. Если всё устраивает — переводишь сумму на карту, реквизиты отправляю в Telegram. Обычно работа занимает 2–3 часа.</div></div></div>
+      <div class="faq-item"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Что если мне не понравится результат?<span class="faq-icon">&#10022;</span></div><div class="faq-answer"><div class="faq-answer-inner">Я делаю бесплатные правки и довожу превью до идеала. Если совсем не то — ничего не платишь. Новая идея с нуля — новый заказ.</div></div></div>
+      <div class="faq-item"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Дадите ли вы исходники (PSD файл)?<span class="faq-icon">&#10022;</span></div><div class="faq-answer"><div class="faq-answer-inner">Нет, исходные рабочие файлы не передаются. Получаешь готовое превью в высоком качестве.</div></div></div>
+      <div class="faq-item"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">А если я не знаю, что хочу?<span class="faq-icon">&#10022;</span></div><div class="faq-answer"><div class="faq-answer-inner">Не проблема! Присылай мне видео или скриншоты стилей, которые тебе нравятся, и напиши, о чём вообще твой ролик. Я предложу 2–3 идеи на выбор.</div></div></div>
+      <div class="faq-item"><div class="faq-question" tabindex="0" role="button" aria-expanded="false">Как быстро вы отвечаете?<span class="faq-icon">&#10022;</span></div><div class="faq-answer"><div class="faq-answer-inner">Обычно на связи в течение дня. Если я занят — напишу, как освобожусь, и обязательно отвечу позже.</div></div></div>
     </div>
   </div>
 </section>
@@ -714,7 +709,7 @@ html.js .reveal.visible{opacity:1;transform:none}
       <div class="avg-rating" id="avgRating" style="display:none;">
         <div class="avg-rating-num" id="avgRatingNum">0.0</div>
         <div>
-          <div class="avg-rating-stars" id="avgRatingStars">☆☆☆☆☆</div>
+          <div class="avg-rating-stars" id="avgRatingStars">&#9734;&#9734;&#9734;&#9734;&#9734;</div>
           <div class="avg-rating-count" id="avgRatingCount">0 отзывов</div>
         </div>
       </div>
@@ -734,11 +729,11 @@ html.js .reveal.visible{opacity:1;transform:none}
         <div class="form-group">
           <label class="form-label">Оценка</label>
           <div class="stars-input" id="starRating">
-            <span data-value="1" tabindex="0" role="button" aria-label="Оценка 1">★</span>
-            <span data-value="2" tabindex="0" role="button" aria-label="Оценка 2">★</span>
-            <span data-value="3" tabindex="0" role="button" aria-label="Оценка 3">★</span>
-            <span data-value="4" tabindex="0" role="button" aria-label="Оценка 4">★</span>
-            <span data-value="5" tabindex="0" role="button" aria-label="Оценка 5">★</span>
+            <span data-value="1" tabindex="0" role="button" aria-label="Оценка 1">&#9733;</span>
+            <span data-value="2" tabindex="0" role="button" aria-label="Оценка 2">&#9733;</span>
+            <span data-value="3" tabindex="0" role="button" aria-label="Оценка 3">&#9733;</span>
+            <span data-value="4" tabindex="0" role="button" aria-label="Оценка 4">&#9733;</span>
+            <span data-value="5" tabindex="0" role="button" aria-label="Оценка 5">&#9733;</span>
           </div>
           <input type="hidden" id="revRating" value="5">
         </div>
@@ -766,30 +761,30 @@ html.js .reveal.visible{opacity:1;transform:none}
         <div class="calc-group">
           <span class="calc-label">1. Выберите объём</span>
           <div class="calc-opts" id="qty-opts">
-            <button type="button" class="opt-btn selected" data-qty="1" data-base="300">1 превью — 300 ₽</button>
-            <button type="button" class="opt-btn" data-qty="3" data-base="800">Пак 3 шт. — 800 ₽</button>
-            <button type="button" class="opt-btn" data-qty="5" data-base="1300">Пак 5 шт. — 1300 ₽</button>
+            <button type="button" class="opt-btn selected" data-qty="1" data-base="300">1 превью — 300 &#8381;</button>
+            <button type="button" class="opt-btn" data-qty="3" data-base="800">Пак 3 шт. — 800 &#8381;</button>
+            <button type="button" class="opt-btn" data-qty="5" data-base="1300">Пак 5 шт. — 1300 &#8381;</button>
           </div>
         </div>
         <div class="calc-group">
           <span class="calc-label">2. Срочность выполнения</span>
           <div class="calc-opts" id="speed-opts">
             <button type="button" class="opt-btn selected" data-speed="0">Обычный (2–3 ч)</button>
-            <button type="button" class="opt-btn" data-speed="1">Срочно (+100 ₽ / шт)</button>
+            <button type="button" class="opt-btn" data-speed="1">Срочно (+100 &#8381; / шт)</button>
           </div>
         </div>
       </div>
       <div class="calc-res">
         <div class="res-label">Итоговая стоимость</div>
-        <div class="res-price" id="total-price">300 ₽</div>
-        <div class="res-sub" id="total-desc">1 шт. • Обычный (2–3 ч) • Правки 0 ₽</div>
-        <div id="speed-tooltip">⚡ Срочно = приоритет в очереди</div>
+        <div class="res-price" id="total-price">300 &#8381;</div>
+        <div class="res-sub" id="total-desc">1 шт. &#8226; Обычный (2–3 ч) &#8226; Правки 0 &#8381;</div>
+        <div id="speed-tooltip">&#9889; Срочно = приоритет в очереди</div>
         <div class="pay-note">Черновик с ватермарком — бесплатно.<br>Оплата только после согласования.<br>Реквизиты отправлю в Telegram.</div>
         <label class="agree-label">
           <input type="checkbox" id="agreeCheckbox">
           <span>Я согласен с <a href="#" role="button" tabindex="0" data-open="terms">условиями работы</a>: сначала черновик с ватермарком, оплата — только если понравится.</span>
         </label>
-        <a href="https://t.me/feedbaq_bot?start=order_300" target="_blank" rel="noopener" class="btn btn-primary btn-full" id="order-link" aria-disabled="true" tabindex="-1" style="pointer-events:none;opacity:.4;">✦ Связаться с продавцом</a>
+        <a href="https://t.me/feedbaq_bot?start=order_300" target="_blank" rel="noopener" class="btn btn-primary btn-full" id="order-link" aria-disabled="true" tabindex="-1" style="pointer-events:none;opacity:.4;">&#10022; Связаться с продавцом</a>
       </div>
     </div>
   </div>
@@ -808,26 +803,22 @@ html.js .reveal.visible{opacity:1;transform:none}
       <a href="#calc">Заказать</a>
       <a href="https://t.me/qwotaa_design" target="_blank" rel="noopener">Telegram-канал</a>
     </div>
-    Качественные превью для YouTube • Заказы — <a href="https://t.me/feedbaq_bot" target="_blank" rel="noopener">@feedbaq_bot</a>
+    Качественные превью для YouTube &#8226; Заказы — <a href="https://t.me/feedbaq_bot" target="_blank" rel="noopener">@feedbaq_bot</a>
   </div>
 </footer>
 
-<button type="button" id="scrollTopBtn" class="scroll-top" title="Наверх" aria-label="Наверх">↑</button>
-
-<a href="https://t.me/feedbaq_bot" target="_blank" rel="noopener" class="fab-tg" title="Написать в Telegram" aria-label="Написать в Telegram">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path></svg>
-</a>
+<button type="button" id="scrollTopBtn" class="scroll-top" title="Наверх" aria-label="Наверх">&#8593;</button>
 
 <!-- ===== MODAL ===== -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Просмотр превью">
-  <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть просмотр">✕</button>
+  <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть просмотр">&#10005;</button>
   <img id="modal-img" src="" alt="Превью">
 </div>
 
 <!-- ===== TERMS ===== -->
 <div class="terms-modal" id="termsModal" role="dialog" aria-modal="true" aria-label="Условия работы">
   <div class="terms-content">
-    <h3>✦ Условия работы</h3>
+    <h3>&#10022; Условия работы</h3>
     <p>Оформляя заказ, ты соглашаешься со следующими правилами:</p>
     <ul>
       <li><strong>Без предоплаты:</strong> сначала я делаю превью и присылаю черновик с ватермарком.</li>
@@ -876,7 +867,7 @@ const playSwoosh = () => playTone('triangle', 150, 400, 0.15, 0.045);
 
 const soundBtn = $('#soundToggle');
 function applySound() {
-  soundBtn.textContent = soundOn ? '🔊' : '🔇';
+  soundBtn.textContent = soundOn ? '\u{1F50A}' : '\u{1F507}';
   soundBtn.title = soundOn ? 'Звук включён' : 'Звук выключен';
   soundBtn.setAttribute('aria-label', soundOn ? 'Выключить звуки интерфейса' : 'Включить звуки интерфейса');
 }
@@ -908,7 +899,7 @@ try {
 function applyTheme(silent) {
   htmlEl.setAttribute('data-mode', mode);
   htmlEl.setAttribute('data-accent', accent);
-  modeToggle.textContent = mode === 'dark' ? '☀️' : '🌙';
+  modeToggle.textContent = mode === 'dark' ? '\u2600\uFE0F' : '\u{1F319}';
   accentDots.forEach(d => d.classList.toggle('active', d.dataset.accentVal === accent));
   if (themeColorMeta) themeColorMeta.setAttribute('content', ACCENT_HEX[accent] || '#6d5cff');
   try { localStorage.setItem('site_mode', mode); localStorage.setItem('site_accent', accent); } catch (e) {}
@@ -1102,11 +1093,11 @@ const speedTip = $('#speed-tooltip');
 function updateCalc() {
   const extraCost = calc.extra ? 100 * calc.qty : 0;
   const total = calc.base + extraCost;
-  priceEl.textContent = total + ' ₽';
+  priceEl.textContent = total + ' \u2116';
   priceEl.classList.remove('price-bounce');
   void priceEl.offsetWidth;
   priceEl.classList.add('price-bounce');
-  descEl.textContent = `${calc.qty} шт. • ${calc.extra ? 'Срочно' : 'Обычный (2–3 ч)'} • Правки 0 ₽`;
+  descEl.textContent = `${calc.qty} шт. \u2022 ${calc.extra ? 'Срочно' : 'Обычный (2–3 ч)'} \u2022 Правки 0 \u2116`;
   orderLink.href = `https://t.me/feedbaq_bot?start=order_${total}`;
   speedTip.style.display = calc.extra ? 'block' : 'none';
 }
@@ -1196,18 +1187,18 @@ async function loadReviews(isMore = false) {
     const cardsHtml = data.reviews.map(r => {
       const st = Math.min(5, parseInt(r.stars) || 0);
       const name = escapeHTML(r.user ?? 'Аноним');
-      return `<div class="rev-card"><div class="rev-top"><span class="rev-user">${name}</span><span class="rev-stars">${'★'.repeat(st)}${'☆'.repeat(5 - st)}</span></div><div class="rev-body">«${escapeHTML(r.text ?? '')}»</div></div>`;
+      return `<div class="rev-card"><div class="rev-top"><span class="rev-user">${name}</span><span class="rev-stars">${'\u2605'.repeat(st)}${'\u2606'.repeat(5 - st)}</span></div><div class="rev-body">«${escapeHTML(r.text ?? '')}»</div></div>`;
     }).join('');
     cont.insertAdjacentHTML('beforeend', cardsHtml);
     if (!isMore) {
       const avg = Number(data.avg_rating) || 0;
       $('#avgRatingNum').textContent = avg.toFixed(1);
       const full = Math.round(avg);
-      $('#avgRatingStars').textContent = '★'.repeat(full) + '☆'.repeat(5 - full);
+      $('#avgRatingStars').textContent = '\u2605'.repeat(full) + '\u2606'.repeat(5 - full);
       const w = (totalRev % 10 === 1 && totalRev % 100 !== 11) ? 'отзыв'
         : ([2, 3, 4].includes(totalRev % 10) && ![12, 13, 14].includes(totalRev % 100)) ? 'отзыва'
         : 'отзывов';
-      $('#avgRatingCount').textContent = `${totalRev} ${w} • средняя ${avg.toFixed(1)} из 5`;
+      $('#avgRatingCount').textContent = `${totalRev} ${w} \u2022 средняя ${avg.toFixed(1)} из 5`;
       $('#avgRating').style.display = 'flex';
     }
     btn.style.display = (page * limit) < totalRev ? 'inline-flex' : 'none';
@@ -1307,7 +1298,7 @@ $$('img').forEach(img => {
     if (img.dataset.fallback) return;
     img.dataset.fallback = '1';
     img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#0b101d"/><text x="200" y="126" font-size="36" fill="rgba(255,255,255,0.3)" text-anchor="middle">✦</text></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#0b101d"/><text x="200" y="126" font-size="36" fill="rgba(255,255,255,0.3)" text-anchor="middle">\u2726</text></svg>'
     );
     img.classList.add('img-error');
   }, { once: true });
@@ -1369,7 +1360,7 @@ $$('img').forEach(img => {
     for (let i = 0; i < n; i++) {
       const s = document.createElement('span');
       s.className = 'spark-star';
-      s.textContent = '✦';
+      s.textContent = '\u2726';
       s.style.left = e.clientX + 'px';
       s.style.top = e.clientY + 'px';
       const ang = Math.random() * Math.PI * 2;
