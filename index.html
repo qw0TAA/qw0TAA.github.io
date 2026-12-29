@@ -299,20 +299,21 @@ header.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .switch-btn:hover{color:var(--text)}
 .switch-btn.active{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 14px var(--accent-glow)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:20px}
-.work-card{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--card-solid);aspect-ratio:16/9;cursor:pointer;box-shadow:var(--shadow-md);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.work-card{position:relative;display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--card-solid);cursor:pointer;box-shadow:var(--shadow-md);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
 .work-card:hover,.work-card:focus-visible{transform:translateY(-6px);border-color:var(--line-strong);box-shadow:0 24px 56px var(--accent-glow),0 12px 24px rgba(0,0,0,.4)}
 .work-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .work-card::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.06) 50%,transparent 70%);background-size:200% 100%;animation:shimmer 1.6s linear infinite;transition:opacity .4s}
 .work-card:has(.img-loaded)::before{opacity:0;animation:none}
-.work-card img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1;opacity:0;transition:opacity .5s,transform .7s var(--ease)}
-.work-card img.img-loaded{opacity:1}
-.work-card img.img-error{opacity:.45}
-.work-card:hover img{transform:scale(1.05)}
-.work-overlay{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:18px;background:linear-gradient(180deg,transparent 45%,rgba(3,5,10,.88) 100%);opacity:0;transition:opacity .3s}
-.work-card:hover .work-overlay,.work-card:focus-visible .work-overlay{opacity:1}
-.work-name{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.5);padding:8px 12px;border-radius:8px;backdrop-filter:blur(6px);transform:translateY(8px);transition:transform .3s var(--ease)}
-.work-open{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--on-accent);background:var(--accent);padding:9px 15px;border-radius:8px;box-shadow:0 4px 16px var(--accent-glow);transform:translateY(8px);transition:transform .3s var(--ease)}
-.work-card:hover .work-name,.work-card:hover .work-open{transform:translateY(0)}
+.work-thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
+.work-thumb img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1;opacity:0;transition:opacity .5s,transform .7s var(--ease)}
+.work-thumb img.img-loaded{opacity:1}
+.work-thumb img.img-error{opacity:.45}
+.work-card:hover .work-thumb img{transform:scale(1.05)}
+.work-tag{position:absolute;left:12px;bottom:12px;z-index:2;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:7px;backdrop-filter:blur(6px)}
+.work-info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px 15px;position:relative;z-index:1}
+.work-title{font-family:var(--font-display);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text);line-height:1.35;transition:color .2s}
+.work-card:hover .work-title{color:var(--accent)}
+.work-open{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--on-accent);background:var(--accent);padding:8px 13px;border-radius:8px;box-shadow:0 4px 16px var(--accent-glow);white-space:nowrap;flex-shrink:0}
 
 /* YT view */
 .yt-grid{display:none;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:20px;background:#0f0f0f;padding:22px;border-radius:var(--r-lg);border:1px solid #272727}
@@ -591,21 +592,45 @@ html.js .reveal.visible{opacity:1;transform:none}
     </div>
 
     <div class="grid" id="view-grid">
-      <div class="work-card" tabindex="0" role="button" aria-label="Открыть превью для видео про CS2" data-src="1.jpg" data-caption="Превью для видео про CS2">
-        <img src="1.jpg" alt="Дизайн превью с 3D текстом и красными облаками" loading="lazy" decoding="async">
-        <div class="work-overlay"><span class="work-name">CS2 • 3D-типографика</span><span class="work-open">Открыть ↗</span></div>
+      <div class="work-card" tabindex="0" role="button" aria-label="Открыть превью: 10-й лвл Фейсита против 10 силверов" data-src="1.jpg" data-caption="Превью для видео про CS2">
+        <div class="work-thumb">
+          <img src="1.jpg" alt="Дизайн превью с 3D текстом и красными облаками" loading="lazy" decoding="async">
+          <span class="work-tag">CS2 • 3D-типографика</span>
+        </div>
+        <div class="work-info">
+          <h3 class="work-title">10-й лвл Фейсита против 10 силверов</h3>
+          <span class="work-open">Открыть ↗</span>
+        </div>
       </div>
-      <div class="work-card" tabindex="0" role="button" aria-label="Открыть превью с AWP в CS2" data-src="2.jpg" data-caption="Превью с AWP в CS2">
-        <img src="2.jpg" alt="Превью с оружием и динамичным фоном" loading="lazy" decoding="async">
-        <div class="work-overlay"><span class="work-name">AWP • Контровой свет</span><span class="work-open">Открыть ↗</span></div>
+      <div class="work-card" tabindex="0" role="button" aria-label="Открыть превью: 5 секретных советов при игре с AWP" data-src="2.jpg" data-caption="Превью с AWP в CS2">
+        <div class="work-thumb">
+          <img src="2.jpg" alt="Превью с оружием и динамичным фоном" loading="lazy" decoding="async">
+          <span class="work-tag">CS2 • Контровой свет</span>
+        </div>
+        <div class="work-info">
+          <h3 class="work-title">5 секретных советов при игре с AWP</h3>
+          <span class="work-open">Открыть ↗</span>
+        </div>
       </div>
-      <div class="work-card" tabindex="0" role="button" aria-label="Открыть обложку для Dota 2" data-src="3.jpg" data-caption="Обложка для Dota 2">
-        <img src="3.jpg" alt="Дизайн обложки с фиолетовым персонажем" loading="lazy" decoding="async">
-        <div class="work-overlay"><span class="work-name">Dota 2 • Обложка</span><span class="work-open">Открыть ↗</span></div>
+      <div class="work-card" tabindex="0" role="button" aria-label="Открыть превью: разбор патча 7.42 — все баффы и нёрфы" data-src="3.jpg" data-caption="Обложка для Dota 2">
+        <div class="work-thumb">
+          <img src="3.jpg" alt="Дизайн обложки с фиолетовым персонажем" loading="lazy" decoding="async">
+          <span class="work-tag">Dota 2 • Обложка</span>
+        </div>
+        <div class="work-info">
+          <h3 class="work-title">Разбор патча 7.42 — все баффы и нёрфы</h3>
+          <span class="work-open">Открыть ↗</span>
+        </div>
       </div>
-      <div class="work-card" tabindex="0" role="button" aria-label="Открыть эпичное превью" data-src="4.jpg" data-caption="Эпичное превью">
-        <img src="4.jpg" alt="Превью с винрейтом и темным фоном" loading="lazy" decoding="async">
-        <div class="work-overlay"><span class="work-name">Винрейт • Эпик</span><span class="work-open">Открыть ↗</span></div>
+      <div class="work-card" tabindex="0" role="button" aria-label="Открыть превью: этого героя сломали в новом патче" data-src="4.jpg" data-caption="Эпичное превью">
+        <div class="work-thumb">
+          <img src="4.jpg" alt="Превью с винрейтом и темным фоном" loading="lazy" decoding="async">
+          <span class="work-tag">Dota 2 • Эпик</span>
+        </div>
+        <div class="work-info">
+          <h3 class="work-title">Этого героя сломали в новом патче!</h3>
+          <span class="work-open">Открыть ↗</span>
+        </div>
       </div>
     </div>
 
